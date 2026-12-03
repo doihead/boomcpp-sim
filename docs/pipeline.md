@@ -23,7 +23,8 @@ python -m pipeline.chipyard_state check configs/chipyard_pin.json <chipyard>    
 python -m pipeline.chipyard_state apply configs/chipyard_pin.json <chipyard>    # move a checkout to the pin
 ```
 
-On a cluster, the `rtl` stage applies the pin to the Chipyard node's checkout itself.
+On a cluster, the `rtl` stage applies the pin to the Chipyard node's checkout itself. The published traces were built with Verilator 5.022
+(Chipyard's conda environment) and `riscv64-unknown-elf-gcc` 13.2.0 for the programs.
 
 ## Running it
 
