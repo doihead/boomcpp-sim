@@ -27,8 +27,9 @@ runs one agent at a time and needs one LLM session plus two or more C++ workers.
 ## Prerequisites on the head
 
 1. **CHIA** and its conda environment: install them as described in the
-   [CHIA README](https://github.com/ucb-bar/chia#readme). The jobs import `chia` and ship the head's copy to
-   every worker.
+   [CHIA README](https://github.com/ucb-bar/chia#readme). Use commit `c91d653` of CHIA's `main` branch (tested with
+   this release) or later: the last tagged release, `v2.1.0`, predates changes to `chia/models/claude.py` that the
+   loops rely on. The jobs import `chia` and ship the head's copy to every worker.
 2. **Docker** on every machine, and passwordless SSH from the head to the static machines.
 3. **AWS**: an S3 bucket for the golden traces, credentials on the head and in the worker containers (the usual
    `AWS_*` variables or an instance role) that can read and write it, and, for EC2 workers, an EC2 key pair whose
