@@ -16,7 +16,10 @@ and simulators/*/traces/specs/ were extracted from that generated Verilog.
   riscv-isa-sim / fesvr (riscv-software-src)   BSD 3-Clause, Copyright (c) 2010-2017 The Regents of the University of California
 
 The harness models (simulators/*/modules/harness/) reproduce the behavior of Chipyard's test harness: the SimTSI/fesvr host,
-the serial TileLink bridge, SimDRAM and SimUART.
+the serial TileLink bridge, SimDRAM and SimUART. The models were written for this project and do not copy source code
+from these projects: a line-by-line comparison of every C/C++ file in this repository with the C++ sources of
+testchipip, fesvr, Spike (including SoftFloat) and Chipyard's harness finds no shared sequence of two or more
+non-trivial lines.
 
 harness/rtl/ contains C++ and SystemVerilog that is compiled together with the Chipyard Verilator harness to record golden
 traces. harness/rtl/bct_main.cc follows Chipyard's Verilator main (sims/verilator/wf_main.cc, BSD 3-Clause).
