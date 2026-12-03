@@ -52,7 +52,10 @@ does the same without Ray).
 
 The repository holds the stage outputs the shipped simulators were built against: `configs/<name>/modules.yaml`,
 `specs/` and `hierarchy.json`, plus `published.json` with their hashes. A rerun overwrites the first three in place,
-so `git diff configs/` shows any difference. The manifest and specs should come out identical. `--compare-manifest`
+so `git diff configs/` shows any difference. The manifest and specs should come out identical; `hierarchy.json`
+differs only in its `gen_dir` line, which records your checkout's path. (Checked on a fresh machine with the
+`chia-chisel-build` image: both configurations reproduce the shipped manifest and specs, and the generated Verilog
+matches the Verilog the published traces came from except for Scala source-line numbers in comments.) `--compare-manifest`
 and `--compare-specs` compare against another copy, for example when you rerun under a new `--name`.
 
 The pipeline uses the same programs for every configuration, so the traces of a configuration cover all 136 programs
