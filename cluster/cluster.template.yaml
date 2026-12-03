@@ -1,0 +1,132 @@
+# CHIA cluster for the boomcpp loops and the golden-trace pipeline: a head machine you own, which also hosts the
+# LLM containers, plus C++ evaluation workers on AWS EC2 and (only while you run the pipeline) a Chipyard build
+# node and Verilator trace runners.  See ../docs/cluster.md.
+#
+# Fill in every <PLACEHOLDER> below, and export these before `chia up` AND `chia down`:
+#   HEAD_IP          private IP of the head machine (where you run `chia up`)
+#   USER             your login on the head (also used in container names)
+#   TS_AUTHKEY       a Tailscale auth key for the tailnet that links the machines (never commit it)
+#   CLAUDE_HOME_1..N per-LLM-container Claude Code config dirs, one login each (docs/cluster.md#llm-credentials)
+#
+# Ray resources the code asks for:
+#   llm            one unit per concurrent agent session            loop/manager.py, loop/speed_manager.py
+#   cpp            CPU cores for compile + trace replay             loop/evaluate.py via the managers
+#                  (the speed loop times on a whole idle node: BOOMCPP_CPP_NODE must equal one node's cpp units)
+#   chipyard       the RTL stage of the pipeline                    pipeline/run_pipeline.py --stages rtl
+#   verilator_run  one golden-trace run per unit                    pipeline/run_pipeline.py --stages traces
+#
+# Sizing used for the paper: 6 LLM containers x 2 sessions, 6 c7a.4xlarge cpp workers (16 cores, 32 GiB each);
+# one c5.9xlarge for Chipyard + Verilator while generating traces.  Remove the chipyard/verilator_run node types
+# once configs/<name>/ and the traces exist; the loops do not use them.
+
+cluster_name: <CLUSTER_NAME>
+
+tailnet:
+    manage_all: true
+    auth_key: ${TS_AUTHKEY}
+    socks_proxy: 127.0.0.1:1165     # any free local port
+    gcs_port: 6379                  # must match --port in head_start_ray_commands
+
+available_node_types:
+    llm1:
+        resources: {"llm": 2}       # concurrent sessions on this login
+        num_workers: 1
+        compatible_ips: ["${HEAD_IP}"]
+        docker:
+            image: "ghcr.io/ucb-bar/chia-claude-code:latest"   # pin a digest for reproducibility
+            container_name: "boomcpp-claude-1-${USER}"
+            pull_before_run: True
+            run_options:
+                - --ulimit nofile=65536:65536
+                - --shm-size=10.24gb
+                - "--user $(id -u):$(id -g)"
+                - "-v ${CLAUDE_HOME_1}:/home/ray/.claude"
+            run_setup_commands:
+                - echo "user:x:$(id -u):$(id -g)::/home/ray:/bin/bash" >> /etc/passwd
+                - mkdir -p /home/ray/llm_env
+    # Add llm2, llm3, ... as copies of llm1 with their own container_name and CLAUDE_HOME_<n> mount, one per login
+    # (run_options has no per-worker placeholder, hence one node type per credential set).
+
+    cpp_worker:
+        resources: {"cpp": 16}      # = cores per instance; set BOOMCPP_CPP_NODE to the same number
+        num_workers: 2
+        compatible_ips:
+            - "@cpp_aws:0"
+            - "@cpp_aws:1"
+        docker:
+            image: "ghcr.io/ucb-bar/chia-gem5:latest"   # g++ 12, python3; the line below adds the rest
+            container_name: "boomcpp-worker-${USER}"
+            pull_before_run: True
+            pull_timeout: 3600
+            run_options:
+                - --ulimit nofile=65536:65536
+                - --shm-size=16gb
+            run_setup_commands:
+                - sudo apt-get update -qq && sudo apt-get install -y -qq ccache zstd libzstd-dev cmake ninja-build
+
+    # ---- pipeline only (pipeline/run_pipeline.py); delete both node types for loop-only runs ----
+    chipyard:
+        resources: {"chipyard": 1}
+        num_workers: 1
+        compatible_ips: ["@build_aws:0"]
+        worker_setup_commands: ["source /home/ray/chipyard/env.sh"]
+        docker:
+            image: "ghcr.io/ucb-bar/chia-chisel-build:latest"   # Chipyard checkout + toolchains at /home/ray/chipyard
+            container_name: "boomcpp-chipyard-${USER}"
+            pull_before_run: True
+            pull_timeout: 7200                                  # the image is large
+            run_options:
+                - --ulimit nofile=65536:65536
+                - --shm-size=10.24gb
+            # the rtl stage moves /home/ray/chipyard to configs/chipyard_pin.json itself (pipeline/chipyard_state.py)
+
+    verilator_run:
+        resources: {"verilator_run": 32}
+        num_workers: 1
+        compatible_ips: ["@build_aws:0"]
+        docker:
+            image: "ghcr.io/ucb-bar/chia-verilator-run:latest"
+            container_name: "boomcpp-verilator-${USER}"
+            pull_before_run: True
+            run_options:
+                - --ulimit nofile=65536:65536
+                - --shm-size=10.24gb
+
+aws_nodes:
+    region: <AWS_REGION>                       # e.g. us-east-1
+    cpp_aws:
+        KeyName: <EC2_KEY_PAIR_NAME>           # an EC2 key pair whose private key is in your ssh-agent
+        InstanceType: c7a.4xlarge              # 16 cores / 32 GiB; evaluations are CPU-bound and memory-light
+        count: 2                               # = cpp_worker.num_workers
+        ImageId: <UBUNTU_22_04_AMI_ID>         # Ubuntu 22.04 AMI for that region
+        ssh_user: ubuntu
+        BlockDeviceMappings:
+            - DeviceName: /dev/sda1
+              Ebs:
+                  VolumeSize: 300              # per-node trace cache + build trees
+                  VolumeType: gp3
+    build_aws:
+        KeyName: <EC2_KEY_PAIR_NAME>
+        InstanceType: c5.9xlarge               # 36 vCPUs / 72 GiB: elaboration + Verilator build, then 32 trace runs
+        count: 1
+        ImageId: <UBUNTU_22_04_AMI_ID>
+        ssh_user: ubuntu
+        BlockDeviceMappings:
+            - DeviceName: /dev/sda1
+              Ebs:
+                  VolumeSize: 500
+                  VolumeType: gp3
+
+provider:
+    head_ip: ${HEAD_IP}
+
+auth:
+    ssh_user: ${USER}
+
+head_env_commands: ["source ~/.bashrc && conda activate <CHIA_ENV>"]   # the environment CHIA is installed in
+head_start_ray_commands:
+    - ray stop
+    - ulimit -c unlimited && ray start --head --port=6379 --include-dashboard=True --dashboard-port=8265 --dashboard-agent-listen-port=0
+worker_start_ray_commands:
+    - ray stop
+    - ray start --address=$RAY_HEAD_IP:6379 --dashboard-agent-listen-port=0

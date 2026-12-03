@@ -1,0 +1,10 @@
+{
+ "config": "mega",
+ "entry_id": "f36c584933af",
+ "iteration": 78,
+ "created": "2026-10-11T03:50:23",
+ "cycles_per_second": 183785.12437103724,
+ "parent_id": "6ba86418aeee",
+ "lockstep": 104,
+ "holdout": 40
+}

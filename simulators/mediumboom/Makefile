@@ -1,0 +1,150 @@
+# boomcpp build.  Plain make + g++ (cmake lands with the worker image).
+CXX ?= g++
+# ZSTD_DIR=system (default) uses the system/conda zstd; otherwise a dir with
+# include/ and lib/libzstd.a (see harness/ensure_zstd.sh).
+ZSTD_DIR ?= system
+ifeq ($(ZSTD_DIR),system)
+ZSTD_INC :=
+ZSTD_LIB := -lzstd
+else
+ZSTD_INC := -I$(ZSTD_DIR)/include
+ZSTD_LIB := $(ZSTD_DIR)/lib/libzstd.a
+endif
+CXXFLAGS ?= -O3 -march=native -std=c++20 -Wall -Wextra -I. -Ibuild $(ZSTD_INC)
+LDLIBS ?= $(ZSTD_LIB)
+PY ?= python3
+B := build
+
+.PHONY: all test clean
+all: $(B)/test_counter
+
+$(B):
+	mkdir -p $(B)
+
+$(B)/trace.o: kernel/trace.cc kernel/trace.hh | $(B)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(B)/counter_ports.hh: tests/counter.ports.json harness/gen_ports.py | $(B)
+	$(PY) harness/gen_ports.py $< -o $@
+
+$(B)/test_counter: tests/test_counter.cc tests/counter_model.hh $(B)/counter_ports.hh $(B)/trace.o kernel/*.hh
+	$(CXX) $(CXXFLAGS) -Itests $< $(B)/trace.o $(LDLIBS) -o $@
+
+$(B)/counter.bct: tests/gen_counter_trace.py harness/bct.py | $(B)
+	$(PY) tests/gen_counter_trace.py $@ 200000
+
+test: $(B)/test_counter $(B)/counter.bct
+	$(B)/test_counter $(B)/counter.bct
+	$(B)/test_counter $(B)/counter.bct --bug
+	@echo "self-test OK"
+
+clean:
+	rm -rf $(B)
+
+# ---- per-module port headers and stub checks -------------------------------
+# make build/<Module>_ports.hh    from traces/specs/<Module>.ports.json
+# make stub_check MODULE=FetchBuffer TRACE=path/to/tile.frontend.fb.bct
+$(B)/%_ports.hh: traces/specs/%.ports.json harness/gen_ports.py | $(B)
+	$(PY) harness/gen_ports.py $< -o $@
+
+$(B)/stub_check_%: tests/stub_check.cc $(B)/%_ports.hh $(B)/trace.o kernel/*.hh
+	$(CXX) $(CXXFLAGS) -DPORTS_HDR='"$*_ports.hh"' -DPORTS_T=$*Ports $< $(B)/trace.o $(LDLIBS) -o $@
+
+.PHONY: stub_check
+stub_check: $(B)/stub_check_$(MODULE)
+	$(B)/stub_check_$(MODULE) $(TRACE)
+
+# ---- module model evaluation ----------------------------------------------
+# make eval ID=tile.frontend.fb MODULE=FetchBuffer TRACES="a.bct b.bct"
+.PRECIOUS: $(B)/%_ports.hh
+$(B)/eval_%: tools/eval_main.cc $(B)/trace.o kernel/*.hh modules/%/model.hh
+	$(CXX) $(CXXFLAGS) -I$(B) -DPORTS_HDR='"$(MODULE)_ports.hh"' -DPORTS_T=$(MODULE)Ports -DMODEL_HDR='"modules/$*/model.hh"' -DMODEL_T=$(MODEL_T) $< $(B)/trace.o $(LDLIBS) -o $@
+
+.PHONY: eval
+eval: $(B)/$(MODULE)_ports.hh
+	$(MAKE) $(B)/eval_$(ID) MODULE=$(MODULE) MODEL_T=$(MODEL_T)
+	$(B)/eval_$(ID) $(TRACES)
+
+# ---- composite (parent glue + children as replay stubs) -------------------
+# make composite ID=tile MODULE=BoomTile MODEL_T=BoomTileModel
+$(B)/%_composite.hh: modules.yaml harness/gen_composite.py | $(B)
+	$(PY) harness/gen_composite.py modules.yaml $* traces/specs -o $@
+
+$(B)/evalc_%: tools/eval_composite_main.cc $(B)/trace.o kernel/*.hh modules/%/model.hh
+	$(CXX) $(CXXFLAGS) -I$(B) -DCOMPOSITE_HDR='"$*_composite.hh"' -DMODEL_HDR='"modules/$*/model.hh"' -DMODEL_T=$(MODEL_T) $< $(B)/trace.o $(LDLIBS) -o $@
+
+# ---- stitched SoC ------------------------------------------------------------
+$(B)/merged_tree.hh: modules.yaml harness/gen_merged.py | $(B)
+	$(PY) harness/gen_merged.py modules.yaml TOP.chiptop0.system -o $@
+
+$(B)/eval_merged: tools/eval_merged_main.cc $(B)/merged_tree.hh $(B)/trace.o kernel/*.hh modules/*/*.hh modules/*/*.inc Makefile
+	$(CXX) $(CXXFLAGS) -I$(B) $< $(B)/trace.o $(LDLIBS) -o $@
+# evaluation variants of the stitched tree (see boomcpp_snapshots/stitched_variants_*/VARIANTS.md)
+$(B)/merged_tree_%.hh: modules.yaml harness/gen_merged.py | $(B)
+	$(PY) harness/gen_merged.py modules.yaml TOP.chiptop0.system -o $@
+$(B)/eval_merged_%: tools/eval_merged_main.cc $(B)/merged_tree_%.hh $(B)/trace.o kernel/*.hh modules/*/*.hh modules/*/*.inc Makefile
+	$(CXX) $(CXXFLAGS) -I$(B) -DMERGED_TREE_HDR='"merged_tree_$*.hh"' $< $(B)/trace.o $(LDLIBS) -o $@
+
+# all port headers + composite glue headers the stitched tree includes
+PORT_HDRS := $(patsubst traces/specs/%.ports.json,$(B)/%_ports.hh,$(wildcard traces/specs/*.ports.json))
+COMPOSITE_HDRS := $(B)/TOP.chiptop0.system_composite.hh $(B)/tile_composite.hh $(B)/tile.core_composite.hh
+.PHONY: ports_all
+ports_all: $(PORT_HDRS) $(COMPOSITE_HDRS) $(B)/TestHarness_ports.hh
+
+# ---- speed-loop contract targets (names are fixed; what they build is up to the tree) ----------
+# check_bin: the pinned check driver linked against this tree (kernel/check.hh contract)
+# run_soc:   the standalone runner (prints the "run: N core cycles ... exit=E" result line)
+.PHONY: check_bin
+check_bin: $(B)/eval_merged_check
+# ---- profile-guided optimization -------------------------------------------------------------
+# tools/pgo/run_soc.profile (a gcc .gcda renamed: the loop ships only kernel/ harness/ tools/ modules/ tests/ docs/ Makefile THREADS and drops *.gcda) is a gcc execution profile of the standalone runner, recorded by `make pgo-train` (an
+# instrumented build of run_soc run on PGO_BENCHES).  When the file exists, run_soc is compiled with it.  The
+# profile only steers optimization (inlining, block layout, branch hints); the code it compiles is the same and
+# the check binary is built without it.  gcc looks the profile up next to the object under the name derived from
+# the output file (build/run_soc-run_soc_main.gcda), so the instrumented build uses the same -o as the real one
+# and the rule copies the shipped file to that name.  -fprofile-partial-training keeps functions the training
+# did not reach at their normal -O3 optimization; the mismatch/missing warnings are silenced so an outdated
+# profile only degrades speed.  RE-RECORD THE PROFILE AFTER CHANGING ANY SOURCE (make pgo-train): gcc drops the
+# profile of every function whose control flow changed.  Since iteration 51 the shipped profile is carried over a code change
+# with tools/pgo/gcda_hybrid.py (shipped records kept, the changed functions' records taken from a fresh pgo-train): a fresh
+# profile measured 1.5-2.5% slower than the carried-over one on the same sources.
+# run_soc trusts the single-pass schedule (BOOMCPP_TRUST_SCHEDULE): the end-of-pass fixpoint compares of the three composite
+# levels (core stale reads, tile end checks, DigitalTop kid checks) are compiled out; the check binary keeps them.
+TRUST_FLAGS := -DBOOMCPP_TRUST_SCHEDULE
+# run_soc is linked non-PIE with 2 MB segment alignment so that its text segment occupies a 2 MB-aligned range of its own:
+# tools/hugepages.hh re-backs that range with transparent huge pages at startup (an iTLB-only change; nothing else differs).
+HUGE_LDFLAGS := -fno-pie -no-pie -Wl,-z,max-page-size=0x200000 -Wl,-z,separate-code
+PGO_PROFILE := tools/pgo/run_soc.profile
+PGO_GCDA := $(B)/run_soc-run_soc_main.gcda
+PGO_FLAGS := $(if $(wildcard $(PGO_PROFILE)),-fprofile-use -fprofile-correction -fprofile-partial-training -Wno-missing-profile -Wno-coverage-mismatch -Wno-error=coverage-mismatch,)
+PGO_TRACE_CACHE ?= $(HOME)/boomcpp_trace_cache
+PGO_BENCHES ?= CF1 CS1 DPcvt em_xgboost cmp_parser_12k lv_gemm em_nsichneu MCS tb_h264_dec G_br_mispredict G_mem_order
+PGO_CYCLES ?= 400000
+.PHONY: pgo-train
+pgo-train: $(B)/merged_tree.hh $(PORT_HDRS) $(COMPOSITE_HDRS) $(B)/TestHarness_ports.hh $(B)/trace.o
+	rm -f $(B)/run_soc $(PGO_GCDA)
+	$(CXX) $(CXXFLAGS) $(TRUST_FLAGS) $(HUGE_LDFLAGS) -fprofile-generate -I$(B) tools/run_soc_main.cc $(B)/trace.o $(LDLIBS) -o $(B)/run_soc
+	for b in $(PGO_BENCHES); do $(B)/run_soc --elf $(PGO_TRACE_CACHE)/$$b/bench.elf --max-cycles $(PGO_CYCLES) 2>&1 | tail -1; done
+	mkdir -p tools/pgo; cp $(PGO_GCDA) $(PGO_PROFILE); rm -f $(B)/run_soc
+	@echo "profile written to $(PGO_PROFILE); rebuild with: make run_soc"
+
+$(B)/eval_merged_check: tools/eval_merged_main.cc $(B)/merged_tree.hh $(PORT_HDRS) $(COMPOSITE_HDRS) $(B)/trace.o kernel/*.hh modules/*/*.hh modules/*/*.inc Makefile
+	$(CXX) $(CXXFLAGS) -I$(B) -DMERGED_TREE_HDR='"merged_tree.hh"' $< $(B)/trace.o $(LDLIBS) -o $@
+# gprof build of the runner (profile.sh falls back to it where perf is unavailable)
+$(B)/run_soc_prof: tools/run_soc_main.cc $(B)/merged_tree.hh $(PORT_HDRS) $(COMPOSITE_HDRS) $(B)/TestHarness_ports.hh $(B)/trace.o kernel/*.hh modules/*/*.hh modules/*/*.inc Makefile
+	$(CXX) $(CXXFLAGS) $(TRUST_FLAGS) -pg -fno-omit-frame-pointer -I$(B) $< $(B)/trace.o $(LDLIBS) -o $@
+
+# ---- harness pseudo-module: DigitalTop spec with roles swapped -------------
+$(B)/TestHarness_ports.hh: traces/specs/DigitalTop.ports.json harness/gen_ports.py | $(B)
+	$(PY) harness/gen_ports.py $< --swap --struct TestHarnessPorts -o $@
+$(B)/run_soc: tools/run_soc_main.cc tools/hugepages.hh $(B)/merged_tree.hh $(PORT_HDRS) $(COMPOSITE_HDRS) $(B)/TestHarness_ports.hh $(B)/trace.o kernel/*.hh modules/*/*.hh modules/*/*.inc Makefile $(wildcard $(PGO_PROFILE))
+	$(if $(wildcard $(PGO_PROFILE)),cp $(PGO_PROFILE) $(PGO_GCDA),rm -f $(PGO_GCDA))
+	$(CXX) $(CXXFLAGS) $(TRUST_FLAGS) $(PGO_FLAGS) $(HUGE_LDFLAGS) -I$(B) $< $(B)/trace.o $(LDLIBS) -o $@
+.PHONY: run_soc
+run_soc: $(B)/run_soc
+
+# Portability gate (2026-10-11): the whole tree must compile for a plain x86-64-v3 host (no AVX-512).  Models use the
+# bc:: wrappers in kernel/simd512.hh (scalar fallback) or guard intrinsics with BC_HAVE_AVX512 and an #else path.
+.PHONY: portable_check
+portable_check: $(B)/merged_tree.hh $(PORT_HDRS) $(COMPOSITE_HDRS) $(B)/TestHarness_ports.hh
+	$(CXX) -O1 -march=x86-64-v3 -std=c++20 -I. -Ibuild $(ZSTD_INC) -fsyntax-only tools/run_soc_main.cc && echo "portable_check: OK (x86-64-v3)"

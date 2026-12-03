@@ -1,0 +1,25 @@
+CHIA fast simulators
+Copyright (c) 2026, The Regents of the University of California (Regents).
+Licensed under the BSD 3-Clause license (LICENSE), except benchmarks/ (see benchmarks/LICENSE.md).
+
+The C++ simulators in this repository are behavioral models of hardware described in the following projects. They were
+written to match the RTL elaborated from them cycle for cycle, with the projects' Chisel sources and the Verilog generated
+from them as the reference. Port names, widths, module hierarchy and parameter values in configs/, simulators/*/modules.yaml
+and simulators/*/traces/specs/ were extracted from that generated Verilog.
+
+  BOOM (riscv-boom/riscv-boom)                 BSD 3-Clause, Copyright (c) 2012-2020 The Regents of the University of California;
+                                               parts Apache License 2.0, SiFive, Inc. (LICENSE.SiFive)
+  Rocket Chip (chipsalliance/rocket-chip)      BSD 3-Clause, Copyright (c) 2012-2014 The Regents of the University of California;
+                                               parts Apache License 2.0, SiFive, Inc. (LICENSE.SiFive)
+  Chipyard (ucb-bar/chipyard)                  BSD 3-Clause, Copyright (c) 2017-2020 The Regents of the University of California
+  testchipip (ucb-bar/testchipip)              BSD 3-Clause, Copyright (c) 2016-2020 The Regents of the University of California
+  riscv-isa-sim / fesvr (riscv-software-src)   BSD 3-Clause, Copyright (c) 2010-2017 The Regents of the University of California
+
+The harness models (simulators/*/modules/harness/) reproduce the behavior of Chipyard's test harness: the SimTSI/fesvr host,
+the serial TileLink bridge, SimDRAM and SimUART.
+
+harness/rtl/ contains C++ and SystemVerilog that is compiled together with the Chipyard Verilator harness to record golden
+traces. harness/rtl/bct_main.cc follows Chipyard's Verilator main (sims/verilator/wf_main.cc, BSD 3-Clause).
+
+The simulators link against zstd (facebook/zstd, BSD 3-Clause or GPL-2.0; used under BSD 3-Clause), which is not
+included. harness/ensure_zstd.sh downloads and builds it when no system copy is available.

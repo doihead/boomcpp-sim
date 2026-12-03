@@ -1,0 +1,1 @@
+FIR filtering / dot-product-heavy DSP kernel

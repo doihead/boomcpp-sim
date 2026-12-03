@@ -1,0 +1,817 @@
+config,simulator,bench,split,rtl_cycles,cycles,exact,ok,wall_s,cyc_s,threads
+medium,boomcpp (simulators/mediumboom),CCa,train,68188,68188,1,1,0.2391,285165.4,1
+medium,boomcpp (simulators/mediumboom),CCe,train,84648,84648,1,1,0.2944,287566.1,1
+medium,boomcpp (simulators/mediumboom),CCh,train,1527063,1527063,1,1,4.8009,318075.5,1
+medium,boomcpp (simulators/mediumboom),CCh_st,train,107438,107438,1,1,0.3724,288470.2,1
+medium,boomcpp (simulators/mediumboom),CCl,train,102253,102253,1,1,0.347,294636.4,1
+medium,boomcpp (simulators/mediumboom),CCm,train,68673,68673,1,1,0.2385,287966.0,1
+medium,boomcpp (simulators/mediumboom),CF1,train,42523,42523,1,1,0.1617,262973.5,1
+medium,boomcpp (simulators/mediumboom),CRf,train,149208,149208,1,1,0.5429,274836.2,1
+medium,boomcpp (simulators/mediumboom),CRm,train,86103,86103,1,1,0.3193,269696.5,1
+medium,boomcpp (simulators/mediumboom),CS1,train,48413,48413,1,1,0.1754,276000.2,1
+medium,boomcpp (simulators/mediumboom),CS3,train,144068,144068,1,1,0.4698,306641.8,1
+medium,boomcpp (simulators/mediumboom),DP1d,train,316248,316248,1,1,1.3865,228082.9,1
+medium,boomcpp (simulators/mediumboom),DP1f,train,168943,168943,1,1,0.6907,244591.7,1
+medium,boomcpp (simulators/mediumboom),DPT,train,100313,100313,1,1,0.3647,275023.4,1
+medium,boomcpp (simulators/mediumboom),DPTd,train,61578,61578,1,1,0.2323,265061.1,1
+medium,boomcpp (simulators/mediumboom),DPcvt,train,57353,57353,1,1,0.2145,267430.8,1
+medium,boomcpp (simulators/mediumboom),ED1,train,64658,64658,1,1,0.2143,301701.9,1
+medium,boomcpp (simulators/mediumboom),EF,train,68153,68153,1,1,0.2369,287691.0,1
+medium,boomcpp (simulators/mediumboom),EI,train,55738,55738,1,1,0.2029,274749.1,1
+medium,boomcpp (simulators/mediumboom),EM1,train,59493,59493,1,1,0.2079,286170.1,1
+medium,boomcpp (simulators/mediumboom),EM5,train,65623,65623,1,1,0.2227,294627.9,1
+medium,boomcpp (simulators/mediumboom),G_alt_taken,train,74323,74323,1,1,0.2549,291600.0,1
+medium,boomcpp (simulators/mediumboom),G_amo_chain,train,133473,133473,1,1,0.38,351252.8,1
+medium,boomcpp (simulators/mediumboom),G_biased_mispred,train,146173,146173,1,1,0.5018,291285.8,1
+medium,boomcpp (simulators/mediumboom),G_biased_tight,train,68893,68893,1,1,0.2325,296257.1,1
+medium,boomcpp (simulators/mediumboom),G_br_cap,train,104613,104613,1,1,0.3442,303888.2,1
+medium,boomcpp (simulators/mediumboom),G_br_dense,train,300588,300588,1,1,0.9715,309395.4,1
+medium,boomcpp (simulators/mediumboom),G_br_mispredict,train,262503,262503,1,1,0.8301,316240.0,1
+medium,boomcpp (simulators/mediumboom),G_cond_taken,train,107203,107203,1,1,0.343,312517.2,1
+medium,boomcpp (simulators/mediumboom),G_conflict,train,125033,125033,1,1,0.4435,281916.5,1
+medium,boomcpp (simulators/mediumboom),G_conflict_int,train,775793,775793,1,1,2.6706,290488.6,1
+medium,boomcpp (simulators/mediumboom),G_dcport_contend,train,72243,72243,1,1,0.2511,287649.2,1
+medium,boomcpp (simulators/mediumboom),G_dense_alu,train,43513,43513,1,1,0.1654,263085.7,1
+medium,boomcpp (simulators/mediumboom),G_fadd_chain,train,63688,63688,1,1,0.208,306206.4,1
+medium,boomcpp (simulators/mediumboom),G_fence_serial,train,137533,137533,1,1,0.4053,339301.6,1
+medium,boomcpp (simulators/mediumboom),G_fetch_taken,train,106958,106958,1,1,0.3491,306423.5,1
+medium,boomcpp (simulators/mediumboom),G_fma_chain,train,63688,63688,1,1,0.2055,309966.7,1
+medium,boomcpp (simulators/mediumboom),G_fp_chain_add,train,78258,78258,1,1,0.2543,307793.6,1
+medium,boomcpp (simulators/mediumboom),G_fp_div,train,82278,82278,1,1,0.244,337237.3,1
+medium,boomcpp (simulators/mediumboom),G_fp_reg_press,train,67908,67908,1,1,0.2322,292435.1,1
+medium,boomcpp (simulators/mediumboom),G_fp_sqrt,train,113053,113053,1,1,0.3202,353052.9,1
+medium,boomcpp (simulators/mediumboom),G_icache_stress,train,339818,339818,1,1,1.1063,307174.3,1
+medium,boomcpp (simulators/mediumboom),G_indirect_br,train,243438,243438,1,1,0.7513,324009.5,1
+medium,boomcpp (simulators/mediumboom),G_indirect_pure,train,219918,219918,1,1,0.71,309765.0,1
+medium,boomcpp (simulators/mediumboom),G_int2fp_chain,train,207073,207073,1,1,0.5861,353294.0,1
+medium,boomcpp (simulators/mediumboom),G_int_div_var,train,179573,179573,1,1,0.4712,381102.2,1
+medium,boomcpp (simulators/mediumboom),G_int_reg_press,train,153503,153503,1,1,0.4499,341192.6,1
+medium,boomcpp (simulators/mediumboom),G_l1d_chase,train,119263,119263,1,1,0.4019,296718.9,1
+medium,boomcpp (simulators/mediumboom),G_l2_chase,train,831108,831108,1,1,2.7597,301153.9,1
+medium,boomcpp (simulators/mediumboom),G_ld_alu_chain,train,115233,115233,1,1,0.3656,315199.9,1
+medium,boomcpp (simulators/mediumboom),G_ld_burst,train,63723,63723,1,1,0.2376,268166.6,1
+medium,boomcpp (simulators/mediumboom),G_ldq_press,train,47733,47733,1,1,0.1701,280558.3,1
+medium,boomcpp (simulators/mediumboom),G_loop_pred,train,208458,208458,1,1,0.6755,308606.0,1
+medium,boomcpp (simulators/mediumboom),G_lr_sc_loop,train,223753,223753,1,1,0.6363,351674.0,1
+medium,boomcpp (simulators/mediumboom),G_mem_dep_pred,train,88388,88388,1,1,0.3024,292312.5,1
+medium,boomcpp (simulators/mediumboom),G_mem_iq_press,train,101073,101073,1,1,0.3257,310315.6,1
+medium,boomcpp (simulators/mediumboom),G_mem_order,train,297068,297068,1,1,0.876,339114.0,1
+medium,boomcpp (simulators/mediumboom),G_miss_chain,train,405108,405108,1,1,1.3766,294279.2,1
+medium,boomcpp (simulators/mediumboom),G_mixed_iq,train,99658,99658,1,1,0.3181,313291.4,1
+medium,boomcpp (simulators/mediumboom),G_mshr_full,train,605403,605403,1,1,2.3035,262823.7,1
+medium,boomcpp (simulators/mediumboom),G_rand_chase,train,455293,455293,1,1,1.5806,288054.5,1
+medium,boomcpp (simulators/mediumboom),G_ras_deep,train,124563,124563,1,1,0.411,303039.2,1
+medium,boomcpp (simulators/mediumboom),G_ret_multi,train,209378,209378,1,1,0.6642,315215.3,1
+medium,boomcpp (simulators/mediumboom),G_rob_press,train,54338,54338,1,1,0.1846,294336.6,1
+medium,boomcpp (simulators/mediumboom),G_seq_l2_ld,train,211033,211033,1,1,0.7406,284967.6,1
+medium,boomcpp (simulators/mediumboom),G_spec_wake,train,415868,415868,1,1,1.4986,277505.8,1
+medium,boomcpp (simulators/mediumboom),G_sq_full,train,63718,63718,1,1,0.2142,297411.0,1
+medium,boomcpp (simulators/mediumboom),G_stfwd_fail,train,330003,330003,1,1,0.933,353712.6,1
+medium,boomcpp (simulators/mediumboom),G_stld_fwd,train,178658,178658,1,1,0.5515,323936.2,1
+medium,boomcpp (simulators/mediumboom),G_stride_ld,train,109783,109783,1,1,0.4193,261801.3,1
+medium,boomcpp (simulators/mediumboom),G_taken_work,train,90498,90498,1,1,0.301,300640.3,1
+medium,boomcpp (simulators/mediumboom),MC,train,2843398,2843398,1,1,9.7067,292932.0,1
+medium,boomcpp (simulators/mediumboom),MCS,train,5755453,5755453,1,1,17.8332,322737.4,1
+medium,boomcpp (simulators/mediumboom),MD,train,310223,310223,1,1,1.1956,259473.0,1
+medium,boomcpp (simulators/mediumboom),MI,train,128288,128288,1,1,0.4402,291445.8,1
+medium,boomcpp (simulators/mediumboom),MIM,train,375533,375533,1,1,1.2615,297679.4,1
+medium,boomcpp (simulators/mediumboom),MIM2,train,299378,299378,1,1,1.0166,294499.5,1
+medium,boomcpp (simulators/mediumboom),MIP,train,134153,134153,1,1,0.4352,308258.4,1
+medium,boomcpp (simulators/mediumboom),ML2,train,2470143,2470143,1,1,7.9058,312448.7,1
+medium,boomcpp (simulators/mediumboom),ML2_BW_ld,train,771968,771968,1,1,3.149,245146.6,1
+medium,boomcpp (simulators/mediumboom),ML2_BW_ldst,train,1144373,1144373,1,1,5.0176,228073.1,1
+medium,boomcpp (simulators/mediumboom),ML2_BW_st,train,950668,950668,1,1,3.7259,255148.2,1
+medium,boomcpp (simulators/mediumboom),ML2_st,train,3390123,3390123,1,1,11.0939,305583.2,1
+medium,boomcpp (simulators/mediumboom),STL2,train,154783,154783,1,1,0.5995,258168.7,1
+medium,boomcpp (simulators/mediumboom),STL2b,train,1893848,1893848,1,1,6.6016,286877.7,1
+medium,boomcpp (simulators/mediumboom),STc,train,69843,69843,1,1,0.2521,277099.3,1
+medium,boomcpp (simulators/mediumboom),bb_levenshtein,train,258863,258863,1,1,0.9263,279461.9,1
+medium,boomcpp (simulators/mediumboom),bb_whetstone,holdout,475088,475088,1,1,1.5824,300238.2,1
+medium,boomcpp (simulators/mediumboom),cmp_cjpeg_rose64,holdout,5133243,5133243,1,1,18.6712,274928.4,1
+medium,boomcpp (simulators/mediumboom),cmp_core_sml,holdout,3911893,3911893,1,1,14.1849,275778.1,1
+medium,boomcpp (simulators/mediumboom),cmp_linear_alg_sml,holdout,3577298,3577298,1,1,13.5851,263325.1,1
+medium,boomcpp (simulators/mediumboom),cmp_nnet_sml,holdout,2572803,2572803,1,1,9.6179,267502.6,1
+medium,boomcpp (simulators/mediumboom),cmp_parser_12k,holdout,5934588,5934588,1,1,20.8679,284387.9,1
+medium,boomcpp (simulators/mediumboom),cmp_radix2_sml,holdout,1546088,1546088,1,1,6.1906,249748.8,1
+medium,boomcpp (simulators/mediumboom),cmp_sha_sml,holdout,292343,292343,1,1,1.0622,275235.8,1
+medium,boomcpp (simulators/mediumboom),cmp_zip_sml,holdout,685723,685723,1,1,2.5764,266152.5,1
+medium,boomcpp (simulators/mediumboom),em_aha_mont64,holdout,1482573,1482573,1,1,4.9576,299048.7,1
+medium,boomcpp (simulators/mediumboom),em_crc32,holdout,2694723,2694723,1,1,9.4022,286607.1,1
+medium,boomcpp (simulators/mediumboom),em_depthconv,holdout,1984068,1984068,1,1,7.0233,282498.9,1
+medium,boomcpp (simulators/mediumboom),em_edn,holdout,1874613,1874613,1,1,6.6278,282840.6,1
+medium,boomcpp (simulators/mediumboom),em_huffbench,holdout,2731893,2731893,1,1,9.4505,289072.7,1
+medium,boomcpp (simulators/mediumboom),em_matmult_int,holdout,1536583,1536583,1,1,5.3738,285938.5,1
+medium,boomcpp (simulators/mediumboom),em_md5sum,holdout,1972563,1972563,1,1,6.7235,293382.8,1
+medium,boomcpp (simulators/mediumboom),em_nettle_aes,holdout,2623323,2623323,1,1,9.0547,289721.1,1
+medium,boomcpp (simulators/mediumboom),em_nettle_sha256,holdout,2674768,2674768,1,1,10.7867,247970.1,1
+medium,boomcpp (simulators/mediumboom),em_nsichneu,holdout,4167938,4167938,1,1,13.7826,302405.9,1
+medium,boomcpp (simulators/mediumboom),em_picojpeg,holdout,2512593,2512593,1,1,9.1581,274358.7,1
+medium,boomcpp (simulators/mediumboom),em_qrduino,holdout,3491103,3491103,1,1,12.3419,282865.2,1
+medium,boomcpp (simulators/mediumboom),em_sglib_combined,holdout,3254273,3254273,1,1,11.7527,276895.6,1
+medium,boomcpp (simulators/mediumboom),em_slre,holdout,1943913,1943913,1,1,7.6303,254761.0,1
+medium,boomcpp (simulators/mediumboom),em_statemate,holdout,1622658,1622658,1,1,6.388,254015.7,1
+medium,boomcpp (simulators/mediumboom),em_tarfind,holdout,1614433,1614433,1,1,5.8024,278236.5,1
+medium,boomcpp (simulators/mediumboom),em_ud,holdout,3100573,3100573,1,1,10.2998,301033.1,1
+medium,boomcpp (simulators/mediumboom),em_wikisort,holdout,1961538,1961538,1,1,7.0106,279795.2,1
+medium,boomcpp (simulators/mediumboom),em_xgboost,holdout,4639843,4639843,1,1,18.2196,254661.7,1
+medium,boomcpp (simulators/mediumboom),lv_exptree,train,253158,253158,1,1,0.9384,269765.0,1
+medium,boomcpp (simulators/mediumboom),lv_floyd_warshall,holdout,2440413,2440413,1,1,8.3136,293544.0,1
+medium,boomcpp (simulators/mediumboom),lv_gemm,holdout,3730853,3730853,1,1,14.8051,251998.6,1
+medium,boomcpp (simulators/mediumboom),lv_salsa20,train,4945663,4945663,1,1,16.9496,291785.9,1
+medium,boomcpp (simulators/mediumboom),lv_towers,holdout,4137043,4137043,1,1,16.4478,251526.0,1
+medium,boomcpp (simulators/mediumboom),mb_susan,holdout,2057633,2057633,1,1,7.8128,263365.4,1
+medium,boomcpp (simulators/mediumboom),tb_anagram,holdout,1141853,1141853,1,1,4.2701,267404.4,1
+medium,boomcpp (simulators/mediumboom),tb_audiobeam,train,969933,969933,1,1,3.8224,253748.0,1
+medium,boomcpp (simulators/mediumboom),tb_binarysearch,holdout,600098,600098,1,1,1.8624,322222.3,1
+medium,boomcpp (simulators/mediumboom),tb_duff,train,251343,251343,1,1,0.8712,288485.8,1
+medium,boomcpp (simulators/mediumboom),tb_epic,train,1985023,1985023,1,1,7.3529,269965.8,1
+medium,boomcpp (simulators/mediumboom),tb_filterbank,train,2188858,2188858,1,1,7.5806,288744.7,1
+medium,boomcpp (simulators/mediumboom),tb_fmref,train,1334443,1334443,1,1,4.6802,285122.4,1
+medium,boomcpp (simulators/mediumboom),tb_h264_dec,train,2032053,2032053,1,1,6.9691,291579.3,1
+medium,boomcpp (simulators/mediumboom),tb_iir,holdout,257893,257893,1,1,0.9297,277385.3,1
+medium,boomcpp (simulators/mediumboom),tb_lift,train,924423,924423,1,1,3.2646,283166.1,1
+medium,boomcpp (simulators/mediumboom),tb_lms,holdout,251128,251128,1,1,0.9113,275569.8,1
+medium,boomcpp (simulators/mediumboom),tb_petrinet,train,291783,291783,1,1,1.0372,281330.6,1
+medium,boomcpp (simulators/mediumboom),tb_powerwindow,holdout,2579923,2579923,1,1,10.2311,252165.8,1
+medium,boomcpp (simulators/mediumboom),tb_prime,train,642113,642113,1,1,2.0603,311665.3,1
+medium,boomcpp (simulators/mediumboom),tb_recursion,holdout,248928,248928,1,1,0.8945,278291.5,1
+medium,verilator1,CCa,train,68188,68188,1,1,22.5203,3027.8,1
+medium,verilator1,CCe,train,84648,84648,1,1,28.1721,3004.7,1
+medium,verilator1,CCh,train,1527063,1527063,1,1,507.6258,3008.2,1
+medium,verilator1,CCh_st,train,107438,107438,1,1,35.7128,3008.4,1
+medium,verilator1,CCl,train,102253,102253,1,1,33.9315,3013.5,1
+medium,verilator1,CCm,train,68673,68673,1,1,22.7533,3018.2,1
+medium,verilator1,CF1,train,42523,42523,1,1,14.131,3009.2,1
+medium,verilator1,CRf,train,149208,149208,1,1,49.3423,3023.9,1
+medium,verilator1,CRm,train,86103,86103,1,1,28.8337,2986.2,1
+medium,verilator1,CS1,train,48413,48413,1,1,16.069,3012.8,1
+medium,verilator1,CS3,train,144068,144068,1,1,47.6104,3026.0,1
+medium,verilator1,DP1d,train,316248,316248,1,1,105.3498,3001.9,1
+medium,verilator1,DP1f,train,168943,168943,1,1,56.3452,2998.4,1
+medium,verilator1,DPT,train,100313,100313,1,1,33.3035,3012.1,1
+medium,verilator1,DPTd,train,61578,61578,1,1,20.5115,3002.1,1
+medium,verilator1,DPcvt,train,57353,57353,1,1,19.0036,3018.0,1
+medium,verilator1,ED1,train,64658,64658,1,1,21.5645,2998.4,1
+medium,verilator1,EF,train,68153,68153,1,1,22.6185,3013.2,1
+medium,verilator1,EI,train,55738,55738,1,1,18.4696,3017.8,1
+medium,verilator1,EM1,train,59493,59493,1,1,19.9323,2984.8,1
+medium,verilator1,EM5,train,65623,65623,1,1,21.7759,3013.6,1
+medium,verilator1,G_alt_taken,train,74323,74323,1,1,24.5864,3022.9,1
+medium,verilator1,G_amo_chain,train,133473,133473,1,1,45.0414,2963.3,1
+medium,verilator1,G_biased_mispred,train,146173,146173,1,1,48.094,3039.3,1
+medium,verilator1,G_biased_tight,train,68893,68893,1,1,22.9025,3008.1,1
+medium,verilator1,G_br_cap,train,104613,104613,1,1,34.6915,3015.5,1
+medium,verilator1,G_br_dense,train,300588,300588,1,1,99.5645,3019.0,1
+medium,verilator1,G_br_mispredict,train,262503,262503,1,1,87.4956,3000.2,1
+medium,verilator1,G_cond_taken,train,107203,107203,1,1,35.9229,2984.2,1
+medium,verilator1,G_conflict,train,125033,125033,1,1,42.0246,2975.2,1
+medium,verilator1,G_conflict_int,train,775793,775793,1,1,261.5927,2965.7,1
+medium,verilator1,G_dcport_contend,train,72243,72243,1,1,23.9536,3016.0,1
+medium,verilator1,G_dense_alu,train,43513,43513,1,1,14.4652,3008.1,1
+medium,verilator1,G_fadd_chain,train,63688,63688,1,1,21.417,2973.7,1
+medium,verilator1,G_fence_serial,train,137533,137533,1,1,45.7117,3008.7,1
+medium,verilator1,G_fetch_taken,train,106958,106958,1,1,35.3153,3028.7,1
+medium,verilator1,G_fma_chain,train,63688,63688,1,1,21.3499,2983.1,1
+medium,verilator1,G_fp_chain_add,train,78258,78258,1,1,26.0214,3007.4,1
+medium,verilator1,G_fp_div,train,82278,82278,1,1,27.6116,2979.8,1
+medium,verilator1,G_fp_reg_press,train,67908,67908,1,1,22.6442,2998.9,1
+medium,verilator1,G_fp_sqrt,train,113053,113053,1,1,37.8189,2989.3,1
+medium,verilator1,G_icache_stress,train,339818,339818,1,1,113.3379,2998.3,1
+medium,verilator1,G_indirect_br,train,243438,243438,1,1,80.788,3013.3,1
+medium,verilator1,G_indirect_pure,train,219918,219918,1,1,72.5078,3033.0,1
+medium,verilator1,G_int2fp_chain,train,207073,207073,1,1,69.4545,2981.4,1
+medium,verilator1,G_int_div_var,train,179573,179573,1,1,60.4214,2972.0,1
+medium,verilator1,G_int_reg_press,train,153503,153503,1,1,51.3069,2991.9,1
+medium,verilator1,G_l1d_chase,train,119263,119263,1,1,39.2982,3034.8,1
+medium,verilator1,G_l2_chase,train,831108,831108,1,1,276.9301,3001.1,1
+medium,verilator1,G_ld_alu_chain,train,115233,115233,1,1,38.5075,2992.5,1
+medium,verilator1,G_ld_burst,train,63723,63723,1,1,21.0843,3022.3,1
+medium,verilator1,G_ldq_press,train,47733,47733,1,1,15.7645,3027.9,1
+medium,verilator1,G_loop_pred,train,208458,208458,1,1,68.7619,3031.6,1
+medium,verilator1,G_lr_sc_loop,train,223753,223753,1,1,74.3198,3010.7,1
+medium,verilator1,G_mem_dep_pred,train,88388,88388,1,1,29.6246,2983.6,1
+medium,verilator1,G_mem_iq_press,train,101073,101073,1,1,33.7181,2997.6,1
+medium,verilator1,G_mem_order,train,297068,297068,1,1,99.1999,2994.6,1
+medium,verilator1,G_miss_chain,train,405108,405108,1,1,134.843,3004.3,1
+medium,verilator1,G_mixed_iq,train,99658,99658,1,1,33.3201,2990.9,1
+medium,verilator1,G_mshr_full,train,605403,605403,1,1,199.6116,3032.9,1
+medium,verilator1,G_rand_chase,train,455293,455293,1,1,153.1969,2971.9,1
+medium,verilator1,G_ras_deep,train,124563,124563,1,1,41.6709,2989.2,1
+medium,verilator1,G_ret_multi,train,209378,209378,1,1,69.2025,3025.6,1
+medium,verilator1,G_rob_press,train,54338,54338,1,1,18.1162,2999.4,1
+medium,verilator1,G_seq_l2_ld,train,211033,211033,1,1,71.1213,2967.2,1
+medium,verilator1,G_spec_wake,train,415868,415868,1,1,138.1798,3009.6,1
+medium,verilator1,G_sq_full,train,63718,63718,1,1,21.4036,2977.0,1
+medium,verilator1,G_stfwd_fail,train,330003,330003,1,1,109.6708,3009.0,1
+medium,verilator1,G_stld_fwd,train,178658,178658,1,1,59.5546,2999.9,1
+medium,verilator1,G_stride_ld,train,109783,109783,1,1,36.5165,3006.4,1
+medium,verilator1,G_taken_work,train,90498,90498,1,1,30.0544,3011.1,1
+medium,verilator1,MC,train,2843398,2843398,1,1,955.1589,2976.9,1
+medium,verilator1,MCS,train,5755453,5755453,1,1,1919.4234,2998.5,1
+medium,verilator1,MD,train,310223,310223,1,1,103.2431,3004.8,1
+medium,verilator1,MI,train,128288,128288,1,1,42.6056,3011.1,1
+medium,verilator1,MIM,train,375533,375533,1,1,125.8489,2984.0,1
+medium,verilator1,MIM2,train,299378,299378,1,1,99.6198,3005.2,1
+medium,verilator1,MIP,train,134153,134153,1,1,44.3843,3022.5,1
+medium,verilator1,ML2,train,2470143,2470143,1,1,831.2026,2971.8,1
+medium,verilator1,ML2_BW_ld,train,771968,771968,1,1,256.2909,3012.1,1
+medium,verilator1,ML2_BW_ldst,train,1144373,1144373,1,1,383.419,2984.7,1
+medium,verilator1,ML2_BW_st,train,950668,950668,1,1,317.4731,2994.5,1
+medium,verilator1,ML2_st,train,3390123,3390123,1,1,1134.7076,2987.7,1
+medium,verilator1,STL2,train,154783,154783,1,1,51.6871,2994.6,1
+medium,verilator1,STL2b,train,1893848,1893848,1,1,634.8782,2983.0,1
+medium,verilator1,STc,train,69843,69843,1,1,22.7988,3063.4,1
+medium,verilator1,bb_levenshtein,train,258863,258863,1,1,85.553,3025.8,1
+medium,verilator1,bb_whetstone,holdout,475088,475088,1,1,157.7473,3011.7,1
+medium,verilator1,cmp_cjpeg_rose64,holdout,5133243,5133243,1,1,1681.0143,3053.7,1
+medium,verilator1,cmp_core_sml,holdout,3911893,3911893,1,1,1295.6668,3019.2,1
+medium,verilator1,cmp_linear_alg_sml,holdout,3577298,3577298,1,1,1184.5622,3019.9,1
+medium,verilator1,cmp_nnet_sml,holdout,2572803,2572803,1,1,850.0212,3026.8,1
+medium,verilator1,cmp_parser_12k,holdout,5934588,5934588,1,1,1954.8155,3035.9,1
+medium,verilator1,cmp_radix2_sml,holdout,1546088,1546088,1,1,513.758,3009.4,1
+medium,verilator1,cmp_sha_sml,holdout,292343,292343,1,1,96.7807,3020.7,1
+medium,verilator1,cmp_zip_sml,holdout,685723,685723,1,1,225.7216,3037.9,1
+medium,verilator1,em_aha_mont64,holdout,1482573,1482573,1,1,489.4566,3029.0,1
+medium,verilator1,em_crc32,holdout,2694723,2694723,1,1,908.367,2966.6,1
+medium,verilator1,em_depthconv,holdout,1984068,1984068,1,1,666.6112,2976.3,1
+medium,verilator1,em_edn,holdout,1874613,1874613,1,1,625.0618,2999.1,1
+medium,verilator1,em_huffbench,holdout,2731893,2731893,1,1,908.3174,3007.6,1
+medium,verilator1,em_matmult_int,holdout,1536583,1536583,1,1,507.0791,3030.3,1
+medium,verilator1,em_md5sum,holdout,1972563,1972563,1,1,649.473,3037.2,1
+medium,verilator1,em_nettle_aes,holdout,2623323,2623323,1,1,858.0867,3057.2,1
+medium,verilator1,em_nettle_sha256,holdout,2674768,2674768,1,1,881.0862,3035.8,1
+medium,verilator1,em_nsichneu,holdout,4167938,4167938,1,1,1396.7835,2984.0,1
+medium,verilator1,em_picojpeg,holdout,2512593,2512593,1,1,837.3338,3000.7,1
+medium,verilator1,em_qrduino,holdout,3491103,3491103,1,1,1149.5932,3036.8,1
+medium,verilator1,em_sglib_combined,holdout,3254273,3254273,1,1,1085.1288,2999.0,1
+medium,verilator1,em_slre,holdout,1943913,1943913,1,1,643.4115,3021.3,1
+medium,verilator1,em_statemate,holdout,1622658,1622658,1,1,536.5076,3024.5,1
+medium,verilator1,em_tarfind,holdout,1614433,1614433,1,1,538.4875,2998.1,1
+medium,verilator1,em_ud,holdout,3100573,3100573,1,1,1033.2551,3000.8,1
+medium,verilator1,em_wikisort,holdout,1961538,1961538,1,1,654.2518,2998.1,1
+medium,verilator1,em_xgboost,holdout,4639843,4639843,1,1,1561.9443,2970.6,1
+medium,verilator1,lv_exptree,train,253158,253158,1,1,83.9063,3017.2,1
+medium,verilator1,lv_floyd_warshall,holdout,2440413,2440413,1,1,808.7273,3017.6,1
+medium,verilator1,lv_gemm,holdout,3730853,3730853,1,1,1242.6905,3002.2,1
+medium,verilator1,lv_salsa20,train,4945663,4945663,1,1,1627.6537,3038.5,1
+medium,verilator1,lv_towers,holdout,4137043,4137043,1,1,1366.827,3026.7,1
+medium,verilator1,mb_susan,holdout,2057633,2057633,1,1,677.5746,3036.8,1
+medium,verilator1,tb_anagram,holdout,1141853,1141853,1,1,385.3243,2963.4,1
+medium,verilator1,tb_audiobeam,train,969933,969933,1,1,322.7335,3005.4,1
+medium,verilator1,tb_binarysearch,holdout,600098,600098,1,1,201.2017,2982.6,1
+medium,verilator1,tb_duff,train,251343,251343,1,1,83.6556,3004.5,1
+medium,verilator1,tb_epic,train,1985023,1985023,1,1,652.4417,3042.5,1
+medium,verilator1,tb_filterbank,train,2188858,2188858,1,1,721.4143,3034.1,1
+medium,verilator1,tb_fmref,train,1334443,1334443,1,1,443.0806,3011.7,1
+medium,verilator1,tb_h264_dec,train,2032053,2032053,1,1,675.0926,3010.0,1
+medium,verilator1,tb_iir,holdout,257893,257893,1,1,87.1379,2959.6,1
+medium,verilator1,tb_lift,train,924423,924423,1,1,307.347,3007.8,1
+medium,verilator1,tb_lms,holdout,251128,251128,1,1,83.1906,3018.7,1
+medium,verilator1,tb_petrinet,train,291783,291783,1,1,95.8348,3044.6,1
+medium,verilator1,tb_powerwindow,holdout,2579923,2579923,1,1,847.4612,3044.3,1
+medium,verilator1,tb_prime,train,642113,642113,1,1,214.0353,3000.0,1
+medium,verilator1,tb_recursion,holdout,248928,248928,1,1,82.6578,3011.5,1
+medium,verilator4,CCa,train,68188,68188,1,1,10.2944,6623.8,4
+medium,verilator4,CCe,train,84648,84648,1,1,12.6937,6668.5,4
+medium,verilator4,CCh,train,1527063,1527063,1,1,227.439,6714.2,4
+medium,verilator4,CCh_st,train,107438,107438,1,1,15.8617,6773.4,4
+medium,verilator4,CCl,train,102253,102253,1,1,15.0895,6776.4,4
+medium,verilator4,CCm,train,68673,68673,1,1,10.4183,6591.6,4
+medium,verilator4,CF1,train,42523,42523,1,1,6.4958,6546.2,4
+medium,verilator4,CRf,train,149208,149208,1,1,22.3258,6683.2,4
+medium,verilator4,CRm,train,86103,86103,1,1,12.9349,6656.7,4
+medium,verilator4,CS1,train,48413,48413,1,1,7.4215,6523.3,4
+medium,verilator4,CS3,train,144068,144068,1,1,21.7204,6632.9,4
+medium,verilator4,DP1d,train,316248,316248,1,1,47.274,6689.7,4
+medium,verilator4,DP1f,train,168943,168943,1,1,25.5171,6620.8,4
+medium,verilator4,DPT,train,100313,100313,1,1,15.0675,6657.6,4
+medium,verilator4,DPTd,train,61578,61578,1,1,9.2248,6675.3,4
+medium,verilator4,DPcvt,train,57353,57353,1,1,8.7902,6524.6,4
+medium,verilator4,ED1,train,64658,64658,1,1,9.7827,6609.4,4
+medium,verilator4,EF,train,68153,68153,1,1,10.167,6703.4,4
+medium,verilator4,EI,train,55738,55738,1,1,8.3008,6714.8,4
+medium,verilator4,EM1,train,59493,59493,1,1,8.9959,6613.3,4
+medium,verilator4,EM5,train,65623,65623,1,1,9.8933,6633.1,4
+medium,verilator4,G_alt_taken,train,74323,74323,1,1,11.0254,6741.1,4
+medium,verilator4,G_amo_chain,train,133473,133473,1,1,19.8981,6707.8,4
+medium,verilator4,G_biased_mispred,train,146173,146173,1,1,21.5811,6773.2,4
+medium,verilator4,G_biased_tight,train,68893,68893,1,1,10.2506,6720.9,4
+medium,verilator4,G_br_cap,train,104613,104613,1,1,15.6538,6682.9,4
+medium,verilator4,G_br_dense,train,300588,300588,1,1,44.7685,6714.3,4
+medium,verilator4,G_br_mispredict,train,262503,262503,1,1,39.3122,6677.4,4
+medium,verilator4,G_cond_taken,train,107203,107203,1,1,16.0656,6672.8,4
+medium,verilator4,G_conflict,train,125033,125033,1,1,18.9101,6612.0,4
+medium,verilator4,G_conflict_int,train,775793,775793,1,1,117.9922,6574.9,4
+medium,verilator4,G_dcport_contend,train,72243,72243,1,1,10.8465,6660.5,4
+medium,verilator4,G_dense_alu,train,43513,43513,1,1,6.5263,6667.3,4
+medium,verilator4,G_fadd_chain,train,63688,63688,1,1,9.6016,6633.0,4
+medium,verilator4,G_fence_serial,train,137533,137533,1,1,20.9222,6573.5,4
+medium,verilator4,G_fetch_taken,train,106958,106958,1,1,15.9536,6704.3,4
+medium,verilator4,G_fma_chain,train,63688,63688,1,1,9.6912,6571.8,4
+medium,verilator4,G_fp_chain_add,train,78258,78258,1,1,11.8343,6612.8,4
+medium,verilator4,G_fp_div,train,82278,82278,1,1,12.4755,6595.2,4
+medium,verilator4,G_fp_reg_press,train,67908,67908,1,1,10.1626,6682.2,4
+medium,verilator4,G_fp_sqrt,train,113053,113053,1,1,17.0915,6614.6,4
+medium,verilator4,G_icache_stress,train,339818,339818,1,1,50.6252,6712.4,4
+medium,verilator4,G_indirect_br,train,243438,243438,1,1,36.2313,6719.0,4
+medium,verilator4,G_indirect_pure,train,219918,219918,1,1,32.8524,6694.1,4
+medium,verilator4,G_int2fp_chain,train,207073,207073,1,1,31.3653,6602.0,4
+medium,verilator4,G_int_div_var,train,179573,179573,1,1,27.2756,6583.6,4
+medium,verilator4,G_int_reg_press,train,153503,153503,1,1,23.2684,6597.1,4
+medium,verilator4,G_l1d_chase,train,119263,119263,1,1,17.9772,6634.1,4
+medium,verilator4,G_l2_chase,train,831108,831108,1,1,126.3732,6576.6,4
+medium,verilator4,G_ld_alu_chain,train,115233,115233,1,1,17.4203,6614.9,4
+medium,verilator4,G_ld_burst,train,63723,63723,1,1,9.4426,6748.4,4
+medium,verilator4,G_ldq_press,train,47733,47733,1,1,7.2049,6625.1,4
+medium,verilator4,G_loop_pred,train,208458,208458,1,1,30.7317,6783.2,4
+medium,verilator4,G_lr_sc_loop,train,223753,223753,1,1,34.0944,6562.8,4
+medium,verilator4,G_mem_dep_pred,train,88388,88388,1,1,13.0492,6773.4,4
+medium,verilator4,G_mem_iq_press,train,101073,101073,1,1,15.2297,6636.6,4
+medium,verilator4,G_mem_order,train,297068,297068,1,1,44.4958,6676.3,4
+medium,verilator4,G_miss_chain,train,405108,405108,1,1,62.0641,6527.2,4
+medium,verilator4,G_mixed_iq,train,99658,99658,1,1,15.0319,6629.8,4
+medium,verilator4,G_mshr_full,train,605403,605403,1,1,91.9325,6585.3,4
+medium,verilator4,G_rand_chase,train,455293,455293,1,1,68.6862,6628.6,4
+medium,verilator4,G_ras_deep,train,124563,124563,1,1,18.6237,6688.4,4
+medium,verilator4,G_ret_multi,train,209378,209378,1,1,31.5305,6640.5,4
+medium,verilator4,G_rob_press,train,54338,54338,1,1,8.2407,6593.8,4
+medium,verilator4,G_seq_l2_ld,train,211033,211033,1,1,31.8006,6636.1,4
+medium,verilator4,G_spec_wake,train,415868,415868,1,1,62.8445,6617.4,4
+medium,verilator4,G_sq_full,train,63718,63718,1,1,9.5151,6696.5,4
+medium,verilator4,G_stfwd_fail,train,330003,330003,1,1,49.7592,6632.0,4
+medium,verilator4,G_stld_fwd,train,178658,178658,1,1,27.0716,6599.5,4
+medium,verilator4,G_stride_ld,train,109783,109783,1,1,16.4483,6674.4,4
+medium,verilator4,G_taken_work,train,90498,90498,1,1,13.4789,6714.1,4
+medium,verilator4,MC,train,2843398,2843398,1,1,433.9533,6552.3,4
+medium,verilator4,MCS,train,5755453,5755453,1,1,875.7823,6571.8,4
+medium,verilator4,MD,train,310223,310223,1,1,46.5635,6662.4,4
+medium,verilator4,MI,train,128288,128288,1,1,19.0636,6729.5,4
+medium,verilator4,MIM,train,375533,375533,1,1,56.7959,6612.0,4
+medium,verilator4,MIM2,train,299378,299378,1,1,45.5849,6567.5,4
+medium,verilator4,MIP,train,134153,134153,1,1,20.7745,6457.6,4
+medium,verilator4,ML2,train,2470143,2470143,1,1,372.9061,6624.0,4
+medium,verilator4,ML2_BW_ld,train,771968,771968,1,1,118.0293,6540.5,4
+medium,verilator4,ML2_BW_ldst,train,1144373,1144373,1,1,174.9678,6540.5,4
+medium,verilator4,ML2_BW_st,train,950668,950668,1,1,145.6028,6529.2,4
+medium,verilator4,ML2_st,train,3390123,3390123,1,1,515.1152,6581.3,4
+medium,verilator4,STL2,train,154783,154783,1,1,23.5068,6584.6,4
+medium,verilator4,STL2b,train,1893848,1893848,1,1,286.5216,6609.8,4
+medium,verilator4,STc,train,69843,69843,1,1,10.5958,6591.6,4
+medium,verilator4,bb_levenshtein,train,258863,258863,1,1,38.6375,6699.8,4
+medium,verilator4,bb_whetstone,holdout,475088,475088,1,1,71.6533,6630.4,4
+medium,verilator4,cmp_cjpeg_rose64,holdout,5133243,5133243,1,1,762.7311,6730.1,4
+medium,verilator4,cmp_core_sml,holdout,3911893,3911893,1,1,579.7195,6747.9,4
+medium,verilator4,cmp_linear_alg_sml,holdout,3577298,3577298,1,1,529.2016,6759.8,4
+medium,verilator4,cmp_nnet_sml,holdout,2572803,2572803,1,1,381.6461,6741.3,4
+medium,verilator4,cmp_parser_12k,holdout,5934588,5934588,1,1,882.8967,6721.7,4
+medium,verilator4,cmp_radix2_sml,holdout,1546088,1546088,1,1,229.602,6733.8,4
+medium,verilator4,cmp_sha_sml,holdout,292343,292343,1,1,44.4226,6581.0,4
+medium,verilator4,cmp_zip_sml,holdout,685723,685723,1,1,101.991,6723.4,4
+medium,verilator4,em_aha_mont64,holdout,1482573,1482573,1,1,217.5735,6814.1,4
+medium,verilator4,em_crc32,holdout,2694723,2694723,1,1,403.6515,6675.9,4
+medium,verilator4,em_depthconv,holdout,1984068,1984068,1,1,297.3101,6673.4,4
+medium,verilator4,em_edn,holdout,1874613,1874613,1,1,279.6331,6703.8,4
+medium,verilator4,em_huffbench,holdout,2731893,2731893,1,1,404.1775,6759.1,4
+medium,verilator4,em_matmult_int,holdout,1536583,1536583,1,1,227.8945,6742.5,4
+medium,verilator4,em_md5sum,holdout,1972563,1972563,1,1,289.256,6819.4,4
+medium,verilator4,em_nettle_aes,holdout,2623323,2623323,1,1,384.6639,6819.8,4
+medium,verilator4,em_nettle_sha256,holdout,2674768,2674768,1,1,391.4489,6833.0,4
+medium,verilator4,em_nsichneu,holdout,4167938,4167938,1,1,633.357,6580.7,4
+medium,verilator4,em_picojpeg,holdout,2512593,2512593,1,1,372.9554,6737.0,4
+medium,verilator4,em_qrduino,holdout,3491103,3491103,1,1,522.5739,6680.6,4
+medium,verilator4,em_sglib_combined,holdout,3254273,3254273,1,1,494.7417,6577.7,4
+medium,verilator4,em_slre,holdout,1943913,1943913,1,1,290.1596,6699.5,4
+medium,verilator4,em_statemate,holdout,1622658,1622658,1,1,242.0243,6704.5,4
+medium,verilator4,em_tarfind,holdout,1614433,1614433,1,1,239.3394,6745.4,4
+medium,verilator4,em_ud,holdout,3100573,3100573,1,1,462.0304,6710.8,4
+medium,verilator4,em_wikisort,holdout,1961538,1961538,1,1,297.5693,6591.9,4
+medium,verilator4,em_xgboost,holdout,4639843,4639843,1,1,699.7304,6630.9,4
+medium,verilator4,lv_exptree,train,253158,253158,1,1,37.8249,6692.9,4
+medium,verilator4,lv_floyd_warshall,holdout,2440413,2440413,1,1,362.3448,6735.1,4
+medium,verilator4,lv_gemm,holdout,3730853,3730853,1,1,566.1838,6589.5,4
+medium,verilator4,lv_salsa20,train,4945663,4945663,1,1,724.8868,6822.7,4
+medium,verilator4,lv_towers,holdout,4137043,4137043,1,1,617.1765,6703.2,4
+medium,verilator4,mb_susan,holdout,2057633,2057633,1,1,303.6962,6775.3,4
+medium,verilator4,tb_anagram,holdout,1141853,1141853,1,1,169.9102,6720.3,4
+medium,verilator4,tb_audiobeam,train,969933,969933,1,1,150.5842,6441.1,4
+medium,verilator4,tb_binarysearch,holdout,600098,600098,1,1,90.0906,6661.0,4
+medium,verilator4,tb_duff,train,251343,251343,1,1,37.5431,6694.8,4
+medium,verilator4,tb_epic,train,1985023,1985023,1,1,292.5988,6784.1,4
+medium,verilator4,tb_filterbank,train,2188858,2188858,1,1,323.6426,6763.2,4
+medium,verilator4,tb_fmref,train,1334443,1334443,1,1,200.6304,6651.2,4
+medium,verilator4,tb_h264_dec,train,2032053,2032053,1,1,301.7461,6734.3,4
+medium,verilator4,tb_iir,holdout,257893,257893,1,1,38.7791,6650.3,4
+medium,verilator4,tb_lift,train,924423,924423,1,1,139.5273,6625.4,4
+medium,verilator4,tb_lms,holdout,251128,251128,1,1,37.4207,6710.9,4
+medium,verilator4,tb_petrinet,train,291783,291783,1,1,43.5081,6706.4,4
+medium,verilator4,tb_powerwindow,holdout,2579923,2579923,1,1,382.4071,6746.5,4
+medium,verilator4,tb_prime,train,642113,642113,1,1,99.0954,6479.7,4
+medium,verilator4,tb_recursion,holdout,248928,248928,1,1,36.9586,6735.3,4
+mega,boomcpp (simulators/megaboom),CCa,train,65968,65968,1,1,0.3038,217116.7,1
+mega,boomcpp (simulators/megaboom),CCe,train,70423,70423,1,1,0.317,222144.4,1
+mega,boomcpp (simulators/megaboom),CCh,train,1332108,1332108,1,1,5.7122,233205.6,1
+mega,boomcpp (simulators/megaboom),CCh_st,train,86648,86648,1,1,0.439,197382.2,1
+mega,boomcpp (simulators/megaboom),CCl,train,88238,88238,1,1,0.3878,227562.9,1
+mega,boomcpp (simulators/megaboom),CCm,train,65713,65713,1,1,0.3034,216556.3,1
+mega,boomcpp (simulators/megaboom),CF1,train,37688,37688,1,1,0.2005,187956.9,1
+mega,boomcpp (simulators/megaboom),CRf,train,113138,113138,1,1,0.6392,177013.1,1
+mega,boomcpp (simulators/megaboom),CRm,train,71598,71598,1,1,0.379,188930.9,1
+mega,boomcpp (simulators/megaboom),CS1,train,45943,45943,1,1,0.2303,199498.8,1
+mega,boomcpp (simulators/megaboom),CS3,train,117673,117673,1,1,0.5509,213618.7,1
+mega,boomcpp (simulators/megaboom),DP1d,train,179213,179213,1,1,1.232,145459.5,1
+mega,boomcpp (simulators/megaboom),DP1f,train,100928,100928,1,1,0.619,163062.6,1
+mega,boomcpp (simulators/megaboom),DPT,train,74063,74063,1,1,0.3925,188672.0,1
+mega,boomcpp (simulators/megaboom),DPTd,train,52478,52478,1,1,0.2576,203717.8,1
+mega,boomcpp (simulators/megaboom),DPcvt,train,46593,46593,1,1,0.249,187109.7,1
+mega,boomcpp (simulators/megaboom),ED1,train,61733,61733,1,1,0.2603,237187.1,1
+mega,boomcpp (simulators/megaboom),EF,train,62373,62373,1,1,0.2819,221257.3,1
+mega,boomcpp (simulators/megaboom),EI,train,45528,45528,1,1,0.2166,210180.8,1
+mega,boomcpp (simulators/megaboom),EM1,train,57743,57743,1,1,0.2467,234054.1,1
+mega,boomcpp (simulators/megaboom),EM5,train,63858,63858,1,1,0.2799,228145.1,1
+mega,boomcpp (simulators/megaboom),G_alt_taken,train,60778,60778,1,1,0.2915,208518.0,1
+mega,boomcpp (simulators/megaboom),G_amo_chain,train,123473,123473,1,1,0.4637,266277.5,1
+mega,boomcpp (simulators/megaboom),G_biased_mispred,train,104458,104458,1,1,0.5144,203064.2,1
+mega,boomcpp (simulators/megaboom),G_biased_tight,train,50208,50208,1,1,0.2386,210432.3,1
+mega,boomcpp (simulators/megaboom),G_br_cap,train,82883,82883,1,1,0.3786,218939.9,1
+mega,boomcpp (simulators/megaboom),G_br_dense,train,262828,262828,1,1,1.1488,228778.1,1
+mega,boomcpp (simulators/megaboom),G_br_mispredict,train,235823,235823,1,1,0.9897,238268.0,1
+mega,boomcpp (simulators/megaboom),G_cond_taken,train,70198,70198,1,1,0.3148,223020.2,1
+mega,boomcpp (simulators/megaboom),G_conflict,train,71133,71133,1,1,0.3206,221851.0,1
+mega,boomcpp (simulators/megaboom),G_conflict_int,train,172603,172603,1,1,0.9317,185255.1,1
+mega,boomcpp (simulators/megaboom),G_dcport_contend,train,53738,53738,1,1,0.2694,199491.4,1
+mega,boomcpp (simulators/megaboom),G_dense_alu,train,37528,37528,1,1,0.1929,194514.7,1
+mega,boomcpp (simulators/megaboom),G_fadd_chain,train,61913,61913,1,1,0.2665,232345.6,1
+mega,boomcpp (simulators/megaboom),G_fence_serial,train,131323,131323,1,1,0.5095,257748.0,1
+mega,boomcpp (simulators/megaboom),G_fetch_taken,train,74193,74193,1,1,0.3415,217242.2,1
+mega,boomcpp (simulators/megaboom),G_fma_chain,train,61913,61913,1,1,0.2724,227264.3,1
+mega,boomcpp (simulators/megaboom),G_fp_chain_add,train,76238,76238,1,1,0.3411,223498.2,1
+mega,boomcpp (simulators/megaboom),G_fp_div,train,80443,80443,1,1,0.3183,252715.4,1
+mega,boomcpp (simulators/megaboom),G_fp_reg_press,train,50113,50113,1,1,0.2393,209379.7,1
+mega,boomcpp (simulators/megaboom),G_fp_sqrt,train,111288,111288,1,1,0.4046,275088.8,1
+mega,boomcpp (simulators/megaboom),G_icache_stress,train,123643,123643,1,1,0.5368,230340.8,1
+mega,boomcpp (simulators/megaboom),G_indirect_br,train,210903,210903,1,1,0.8608,245012.5,1
+mega,boomcpp (simulators/megaboom),G_indirect_pure,train,201723,201723,1,1,0.8868,227475.2,1
+mega,boomcpp (simulators/megaboom),G_int2fp_chain,train,205083,205083,1,1,0.7376,278039.3,1
+mega,boomcpp (simulators/megaboom),G_int_div_var,train,177588,177588,1,1,0.581,305644.0,1
+mega,boomcpp (simulators/megaboom),G_int_reg_press,train,148438,148438,1,1,0.5424,273658.0,1
+mega,boomcpp (simulators/megaboom),G_l1d_chase,train,107688,107688,1,1,0.479,224801.1,1
+mega,boomcpp (simulators/megaboom),G_l2_chase,train,625088,625088,1,1,2.666,234470.1,1
+mega,boomcpp (simulators/megaboom),G_ld_alu_chain,train,109503,109503,1,1,0.4347,251881.0,1
+mega,boomcpp (simulators/megaboom),G_ld_burst,train,47883,47883,1,1,0.2355,203310.6,1
+mega,boomcpp (simulators/megaboom),G_ldq_press,train,38688,38688,1,1,0.199,194372.1,1
+mega,boomcpp (simulators/megaboom),G_loop_pred,train,196328,196328,1,1,0.8177,240104.7,1
+mega,boomcpp (simulators/megaboom),G_lr_sc_loop,train,209698,209698,1,1,0.7616,275350.1,1
+mega,boomcpp (simulators/megaboom),G_mem_dep_pred,train,69963,69963,1,1,0.333,210103.3,1
+mega,boomcpp (simulators/megaboom),G_mem_iq_press,train,97443,97443,1,1,0.4016,242608.8,1
+mega,boomcpp (simulators/megaboom),G_mem_order,train,303313,303313,1,1,1.1568,262193.5,1
+mega,boomcpp (simulators/megaboom),G_miss_chain,train,161708,161708,1,1,0.6977,231776.3,1
+mega,boomcpp (simulators/megaboom),G_mixed_iq,train,75103,75103,1,1,0.3254,230783.7,1
+mega,boomcpp (simulators/megaboom),G_mshr_full,train,267983,267983,1,1,1.6158,165852.8,1
+mega,boomcpp (simulators/megaboom),G_rand_chase,train,327593,327593,1,1,1.4218,230402.8,1
+mega,boomcpp (simulators/megaboom),G_ras_deep,train,95078,95078,1,1,0.4545,209196.4,1
+mega,boomcpp (simulators/megaboom),G_ret_multi,train,168378,168378,1,1,0.6696,251464.9,1
+mega,boomcpp (simulators/megaboom),G_rob_press,train,48318,48318,1,1,0.2369,203977.5,1
+mega,boomcpp (simulators/megaboom),G_seq_l2_ld,train,63168,63168,1,1,0.312,202467.7,1
+mega,boomcpp (simulators/megaboom),G_spec_wake,train,161273,161273,1,1,0.7694,209596.4,1
+mega,boomcpp (simulators/megaboom),G_sq_full,train,57733,57733,1,1,0.2722,212080.9,1
+mega,boomcpp (simulators/megaboom),G_stfwd_fail,train,301428,301428,1,1,1.0767,279956.6,1
+mega,boomcpp (simulators/megaboom),G_stld_fwd,train,151988,151988,1,1,0.6388,237934.7,1
+mega,boomcpp (simulators/megaboom),G_stride_ld,train,61043,61043,1,1,0.3142,194302.3,1
+mega,boomcpp (simulators/megaboom),G_taken_work,train,70438,70438,1,1,0.3235,217730.6,1
+mega,boomcpp (simulators/megaboom),MC,train,1096818,1096818,1,1,5.2744,207950.2,1
+mega,boomcpp (simulators/megaboom),MCS,train,3822503,3822503,1,1,14.3913,265612.7,1
+mega,boomcpp (simulators/megaboom),MD,train,201738,201738,1,1,1.1256,179219.3,1
+mega,boomcpp (simulators/megaboom),MI,train,107993,107993,1,1,0.4807,224660.2,1
+mega,boomcpp (simulators/megaboom),MIM,train,188918,188918,1,1,0.9501,198832.2,1
+mega,boomcpp (simulators/megaboom),MIM2,train,158858,158858,1,1,0.808,196616.7,1
+mega,boomcpp (simulators/megaboom),MIP,train,132513,132513,1,1,0.531,249572.8,1
+mega,boomcpp (simulators/megaboom),ML2,train,2429543,2429543,1,1,10.6404,228331.2,1
+mega,boomcpp (simulators/megaboom),ML2_BW_ld,train,689238,689238,1,1,4.0383,170673.7,1
+mega,boomcpp (simulators/megaboom),ML2_BW_ldst,train,693208,693208,1,1,4.7289,146590.8,1
+mega,boomcpp (simulators/megaboom),ML2_BW_st,train,688773,688773,1,1,3.9184,175778.1,1
+mega,boomcpp (simulators/megaboom),ML2_st,train,3146548,3146548,1,1,13.817,227729.5,1
+mega,boomcpp (simulators/megaboom),STL2,train,115808,115808,1,1,0.6515,177750.7,1
+mega,boomcpp (simulators/megaboom),STL2b,train,1439918,1439918,1,1,6.1764,233131.8,1
+mega,boomcpp (simulators/megaboom),STc,train,51368,51368,1,1,0.2662,192986.1,1
+mega,boomcpp (simulators/megaboom),bb_levenshtein,train,209198,209198,1,1,1.0709,195350.4,1
+mega,boomcpp (simulators/megaboom),bb_whetstone,holdout,459038,459038,1,1,1.9249,238470.5,1
+mega,boomcpp (simulators/megaboom),cmp_cjpeg_rose64,holdout,3798503,3798503,1,1,19.0614,199276.9,1
+mega,boomcpp (simulators/megaboom),cmp_core_sml,holdout,2949173,2949173,1,1,15.4102,191378.2,1
+mega,boomcpp (simulators/megaboom),cmp_linear_alg_sml,holdout,2537648,2537648,1,1,13.9535,181865.1,1
+mega,boomcpp (simulators/megaboom),cmp_nnet_sml,holdout,1896933,1896933,1,1,9.837,192836.3,1
+mega,boomcpp (simulators/megaboom),cmp_parser_12k,holdout,3550243,3550243,1,1,17.5992,201727.0,1
+mega,boomcpp (simulators/megaboom),cmp_radix2_sml,holdout,1005818,1005818,1,1,6.0061,167466.9,1
+mega,boomcpp (simulators/megaboom),cmp_sha_sml,holdout,259113,259113,1,1,1.363,190103.7,1
+mega,boomcpp (simulators/megaboom),cmp_zip_sml,holdout,530858,530858,1,1,2.6556,199898.0,1
+mega,boomcpp (simulators/megaboom),em_aha_mont64,holdout,1035573,1035573,1,1,4.8283,214480.6,1
+mega,boomcpp (simulators/megaboom),em_crc32,holdout,2739978,2739978,1,1,11.2238,244122.9,1
+mega,boomcpp (simulators/megaboom),em_depthconv,holdout,1206578,1206578,1,1,6.1811,195203.7,1
+mega,boomcpp (simulators/megaboom),em_edn,holdout,1249123,1249123,1,1,6.1454,203260.1,1
+mega,boomcpp (simulators/megaboom),em_huffbench,holdout,1936733,1936733,1,1,9.4471,205008.4,1
+mega,boomcpp (simulators/megaboom),em_matmult_int,holdout,834188,834188,1,1,4.231,197163.1,1
+mega,boomcpp (simulators/megaboom),em_md5sum,holdout,1192493,1192493,1,1,5.6872,209680.1,1
+mega,boomcpp (simulators/megaboom),em_nettle_aes,holdout,1365268,1365268,1,1,6.9634,196062.3,1
+mega,boomcpp (simulators/megaboom),em_nettle_sha256,holdout,1400718,1400718,1,1,8.3011,168738.5,1
+mega,boomcpp (simulators/megaboom),em_nsichneu,holdout,2203213,2203213,1,1,10.2288,215393.6,1
+mega,boomcpp (simulators/megaboom),em_picojpeg,holdout,1513718,1513718,1,1,8.3443,181408.4,1
+mega,boomcpp (simulators/megaboom),em_qrduino,holdout,2753783,2753783,1,1,14.4212,190954.4,1
+mega,boomcpp (simulators/megaboom),em_sglib_combined,holdout,2346828,2346828,1,1,12.4366,188703.4,1
+mega,boomcpp (simulators/megaboom),em_slre,holdout,1119888,1119888,1,1,6.8974,162362.6,1
+mega,boomcpp (simulators/megaboom),em_statemate,holdout,1228898,1228898,1,1,6.8515,179361.1,1
+mega,boomcpp (simulators/megaboom),em_tarfind,holdout,1121763,1121763,1,1,5.873,191002.9,1
+mega,boomcpp (simulators/megaboom),em_ud,holdout,2400613,2400613,1,1,10.737,223583.2,1
+mega,boomcpp (simulators/megaboom),em_wikisort,holdout,1362398,1362398,1,1,7.1247,191222.5,1
+mega,boomcpp (simulators/megaboom),em_xgboost,holdout,3652523,3652523,1,1,18.1407,201344.2,1
+mega,boomcpp (simulators/megaboom),lv_exptree,train,198903,198903,1,1,1.0091,197104.3,1
+mega,boomcpp (simulators/megaboom),lv_floyd_warshall,holdout,1904373,1904373,1,1,8.9467,212857.8,1
+mega,boomcpp (simulators/megaboom),lv_gemm,holdout,2418058,2418058,1,1,13.3488,181144.5,1
+mega,boomcpp (simulators/megaboom),lv_salsa20,train,2713408,2713408,1,1,13.2893,204180.2,1
+mega,boomcpp (simulators/megaboom),lv_towers,holdout,2455138,2455138,1,1,15.8605,154795.7,1
+mega,boomcpp (simulators/megaboom),mb_susan,holdout,1340103,1340103,1,1,7.289,183853.3,1
+mega,boomcpp (simulators/megaboom),tb_anagram,holdout,752668,752668,1,1,4.1249,182468.3,1
+mega,boomcpp (simulators/megaboom),tb_audiobeam,train,655298,655298,1,1,3.9513,165842.2,1
+mega,boomcpp (simulators/megaboom),tb_binarysearch,holdout,559863,559863,1,1,2.261,247616.8,1
+mega,boomcpp (simulators/megaboom),tb_duff,train,191398,191398,1,1,0.9468,202158.7,1
+mega,boomcpp (simulators/megaboom),tb_epic,train,1247733,1247733,1,1,6.7675,184370.0,1
+mega,boomcpp (simulators/megaboom),tb_filterbank,train,1759748,1759748,1,1,9.187,191548.3,1
+mega,boomcpp (simulators/megaboom),tb_fmref,train,1096618,1096618,1,1,5.2531,208754.8,1
+mega,boomcpp (simulators/megaboom),tb_h264_dec,train,1340778,1340778,1,1,6.0754,220688.5,1
+mega,boomcpp (simulators/megaboom),tb_iir,holdout,199148,199148,1,1,1.0563,188527.5,1
+mega,boomcpp (simulators/megaboom),tb_lift,train,553548,553548,1,1,3.1445,176035.4,1
+mega,boomcpp (simulators/megaboom),tb_lms,holdout,214658,214658,1,1,1.0931,196380.8,1
+mega,boomcpp (simulators/megaboom),tb_petrinet,train,219838,219838,1,1,1.107,198587.8,1
+mega,boomcpp (simulators/megaboom),tb_powerwindow,holdout,1759538,1759538,1,1,10.6089,165854.1,1
+mega,boomcpp (simulators/megaboom),tb_prime,train,616958,616958,1,1,2.595,237747.6,1
+mega,boomcpp (simulators/megaboom),tb_recursion,holdout,187613,187613,1,1,1.0082,186085.3,1
+mega,verilator1,CCa,train,65968,65968,1,1,38.0735,1732.6,1
+mega,verilator1,CCe,train,70423,70423,1,1,38.8684,1811.8,1
+mega,verilator1,CCh,train,1332108,1332108,1,1,732.4491,1818.7,1
+mega,verilator1,CCh_st,train,86648,86648,1,1,46.8574,1849.2,1
+mega,verilator1,CCl,train,88238,88238,1,1,48.8239,1807.3,1
+mega,verilator1,CCm,train,65713,65713,1,1,38.1283,1723.5,1
+mega,verilator1,CF1,train,37688,37688,1,1,21.8272,1726.7,1
+mega,verilator1,CRf,train,113138,113138,1,1,65.0606,1739.0,1
+mega,verilator1,CRm,train,71598,71598,1,1,39.6993,1803.5,1
+mega,verilator1,CS1,train,45943,45943,1,1,26.5697,1729.1,1
+mega,verilator1,CS3,train,117673,117673,1,1,67.8764,1733.6,1
+mega,verilator1,DP1d,train,179213,179213,1,1,96.9288,1848.9,1
+mega,verilator1,DP1f,train,100928,100928,1,1,55.9428,1804.1,1
+mega,verilator1,DPT,train,74063,74063,1,1,40.6259,1823.0,1
+mega,verilator1,DPTd,train,52478,52478,1,1,29.1156,1802.4,1
+mega,verilator1,DPcvt,train,46593,46593,1,1,27.0257,1724.0,1
+mega,verilator1,ED1,train,61733,61733,1,1,33.7735,1827.9,1
+mega,verilator1,EF,train,62373,62373,1,1,34.0928,1829.5,1
+mega,verilator1,EI,train,45528,45528,1,1,25.0921,1814.4,1
+mega,verilator1,EM1,train,57743,57743,1,1,32.1467,1796.2,1
+mega,verilator1,EM5,train,63858,63858,1,1,34.8302,1833.4,1
+mega,verilator1,G_alt_taken,train,60778,60778,1,1,34.8475,1744.1,1
+mega,verilator1,G_amo_chain,train,123473,123473,1,1,67.6064,1826.3,1
+mega,verilator1,G_biased_mispred,train,104458,104458,1,1,60.002,1740.9,1
+mega,verilator1,G_biased_tight,train,50208,50208,1,1,26.9156,1865.4,1
+mega,verilator1,G_br_cap,train,82883,82883,1,1,48.0375,1725.4,1
+mega,verilator1,G_br_dense,train,262828,262828,1,1,141.9409,1851.7,1
+mega,verilator1,G_br_mispredict,train,235823,235823,1,1,131.1967,1797.5,1
+mega,verilator1,G_cond_taken,train,70198,70198,1,1,38.7193,1813.0,1
+mega,verilator1,G_conflict,train,71133,71133,1,1,38.7238,1836.9,1
+mega,verilator1,G_conflict_int,train,172603,172603,1,1,96.4238,1790.0,1
+mega,verilator1,G_dcport_contend,train,53738,53738,1,1,31.0887,1728.5,1
+mega,verilator1,G_dense_alu,train,37528,37528,1,1,21.7323,1726.8,1
+mega,verilator1,G_fadd_chain,train,61913,61913,1,1,34.5753,1790.7,1
+mega,verilator1,G_fence_serial,train,131323,131323,1,1,76.288,1721.4,1
+mega,verilator1,G_fetch_taken,train,74193,74193,1,1,42.9087,1729.1,1
+mega,verilator1,G_fma_chain,train,61913,61913,1,1,34.4945,1794.9,1
+mega,verilator1,G_fp_chain_add,train,76238,76238,1,1,43.8992,1736.7,1
+mega,verilator1,G_fp_div,train,80443,80443,1,1,44.792,1795.9,1
+mega,verilator1,G_fp_reg_press,train,50113,50113,1,1,27.5795,1817.0,1
+mega,verilator1,G_fp_sqrt,train,111288,111288,1,1,62.4248,1782.8,1
+mega,verilator1,G_icache_stress,train,123643,123643,1,1,64.9363,1904.1,1
+mega,verilator1,G_indirect_br,train,210903,210903,1,1,117.6297,1792.9,1
+mega,verilator1,G_indirect_pure,train,201723,201723,1,1,114.7366,1758.1,1
+mega,verilator1,G_int2fp_chain,train,205083,205083,1,1,113.2722,1810.5,1
+mega,verilator1,G_int_div_var,train,177588,177588,1,1,100.1508,1773.2,1
+mega,verilator1,G_int_reg_press,train,148438,148438,1,1,83.5254,1777.2,1
+mega,verilator1,G_l1d_chase,train,107688,107688,1,1,62.7166,1717.1,1
+mega,verilator1,G_l2_chase,train,625088,625088,1,1,346.4739,1804.1,1
+mega,verilator1,G_ld_alu_chain,train,109503,109503,1,1,61.5881,1778.0,1
+mega,verilator1,G_ld_burst,train,47883,47883,1,1,26.068,1836.9,1
+mega,verilator1,G_ldq_press,train,38688,38688,1,1,22.4402,1724.1,1
+mega,verilator1,G_loop_pred,train,196328,196328,1,1,106.9117,1836.4,1
+mega,verilator1,G_lr_sc_loop,train,209698,209698,1,1,121.0289,1732.6,1
+mega,verilator1,G_mem_dep_pred,train,69963,69963,1,1,38.9135,1797.9,1
+mega,verilator1,G_mem_iq_press,train,97443,97443,1,1,53.0375,1837.2,1
+mega,verilator1,G_mem_order,train,303313,303313,1,1,168.396,1801.2,1
+mega,verilator1,G_miss_chain,train,161708,161708,1,1,93.105,1736.8,1
+mega,verilator1,G_mixed_iq,train,75103,75103,1,1,40.6565,1847.3,1
+mega,verilator1,G_mshr_full,train,267983,267983,1,1,153.156,1749.7,1
+mega,verilator1,G_rand_chase,train,327593,327593,1,1,182.1597,1798.4,1
+mega,verilator1,G_ras_deep,train,95078,95078,1,1,51.297,1853.5,1
+mega,verilator1,G_ret_multi,train,168378,168378,1,1,97.1486,1733.2,1
+mega,verilator1,G_rob_press,train,48318,48318,1,1,28.0278,1723.9,1
+mega,verilator1,G_seq_l2_ld,train,63168,63168,1,1,34.1464,1849.9,1
+mega,verilator1,G_spec_wake,train,161273,161273,1,1,92.0013,1752.9,1
+mega,verilator1,G_sq_full,train,57733,57733,1,1,32.0224,1802.9,1
+mega,verilator1,G_stfwd_fail,train,301428,301428,1,1,165.3095,1823.4,1
+mega,verilator1,G_stld_fwd,train,151988,151988,1,1,88.2727,1721.8,1
+mega,verilator1,G_stride_ld,train,61043,61043,1,1,33.2538,1835.7,1
+mega,verilator1,G_taken_work,train,70438,70438,1,1,38.6383,1823.0,1
+mega,verilator1,MC,train,1096818,1096818,1,1,604.378,1814.8,1
+mega,verilator1,MCS,train,3822503,3822503,1,1,2098.5258,1821.5,1
+mega,verilator1,MD,train,201738,201738,1,1,112.1669,1798.6,1
+mega,verilator1,MI,train,107993,107993,1,1,58.955,1831.8,1
+mega,verilator1,MIM,train,188918,188918,1,1,103.4862,1825.5,1
+mega,verilator1,MIM2,train,158858,158858,1,1,86.4811,1836.9,1
+mega,verilator1,MIP,train,132513,132513,1,1,77.1486,1717.6,1
+mega,verilator1,ML2,train,2429543,2429543,1,1,1362.178,1783.6,1
+mega,verilator1,ML2_BW_ld,train,689238,689238,1,1,399.8098,1723.9,1
+mega,verilator1,ML2_BW_ldst,train,693208,693208,1,1,402.4813,1722.3,1
+mega,verilator1,ML2_BW_st,train,688773,688773,1,1,402.2134,1712.5,1
+mega,verilator1,ML2_st,train,3146548,3146548,1,1,1726.2282,1822.8,1
+mega,verilator1,STL2,train,115808,115808,1,1,64.3981,1798.3,1
+mega,verilator1,STL2b,train,1439918,1439918,1,1,810.0695,1777.5,1
+mega,verilator1,STc,train,51368,51368,1,1,29.2397,1756.8,1
+mega,verilator1,bb_levenshtein,train,209198,209198,1,1,113.5267,1842.7,1
+mega,verilator1,bb_whetstone,holdout,459038,459038,1,1,253.6671,1809.6,1
+mega,verilator1,cmp_cjpeg_rose64,holdout,3798503,3798503,1,1,2045.9778,1856.6,1
+mega,verilator1,cmp_core_sml,holdout,2949173,2949173,1,1,1630.2503,1809.0,1
+mega,verilator1,cmp_linear_alg_sml,holdout,2537648,2537648,1,1,1403.4059,1808.2,1
+mega,verilator1,cmp_nnet_sml,holdout,1896933,1896933,1,1,1015.3276,1868.3,1
+mega,verilator1,cmp_parser_12k,holdout,3550243,3550243,1,1,1894.4468,1874.0,1
+mega,verilator1,cmp_radix2_sml,holdout,1005818,1005818,1,1,543.1681,1851.8,1
+mega,verilator1,cmp_sha_sml,holdout,259113,259113,1,1,147.2714,1759.4,1
+mega,verilator1,cmp_zip_sml,holdout,530858,530858,1,1,291.5231,1821.0,1
+mega,verilator1,em_aha_mont64,holdout,1035573,1035573,1,1,553.7755,1870.0,1
+mega,verilator1,em_crc32,holdout,2739978,2739978,1,1,1541.227,1777.8,1
+mega,verilator1,em_depthconv,holdout,1206578,1206578,1,1,678.4147,1778.5,1
+mega,verilator1,em_edn,holdout,1249123,1249123,1,1,709.4195,1760.8,1
+mega,verilator1,em_huffbench,holdout,1936733,1936733,1,1,1050.3025,1844.0,1
+mega,verilator1,em_matmult_int,holdout,834188,834188,1,1,453.8103,1838.2,1
+mega,verilator1,em_md5sum,holdout,1192493,1192493,1,1,639.9549,1863.4,1
+mega,verilator1,em_nettle_aes,holdout,1365268,1365268,1,1,723.0316,1888.3,1
+mega,verilator1,em_nettle_sha256,holdout,1400718,1400718,1,1,737.4272,1899.5,1
+mega,verilator1,em_nsichneu,holdout,2203213,2203213,1,1,1237.0211,1781.1,1
+mega,verilator1,em_picojpeg,holdout,1513718,1513718,1,1,827.6339,1829.0,1
+mega,verilator1,em_qrduino,holdout,2753783,2753783,1,1,1515.7173,1816.8,1
+mega,verilator1,em_sglib_combined,holdout,2346828,2346828,1,1,1312.8719,1787.6,1
+mega,verilator1,em_slre,holdout,1119888,1119888,1,1,607.2362,1844.2,1
+mega,verilator1,em_statemate,holdout,1228898,1228898,1,1,671.9529,1828.8,1
+mega,verilator1,em_tarfind,holdout,1121763,1121763,1,1,635.1286,1766.2,1
+mega,verilator1,em_ud,holdout,2400613,2400613,1,1,1297.6672,1849.9,1
+mega,verilator1,em_wikisort,holdout,1362398,1362398,1,1,772.1434,1764.4,1
+mega,verilator1,em_xgboost,holdout,3652523,3652523,1,1,2044.4863,1786.5,1
+mega,verilator1,lv_exptree,train,198903,198903,1,1,107.2497,1854.6,1
+mega,verilator1,lv_floyd_warshall,holdout,1904373,1904373,1,1,1047.1612,1818.6,1
+mega,verilator1,lv_gemm,holdout,2418058,2418058,1,1,1350.0446,1791.1,1
+mega,verilator1,lv_salsa20,train,2713408,2713408,1,1,1436.3695,1889.1,1
+mega,verilator1,lv_towers,holdout,2455138,2455138,1,1,1350.1351,1818.4,1
+mega,verilator1,mb_susan,holdout,1340103,1340103,1,1,724.1704,1850.5,1
+mega,verilator1,tb_anagram,holdout,752668,752668,1,1,425.7071,1768.0,1
+mega,verilator1,tb_audiobeam,train,655298,655298,1,1,378.4198,1731.7,1
+mega,verilator1,tb_binarysearch,holdout,559863,559863,1,1,305.2857,1833.9,1
+mega,verilator1,tb_duff,train,191398,191398,1,1,104.599,1829.8,1
+mega,verilator1,tb_epic,train,1247733,1247733,1,1,676.4789,1844.5,1
+mega,verilator1,tb_filterbank,train,1759748,1759748,1,1,944.0157,1864.1,1
+mega,verilator1,tb_fmref,train,1096618,1096618,1,1,607.6565,1804.7,1
+mega,verilator1,tb_h264_dec,train,1340778,1340778,1,1,737.679,1817.6,1
+mega,verilator1,tb_iir,holdout,199148,199148,1,1,116.3759,1711.2,1
+mega,verilator1,tb_lift,train,553548,553548,1,1,313.6949,1764.6,1
+mega,verilator1,tb_lms,holdout,214658,214658,1,1,115.7866,1853.9,1
+mega,verilator1,tb_petrinet,train,219838,219838,1,1,119.5177,1839.4,1
+mega,verilator1,tb_powerwindow,holdout,1759538,1759538,1,1,947.1142,1857.8,1
+mega,verilator1,tb_prime,train,616958,616958,1,1,360.2072,1712.8,1
+mega,verilator1,tb_recursion,holdout,187613,187613,1,1,102.6593,1827.5,1
+mega,verilator4,CCa,train,65968,65968,1,1,12.2977,5364.3,4
+mega,verilator4,CCe,train,70423,70423,1,1,12.891,5462.9,4
+mega,verilator4,CCh,train,1332108,1332108,1,1,245.0342,5436.4,4
+mega,verilator4,CCh_st,train,86648,86648,1,1,15.8485,5467.3,4
+mega,verilator4,CCl,train,88238,88238,1,1,16.6563,5297.6,4
+mega,verilator4,CCm,train,65713,65713,1,1,12.2784,5351.9,4
+mega,verilator4,CF1,train,37688,37688,1,1,7.1369,5280.7,4
+mega,verilator4,CRf,train,113138,113138,1,1,21.1351,5353.1,4
+mega,verilator4,CRm,train,71598,71598,1,1,13.132,5452.2,4
+mega,verilator4,CS1,train,45943,45943,1,1,8.5729,5359.1,4
+mega,verilator4,CS3,train,117673,117673,1,1,21.9667,5356.9,4
+mega,verilator4,DP1d,train,179213,179213,1,1,33.3657,5371.2,4
+mega,verilator4,DP1f,train,100928,100928,1,1,18.7424,5385.0,4
+mega,verilator4,DPT,train,74063,74063,1,1,13.7892,5371.1,4
+mega,verilator4,DPTd,train,52478,52478,1,1,9.7865,5362.3,4
+mega,verilator4,DPcvt,train,46593,46593,1,1,8.6757,5370.5,4
+mega,verilator4,ED1,train,61733,61733,1,1,11.6108,5316.9,4
+mega,verilator4,EF,train,62373,62373,1,1,11.7313,5316.8,4
+mega,verilator4,EI,train,45528,45528,1,1,8.4372,5396.1,4
+mega,verilator4,EM1,train,57743,57743,1,1,10.7906,5351.2,4
+mega,verilator4,EM5,train,63858,63858,1,1,11.9346,5350.7,4
+mega,verilator4,G_alt_taken,train,60778,60778,1,1,11.3678,5346.5,4
+mega,verilator4,G_amo_chain,train,123473,123473,1,1,23.2778,5304.3,4
+mega,verilator4,G_biased_mispred,train,104458,104458,1,1,19.6195,5324.2,4
+mega,verilator4,G_biased_tight,train,50208,50208,1,1,9.1201,5505.2,4
+mega,verilator4,G_br_cap,train,82883,82883,1,1,15.7443,5264.3,4
+mega,verilator4,G_br_dense,train,262828,262828,1,1,48.468,5422.7,4
+mega,verilator4,G_br_mispredict,train,235823,235823,1,1,43.8153,5382.2,4
+mega,verilator4,G_cond_taken,train,70198,70198,1,1,12.7672,5498.3,4
+mega,verilator4,G_conflict,train,71133,71133,1,1,13.3759,5318.0,4
+mega,verilator4,G_conflict_int,train,172603,172603,1,1,32.0181,5390.8,4
+mega,verilator4,G_dcport_contend,train,53738,53738,1,1,10.2091,5263.8,4
+mega,verilator4,G_dense_alu,train,37528,37528,1,1,7.0996,5285.9,4
+mega,verilator4,G_fadd_chain,train,61913,61913,1,1,11.6099,5332.8,4
+mega,verilator4,G_fence_serial,train,131323,131323,1,1,25.4162,5166.9,4
+mega,verilator4,G_fetch_taken,train,74193,74193,1,1,13.7678,5388.9,4
+mega,verilator4,G_fma_chain,train,61913,61913,1,1,11.6763,5302.4,4
+mega,verilator4,G_fp_chain_add,train,76238,76238,1,1,14.6193,5214.9,4
+mega,verilator4,G_fp_div,train,80443,80443,1,1,15.2024,5291.5,4
+mega,verilator4,G_fp_reg_press,train,50113,50113,1,1,9.2929,5392.6,4
+mega,verilator4,G_fp_sqrt,train,111288,111288,1,1,20.9708,5306.8,4
+mega,verilator4,G_icache_stress,train,123643,123643,1,1,21.9803,5625.2,4
+mega,verilator4,G_indirect_br,train,210903,210903,1,1,38.79,5437.0,4
+mega,verilator4,G_indirect_pure,train,201723,201723,1,1,37.9331,5317.9,4
+mega,verilator4,G_int2fp_chain,train,205083,205083,1,1,38.6335,5308.4,4
+mega,verilator4,G_int_div_var,train,177588,177588,1,1,33.564,5291.0,4
+mega,verilator4,G_int_reg_press,train,148438,148438,1,1,28.0841,5285.5,4
+mega,verilator4,G_l1d_chase,train,107688,107688,1,1,20.5056,5251.6,4
+mega,verilator4,G_l2_chase,train,625088,625088,1,1,118.5116,5274.5,4
+mega,verilator4,G_ld_alu_chain,train,109503,109503,1,1,20.5411,5330.9,4
+mega,verilator4,G_ld_burst,train,47883,47883,1,1,8.8432,5414.7,4
+mega,verilator4,G_ldq_press,train,38688,38688,1,1,7.2605,5328.6,4
+mega,verilator4,G_loop_pred,train,196328,196328,1,1,36.4385,5387.9,4
+mega,verilator4,G_lr_sc_loop,train,209698,209698,1,1,40.8957,5127.6,4
+mega,verilator4,G_mem_dep_pred,train,69963,69963,1,1,13.0866,5346.2,4
+mega,verilator4,G_mem_iq_press,train,97443,97443,1,1,18.3183,5319.4,4
+mega,verilator4,G_mem_order,train,303313,303313,1,1,56.3117,5386.3,4
+mega,verilator4,G_miss_chain,train,161708,161708,1,1,30.986,5218.7,4
+mega,verilator4,G_mixed_iq,train,75103,75103,1,1,14.0967,5327.7,4
+mega,verilator4,G_mshr_full,train,267983,267983,1,1,50.2449,5333.5,4
+mega,verilator4,G_rand_chase,train,327593,327593,1,1,62.3353,5255.3,4
+mega,verilator4,G_ras_deep,train,95078,95078,1,1,17.5078,5430.6,4
+mega,verilator4,G_ret_multi,train,168378,168378,1,1,32.0685,5250.6,4
+mega,verilator4,G_rob_press,train,48318,48318,1,1,9.2334,5233.0,4
+mega,verilator4,G_seq_l2_ld,train,63168,63168,1,1,11.7458,5377.9,4
+mega,verilator4,G_spec_wake,train,161273,161273,1,1,30.0664,5363.9,4
+mega,verilator4,G_sq_full,train,57733,57733,1,1,10.8012,5345.1,4
+mega,verilator4,G_stfwd_fail,train,301428,301428,1,1,57.0732,5281.4,4
+mega,verilator4,G_stld_fwd,train,151988,151988,1,1,29.2983,5187.6,4
+mega,verilator4,G_stride_ld,train,61043,61043,1,1,11.2422,5429.8,4
+mega,verilator4,G_taken_work,train,70438,70438,1,1,12.7416,5528.2,4
+mega,verilator4,MC,train,1096818,1096818,1,1,209.0228,5247.4,4
+mega,verilator4,MCS,train,3822503,3822503,1,1,729.0069,5243.4,4
+mega,verilator4,MD,train,201738,201738,1,1,37.5277,5375.7,4
+mega,verilator4,MI,train,107993,107993,1,1,20.1909,5348.6,4
+mega,verilator4,MIM,train,188918,188918,1,1,35.8341,5272.0,4
+mega,verilator4,MIM2,train,158858,158858,1,1,30.0392,5288.3,4
+mega,verilator4,MIP,train,132513,132513,1,1,25.286,5240.6,4
+mega,verilator4,ML2,train,2429543,2429543,1,1,464.0191,5235.9,4
+mega,verilator4,ML2_BW_ld,train,689238,689238,1,1,132.1648,5215.0,4
+mega,verilator4,ML2_BW_ldst,train,693208,693208,1,1,133.2859,5200.9,4
+mega,verilator4,ML2_BW_st,train,688773,688773,1,1,133.6773,5152.5,4
+mega,verilator4,ML2_st,train,3146548,3146548,1,1,595.902,5280.3,4
+mega,verilator4,STL2,train,115808,115808,1,1,21.8294,5305.1,4
+mega,verilator4,STL2b,train,1439918,1439918,1,1,274.2461,5250.5,4
+mega,verilator4,STc,train,51368,51368,1,1,9.4089,5459.5,4
+mega,verilator4,bb_levenshtein,train,209198,209198,1,1,38.7367,5400.5,4
+mega,verilator4,bb_whetstone,holdout,459038,459038,1,1,86.6156,5299.7,4
+mega,verilator4,cmp_cjpeg_rose64,holdout,3798503,3798503,1,1,700.6854,5421.1,4
+mega,verilator4,cmp_core_sml,holdout,2949173,2949173,1,1,548.3887,5377.9,4
+mega,verilator4,cmp_linear_alg_sml,holdout,2537648,2537648,1,1,480.182,5284.8,4
+mega,verilator4,cmp_nnet_sml,holdout,1896933,1896933,1,1,349.139,5433.2,4
+mega,verilator4,cmp_parser_12k,holdout,3550243,3550243,1,1,644.2077,5511.0,4
+mega,verilator4,cmp_radix2_sml,holdout,1005818,1005818,1,1,183.303,5487.2,4
+mega,verilator4,cmp_sha_sml,holdout,259113,259113,1,1,50.142,5167.6,4
+mega,verilator4,cmp_zip_sml,holdout,530858,530858,1,1,97.3806,5451.4,4
+mega,verilator4,em_aha_mont64,holdout,1035573,1035573,1,1,185.8311,5572.7,4
+mega,verilator4,em_crc32,holdout,2739978,2739978,1,1,519.514,5274.1,4
+mega,verilator4,em_depthconv,holdout,1206578,1206578,1,1,229.6897,5253.1,4
+mega,verilator4,em_edn,holdout,1249123,1249123,1,1,238.9205,5228.2,4
+mega,verilator4,em_huffbench,holdout,1936733,1936733,1,1,354.1693,5468.4,4
+mega,verilator4,em_matmult_int,holdout,834188,834188,1,1,150.9032,5528.0,4
+mega,verilator4,em_md5sum,holdout,1192493,1192493,1,1,212.2593,5618.1,4
+mega,verilator4,em_nettle_aes,holdout,1365268,1365268,1,1,239.1114,5709.8,4
+mega,verilator4,em_nettle_sha256,holdout,1400718,1400718,1,1,246.2037,5689.3,4
+mega,verilator4,em_nsichneu,holdout,2203213,2203213,1,1,429.6549,5127.9,4
+mega,verilator4,em_picojpeg,holdout,1513718,1513718,1,1,279.0738,5424.1,4
+mega,verilator4,em_qrduino,holdout,2753783,2753783,1,1,506.7301,5434.4,4
+mega,verilator4,em_sglib_combined,holdout,2346828,2346828,1,1,453.3532,5176.6,4
+mega,verilator4,em_slre,holdout,1119888,1119888,1,1,202.6687,5525.7,4
+mega,verilator4,em_statemate,holdout,1228898,1228898,1,1,226.1237,5434.6,4
+mega,verilator4,em_tarfind,holdout,1121763,1121763,1,1,211.4049,5306.2,4
+mega,verilator4,em_ud,holdout,2400613,2400613,1,1,445.6015,5387.4,4
+mega,verilator4,em_wikisort,holdout,1362398,1362398,1,1,259.2983,5254.2,4
+mega,verilator4,em_xgboost,holdout,3652523,3652523,1,1,706.0082,5173.5,4
+mega,verilator4,lv_exptree,train,198903,198903,1,1,36.7339,5414.7,4
+mega,verilator4,lv_floyd_warshall,holdout,1904373,1904373,1,1,350.9909,5425.7,4
+mega,verilator4,lv_gemm,holdout,2418058,2418058,1,1,464.6103,5204.5,4
+mega,verilator4,lv_salsa20,train,2713408,2713408,1,1,481.042,5640.7,4
+mega,verilator4,lv_towers,holdout,2455138,2455138,1,1,456.0928,5383.0,4
+mega,verilator4,mb_susan,holdout,1340103,1340103,1,1,246.6762,5432.6,4
+mega,verilator4,tb_anagram,holdout,752668,752668,1,1,141.7578,5309.5,4
+mega,verilator4,tb_audiobeam,train,655298,655298,1,1,125.129,5237.0,4
+mega,verilator4,tb_binarysearch,holdout,559863,559863,1,1,105.2118,5321.3,4
+mega,verilator4,tb_duff,train,191398,191398,1,1,35.2552,5428.9,4
+mega,verilator4,tb_epic,train,1247733,1247733,1,1,225.2381,5539.6,4
+mega,verilator4,tb_filterbank,train,1759748,1759748,1,1,323.1121,5446.2,4
+mega,verilator4,tb_fmref,train,1096618,1096618,1,1,204.4687,5363.3,4
+mega,verilator4,tb_h264_dec,train,1340778,1340778,1,1,248.607,5393.2,4
+mega,verilator4,tb_iir,holdout,199148,199148,1,1,38.524,5169.4,4
+mega,verilator4,tb_lift,train,553548,553548,1,1,103.3,5358.6,4
+mega,verilator4,tb_lms,holdout,214658,214658,1,1,39.386,5450.1,4
+mega,verilator4,tb_petrinet,train,219838,219838,1,1,40.8122,5386.6,4
+mega,verilator4,tb_powerwindow,holdout,1759538,1759538,1,1,325.8378,5400.0,4
+mega,verilator4,tb_prime,train,616958,616958,1,1,119.5946,5158.7,4
+mega,verilator4,tb_recursion,holdout,187613,187613,1,1,34.4269,5449.6,4

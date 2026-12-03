@@ -1,0 +1,1 @@
+BOOM: frontend.scala (BPD pipeline, override bubble logic) gem5: branchPred (LTAGE conditional prediction for biased branches) Isolation: sharpens CCm by removing multiply, keeping biased-branch pattern.

@@ -1,0 +1,13 @@
+in reset 1
+in io_read_ports_0_addr 7
+in io_read_ports_1_addr 7
+in io_read_ports_2_addr 7
+in io_write_ports_0_valid 1
+in io_write_ports_0_bits_addr 7
+in io_write_ports_0_bits_data 65
+in io_write_ports_1_valid 1
+in io_write_ports_1_bits_addr 7
+in io_write_ports_1_bits_data 65
+out io_read_ports_0_data 65
+out io_read_ports_1_data 65
+out io_read_ports_2_data 65

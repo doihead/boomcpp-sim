@@ -1,0 +1,379 @@
+{
+ "cycles": 42523,
+ "cycles_neg": 0,
+ "cycles_pos": 42523,
+ "phases": 2,
+ "modules": [
+  {
+   "id": "TOP.chiptop0.system",
+   "module": "DigitalTop",
+   "record_bytes": 118
+  },
+  {
+   "id": "coh_wrapper.l2",
+   "module": "InclusiveCache",
+   "record_bytes": 258
+  },
+  {
+   "id": "tile",
+   "module": "BoomTile",
+   "record_bytes": 288
+  },
+  {
+   "id": "tile.dcache",
+   "module": "BoomNonBlockingDCache",
+   "record_bytes": 139
+  },
+  {
+   "id": "tile.dcache.mshrs",
+   "module": "BoomMSHRFile",
+   "record_bytes": 221
+  },
+  {
+   "id": "tile.frontend",
+   "module": "BoomFrontend",
+   "record_bytes": 207
+  },
+  {
+   "id": "tile.frontend.icache",
+   "module": "ICache",
+   "record_bytes": 33
+  },
+  {
+   "id": "tile.frontend.bpd",
+   "module": "BranchPredictor",
+   "record_bytes": 135
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_0",
+   "module": "ComposedBranchPredictorBank",
+   "record_bytes": 131
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_0.loop",
+   "module": "LoopBranchPredictorBank",
+   "record_bytes": 174
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_0.tage",
+   "module": "TageBranchPredictorBank",
+   "record_bytes": 191
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_0.btb",
+   "module": "BTBBranchPredictorBank",
+   "record_bytes": 180
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_0.bim",
+   "module": "BIMBranchPredictorBank",
+   "record_bytes": 174
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_0.ubtb",
+   "module": "FAMicroBTBBranchPredictorBank",
+   "record_bytes": 113
+  },
+  {
+   "id": "tile.frontend.fb",
+   "module": "FetchBuffer",
+   "record_bytes": 73
+  },
+  {
+   "id": "tile.frontend.ftq",
+   "module": "FetchTargetQueue",
+   "record_bytes": 125
+  },
+  {
+   "id": "tile.core",
+   "module": "BoomCore",
+   "record_bytes": 1295
+  },
+  {
+   "id": "tile.core.memExeUnit",
+   "module": "ALUExeUnit",
+   "record_bytes": 203
+  },
+  {
+   "id": "tile.core.alu_exe_unit",
+   "module": "ALUExeUnit_1",
+   "record_bytes": 159
+  },
+  {
+   "id": "tile.core.alu_exe_unit_1",
+   "module": "ALUExeUnit_2",
+   "record_bytes": 68
+  },
+  {
+   "id": "tile.core.FpPipeline",
+   "module": "FpPipeline",
+   "record_bytes": 187
+  },
+  {
+   "id": "tile.core.FpPipeline.fpu_exe_unit",
+   "module": "FPUExeUnit",
+   "record_bytes": 114
+  },
+  {
+   "id": "tile.core.FpPipeline.fp_issue_unit",
+   "module": "IssueUnitCollapsing",
+   "record_bytes": 171
+  },
+  {
+   "id": "tile.core.FpPipeline.fregfile",
+   "module": "RegisterFileSynthesizable",
+   "record_bytes": 46
+  },
+  {
+   "id": "tile.core.FpPipeline.fregister_read",
+   "module": "RegisterRead",
+   "record_bytes": 169
+  },
+  {
+   "id": "tile.core.decode_units_0",
+   "module": "DecodeUnit",
+   "record_bytes": 64
+  },
+  {
+   "id": "tile.core.decode_units_1",
+   "module": "DecodeUnit",
+   "record_bytes": 64
+  },
+  {
+   "id": "tile.core.rename_stage",
+   "module": "RenameStage",
+   "record_bytes": 204
+  },
+  {
+   "id": "tile.core.fp_rename_stage",
+   "module": "RenameStage_1",
+   "record_bytes": 30
+  },
+  {
+   "id": "tile.core.mem_issue_unit",
+   "module": "IssueUnitCollapsing_1",
+   "record_bytes": 176
+  },
+  {
+   "id": "tile.core.int_issue_unit",
+   "module": "IssueUnitCollapsing_2",
+   "record_bytes": 193
+  },
+  {
+   "id": "tile.core.iregfile",
+   "module": "RegisterFileSynthesizable_1",
+   "record_bytes": 81
+  },
+  {
+   "id": "tile.core.iregister_read",
+   "module": "RegisterRead_1",
+   "record_bytes": 401
+  },
+  {
+   "id": "tile.core.rob",
+   "module": "Rob",
+   "record_bytes": 204
+  },
+  {
+   "id": "tile.lsu",
+   "module": "LSU",
+   "record_bytes": 492
+  },
+  {
+   "id": "tile.lsu.dtlb",
+   "module": "NBDTLB",
+   "record_bytes": 108
+  },
+  {
+   "id": "tile.ptw",
+   "module": "PTW",
+   "record_bytes": 285
+  },
+  {
+   "id": "uartClockDomainWrapper.uart_0",
+   "module": "TLUART",
+   "record_bytes": 27
+  }
+ ],
+ "sample_point": "posedge (pre-edge values)",
+ "result": {
+  "argv": [
+   "/home/ray/boomcpp_traces/CF1/simulator-chipyard.harness-CkptMediumBoomV3HumanCommitLogTMAConfig-trace",
+   "+permissive",
+   "+max-cycles=400000000",
+   "+verbose",
+   "+bct_dir=/home/ray/boomcpp_traces/CF1/out",
+   "+bct_specs=/home/ray/boomcpp_traces/CF1/specs",
+   "+loadmem=/home/ray/boomcpp_traces/CF1/bench.riscv",
+   "+permissive-off",
+   "/home/ray/boomcpp_traces/CF1/bench.riscv"
+  ],
+  "kind": "ubench",
+  "rc": 0,
+  "timed_out": false,
+  "wall_s": 21.4,
+  "passed": true,
+  "marks": {},
+  "harness_cycles": 85046,
+  "bct_log": [
+   "[bct] tapping 38 modules (0 scopes missing, 0 vars missing, 0 width errors) -> /home/ray/boomcpp_traces/CF1/out",
+   "[bct] wrote 42523 cycles for 38 modules"
+  ]
+ },
+ "files": {
+  "TOP.chiptop0.system.bct": {
+   "bytes": 137043,
+   "sha256": "d2d2f981a2240f172acc0725ac3aa332cc90bf884f74abeb09e7392165deb169"
+  },
+  "coh_wrapper.l2.bct": {
+   "bytes": 34456,
+   "sha256": "e5de2977d746f9389f78d3488bda531a3bcaab6f3a04a91e81cbb6ccd3368f5b"
+  },
+  "tile.bct": {
+   "bytes": 130076,
+   "sha256": "9c6a02cd428c53b6f83d61a855a3839882d2fd2713372df01319e8a2def04640"
+  },
+  "tile.core.FpPipeline.bct": {
+   "bytes": 419884,
+   "sha256": "66d42cb9494dd51f63180ac62d4c7449b837791ee09f5adb203a2a1bfe0c4f7f"
+  },
+  "tile.core.FpPipeline.fp_issue_unit.bct": {
+   "bytes": 279735,
+   "sha256": "249f754abedb1996ba3d88a07fa0cd3b524abc4747ea64690e15781d87e9f2cd"
+  },
+  "tile.core.FpPipeline.fpu_exe_unit.bct": {
+   "bytes": 9053,
+   "sha256": "8401be5f6abb1c1cc9d6fdf36d87ec3fb7c79f40e0b1b3fe8287bbdec38600d5"
+  },
+  "tile.core.FpPipeline.fregfile.bct": {
+   "bytes": 15855,
+   "sha256": "e633078c5dcefc81c76aeaaf5c606ec7c893371cb3fb5b71da648c2e09e725f5"
+  },
+  "tile.core.FpPipeline.fregister_read.bct": {
+   "bytes": 6928,
+   "sha256": "a0fd5394f37ab1f9d565096dbd7bfa5476796a36d1bf6890a755052946b078af"
+  },
+  "tile.core.alu_exe_unit.bct": {
+   "bytes": 486111,
+   "sha256": "d1e16d30050029d433b1ec8c7483f1bdb2e824899b71e8a92f5629a8e87f9dfc"
+  },
+  "tile.core.alu_exe_unit_1.bct": {
+   "bytes": 149773,
+   "sha256": "25e3e92763bcc91aaf5ee7205615bf5d9ac3c711f90c7951d76ec8896be29225"
+  },
+  "tile.core.bct": {
+   "bytes": 1431465,
+   "sha256": "380ad3f165d35f5c924f5f31ca1f73adbc5ddc216af95ca2b510c95c4f92e7d6"
+  },
+  "tile.core.decode_units_0.bct": {
+   "bytes": 75295,
+   "sha256": "6b9639c0501997ce390b294e1367992ad6a0073b080310f11c5d591ed0ea81bb"
+  },
+  "tile.core.decode_units_1.bct": {
+   "bytes": 87391,
+   "sha256": "32689a4b79ff44eba583976dbf9c53e56b178715c6d1a680d602d1b712829efb"
+  },
+  "tile.core.fp_rename_stage.bct": {
+   "bytes": 121793,
+   "sha256": "b99750fe3679f08daf601b50b252905e311034fe9a26cd6952d9e3b8135abce1"
+  },
+  "tile.core.int_issue_unit.bct": {
+   "bytes": 541546,
+   "sha256": "7e6ef25b79ed0f761f99aba89e1765103d7714813e40f44c07b83d455871ca23"
+  },
+  "tile.core.iregfile.bct": {
+   "bytes": 231523,
+   "sha256": "e14396833771043a2921a7315416ab610e24e2e63ec29d2fad291377d257cca8"
+  },
+  "tile.core.iregister_read.bct": {
+   "bytes": 979662,
+   "sha256": "e1b9f6b1c7f6cb8b94a0a6a3e1095b2b6c4242a7196cc974cf1fcd9de5e8f41e"
+  },
+  "tile.core.memExeUnit.bct": {
+   "bytes": 329247,
+   "sha256": "d5d523cd1ef01347efb56a7bc5158526fb61fafbcc16d11ebb97e47c067a1bdb"
+  },
+  "tile.core.mem_issue_unit.bct": {
+   "bytes": 423736,
+   "sha256": "ece22d858454ad6fceb912e9233fb8862108327619e3cda96c7cd39ebcb8feb9"
+  },
+  "tile.core.rename_stage.bct": {
+   "bytes": 452631,
+   "sha256": "df2cb75a90ce5cf488ff80c7dc2b1302c61aed0f2db3e02385c47e749a97374c"
+  },
+  "tile.core.rob.bct": {
+   "bytes": 641368,
+   "sha256": "98cb0693ba01ebac0f2b2f0a4a9bc7a6aa6fc48545ceb1f83e0f518290cf6264"
+  },
+  "tile.dcache.bct": {
+   "bytes": 171011,
+   "sha256": "fd7be6d36558062cfaa1113e7fdd39159558ba97f1c835d552bf99c262abecd3"
+  },
+  "tile.dcache.mshrs.bct": {
+   "bytes": 166928,
+   "sha256": "fa3cf56d63f6b4c50402aba8eef091314d913fa59cee1ef11fc477a85ac52144"
+  },
+  "tile.frontend.bct": {
+   "bytes": 231692,
+   "sha256": "e8684f212c8bca89824a1ff14e6b5307bb6540407ce3f2e4fc52deca21409f72"
+  },
+  "tile.frontend.bpd.banked_predictors_0.bct": {
+   "bytes": 233875,
+   "sha256": "f21c6d2eaec169d7ea034a3e740335a179dcd4e13962f4d0f8b16969c5b3f109"
+  },
+  "tile.frontend.bpd.banked_predictors_0.bim.bct": {
+   "bytes": 170977,
+   "sha256": "d4253fc689f1793c3a1b19c4422a8f56a3cc3866db3bda515ef1874c69004479"
+  },
+  "tile.frontend.bpd.banked_predictors_0.btb.bct": {
+   "bytes": 153315,
+   "sha256": "a69c1c5c86c14cb9ff5b95bee15eef55443398885290ec8efa0982ab063fb3e2"
+  },
+  "tile.frontend.bpd.banked_predictors_0.loop.bct": {
+   "bytes": 128381,
+   "sha256": "2cad2f561be7d8a12da271ae1826100de293b05d8c218acacb6fafa9c9e52827"
+  },
+  "tile.frontend.bpd.banked_predictors_0.tage.bct": {
+   "bytes": 219752,
+   "sha256": "d1a68576843694e23345d48abdd826e4685730a3d074e221a934a9554774adef"
+  },
+  "tile.frontend.bpd.banked_predictors_0.ubtb.bct": {
+   "bytes": 135511,
+   "sha256": "34e778c0308348a28ae80e3721087e5a1ef19f8ceb76bb92959ebe1f8481706d"
+  },
+  "tile.frontend.bpd.bct": {
+   "bytes": 252041,
+   "sha256": "2c6fc79a536e5b3c1e436ad41cf672fc93839db66cf7f58e0016865761e9eefe"
+  },
+  "tile.frontend.fb.bct": {
+   "bytes": 104942,
+   "sha256": "f2fedc35e6afe8299a6873a439b4e5946dbcd0efe6ed0c66068d5c7669fb3cdc"
+  },
+  "tile.frontend.ftq.bct": {
+   "bytes": 296109,
+   "sha256": "4504bfb6495faae7d93eb6126abcbb986f9184ae3fa4052e7dfb5a50f9b018d8"
+  },
+  "tile.frontend.icache.bct": {
+   "bytes": 44589,
+   "sha256": "9fa06c5ac1aee9162087780a0b691b4103e6723e1e7f06a509c9c6c7ace5bdbe"
+  },
+  "tile.lsu.bct": {
+   "bytes": 752370,
+   "sha256": "527fe0a3eb983defcb1b9b2b86e8b33d642eaf932f2c54fa03ca03fb7a1536f6"
+  },
+  "tile.lsu.dtlb.bct": {
+   "bytes": 14536,
+   "sha256": "365a9bc2b16ab379ef89db566934eeddaac4c7e42a2021de76ab613449fd6268"
+  },
+  "tile.ptw.bct": {
+   "bytes": 28712,
+   "sha256": "14b3db7d81a64356a0f47f18aac2b228b4b8a0d1071a46ea7a228b28a93545f9"
+  },
+  "uartClockDomainWrapper.uart_0.bct": {
+   "bytes": 155,
+   "sha256": "c36201a419fdda6bca02e637a6b693ef50ce42858a53014c6fc5b37513317660"
+  }
+ },
+ "elf": "CF1.verilator.riscv",
+ "finished": "2026-10-06T05:59:09"
+}

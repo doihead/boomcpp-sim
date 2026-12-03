@@ -1,0 +1,1 @@
+BOOM structure: L1D load-use pipeline + INT ALU forwarding dcache.scala — L1D s0/s1/s2 pipeline, load response timing lsu.scala:1288-1293 — spec_ld_wakeup at dcache s1 (load-use timing) exu/execution-units/functional-unit.scala — ALU execution latency Coverage type: blind spot (no existing bench tests load→ALU→load with computed addresses)

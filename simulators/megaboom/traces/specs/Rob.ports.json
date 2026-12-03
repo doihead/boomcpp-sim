@@ -1,0 +1,1389 @@
+{
+ "module": "Rob",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "reset",
+   "width": 1
+  },
+  {
+   "name": "io_enq_valids_0",
+   "width": 1
+  },
+  {
+   "name": "io_enq_valids_1",
+   "width": 1
+  },
+  {
+   "name": "io_enq_valids_2",
+   "width": 1
+  },
+  {
+   "name": "io_enq_valids_3",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_0_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_enq_uops_0_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_enq_uops_0_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_br_mask",
+   "width": 20
+  },
+  {
+   "name": "io_enq_uops_0_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_enq_uops_0_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_enq_uops_0_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_0_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_0_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_0_exception",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_exc_cause",
+   "width": 64
+  },
+  {
+   "name": "io_enq_uops_0_is_fence",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_is_sys_pc2epc",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_flush_on_commit",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_enq_uops_0_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_enq_uops_0_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_0_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_enq_uops_1_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_1_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_enq_uops_1_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_enq_uops_1_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_br_mask",
+   "width": 20
+  },
+  {
+   "name": "io_enq_uops_1_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_enq_uops_1_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_enq_uops_1_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_1_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_1_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_1_exception",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_exc_cause",
+   "width": 64
+  },
+  {
+   "name": "io_enq_uops_1_is_fence",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_is_sys_pc2epc",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_flush_on_commit",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_enq_uops_1_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_enq_uops_1_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_1_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_enq_uops_2_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_2_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_enq_uops_2_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_enq_uops_2_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_br_mask",
+   "width": 20
+  },
+  {
+   "name": "io_enq_uops_2_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_enq_uops_2_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_enq_uops_2_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_2_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_2_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_2_exception",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_exc_cause",
+   "width": 64
+  },
+  {
+   "name": "io_enq_uops_2_is_fence",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_is_sys_pc2epc",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_flush_on_commit",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_enq_uops_2_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_enq_uops_2_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_2_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_enq_uops_3_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_3_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_enq_uops_3_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_enq_uops_3_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_br_mask",
+   "width": 20
+  },
+  {
+   "name": "io_enq_uops_3_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_enq_uops_3_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_enq_uops_3_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_3_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_3_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_enq_uops_3_exception",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_exc_cause",
+   "width": 64
+  },
+  {
+   "name": "io_enq_uops_3_is_fence",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_is_sys_pc2epc",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_flush_on_commit",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_enq_uops_3_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_enq_uops_3_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_enq_uops_3_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_enq_partial_stall",
+   "width": 1
+  },
+  {
+   "name": "io_xcpt_fetch_pc",
+   "width": 40
+  },
+  {
+   "name": "io_brupdate_b1_resolve_mask",
+   "width": 20
+  },
+  {
+   "name": "io_brupdate_b1_mispredict_mask",
+   "width": 20
+  },
+  {
+   "name": "io_brupdate_b2_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_brupdate_b2_mispredict",
+   "width": 1
+  },
+  {
+   "name": "io_wb_resps_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wb_resps_0_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_0_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_0_bits_predicated",
+   "width": 1
+  },
+  {
+   "name": "io_wb_resps_1_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wb_resps_1_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_1_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_2_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wb_resps_2_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_2_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_3_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wb_resps_3_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_3_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_4_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wb_resps_4_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_4_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_5_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wb_resps_5_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_5_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_6_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wb_resps_6_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_6_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_6_bits_predicated",
+   "width": 1
+  },
+  {
+   "name": "io_wb_resps_7_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wb_resps_7_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_7_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_8_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wb_resps_8_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_8_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_9_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wb_resps_9_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_wb_resps_9_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_clr_bsy_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_clr_bsy_0_bits",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_clr_bsy_1_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_clr_bsy_1_bits",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_clr_bsy_2_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_clr_bsy_2_bits",
+   "width": 7
+  },
+  {
+   "name": "io_debug_wb_valids_0",
+   "width": 1
+  },
+  {
+   "name": "io_debug_wb_valids_1",
+   "width": 1
+  },
+  {
+   "name": "io_debug_wb_valids_2",
+   "width": 1
+  },
+  {
+   "name": "io_debug_wb_valids_3",
+   "width": 1
+  },
+  {
+   "name": "io_debug_wb_valids_4",
+   "width": 1
+  },
+  {
+   "name": "io_debug_wb_valids_5",
+   "width": 1
+  },
+  {
+   "name": "io_debug_wb_valids_6",
+   "width": 1
+  },
+  {
+   "name": "io_debug_wb_valids_7",
+   "width": 1
+  },
+  {
+   "name": "io_debug_wb_valids_8",
+   "width": 1
+  },
+  {
+   "name": "io_debug_wb_valids_9",
+   "width": 1
+  },
+  {
+   "name": "io_debug_wb_wdata_0",
+   "width": 64
+  },
+  {
+   "name": "io_debug_wb_wdata_1",
+   "width": 64
+  },
+  {
+   "name": "io_debug_wb_wdata_2",
+   "width": 64
+  },
+  {
+   "name": "io_debug_wb_wdata_3",
+   "width": 64
+  },
+  {
+   "name": "io_debug_wb_wdata_4",
+   "width": 64
+  },
+  {
+   "name": "io_debug_wb_wdata_5",
+   "width": 64
+  },
+  {
+   "name": "io_debug_wb_wdata_6",
+   "width": 64
+  },
+  {
+   "name": "io_debug_wb_wdata_7",
+   "width": 64
+  },
+  {
+   "name": "io_debug_wb_wdata_8",
+   "width": 64
+  },
+  {
+   "name": "io_debug_wb_wdata_9",
+   "width": 64
+  },
+  {
+   "name": "io_fflags_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_fflags_0_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_fflags_0_bits_flags",
+   "width": 5
+  },
+  {
+   "name": "io_fflags_2_valid",
+   "width": 1
+  },
+  {
+   "name": "io_fflags_2_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_fflags_2_bits_flags",
+   "width": 5
+  },
+  {
+   "name": "io_fflags_3_valid",
+   "width": 1
+  },
+  {
+   "name": "io_fflags_3_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_fflags_3_bits_flags",
+   "width": 5
+  },
+  {
+   "name": "io_lxcpt_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lxcpt_bits_uop_br_mask",
+   "width": 20
+  },
+  {
+   "name": "io_lxcpt_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_lxcpt_bits_cause",
+   "width": 5
+  },
+  {
+   "name": "io_lxcpt_bits_badvaddr",
+   "width": 40
+  },
+  {
+   "name": "io_csr_stall",
+   "width": 1
+  }
+ ],
+ "outputs": [
+  {
+   "name": "io_rob_tail_idx",
+   "width": 7
+  },
+  {
+   "name": "io_rob_head_idx",
+   "width": 7
+  },
+  {
+   "name": "io_commit_valids_0",
+   "width": 1
+  },
+  {
+   "name": "io_commit_valids_1",
+   "width": 1
+  },
+  {
+   "name": "io_commit_valids_2",
+   "width": 1
+  },
+  {
+   "name": "io_commit_valids_3",
+   "width": 1
+  },
+  {
+   "name": "io_commit_arch_valids_0",
+   "width": 1
+  },
+  {
+   "name": "io_commit_arch_valids_1",
+   "width": 1
+  },
+  {
+   "name": "io_commit_arch_valids_2",
+   "width": 1
+  },
+  {
+   "name": "io_commit_arch_valids_3",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_0_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_commit_uops_0_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_0_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_commit_uops_0_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_0_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_0_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_0_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_commit_uops_0_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_0_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_commit_uops_0_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_commit_uops_0_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_commit_uops_0_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_0_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_0_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_0_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_0_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_0_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_commit_uops_0_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_0_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_commit_uops_0_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_0_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_commit_uops_1_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_commit_uops_1_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_1_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_commit_uops_1_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_1_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_1_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_1_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_commit_uops_1_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_1_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_commit_uops_1_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_commit_uops_1_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_commit_uops_1_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_1_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_1_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_1_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_1_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_1_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_commit_uops_1_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_1_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_commit_uops_1_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_1_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_commit_uops_2_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_commit_uops_2_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_2_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_commit_uops_2_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_2_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_2_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_2_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_commit_uops_2_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_2_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_commit_uops_2_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_commit_uops_2_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_commit_uops_2_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_2_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_2_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_2_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_2_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_2_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_commit_uops_2_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_2_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_commit_uops_2_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_2_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_commit_uops_3_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_commit_uops_3_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_3_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_commit_uops_3_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_3_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_3_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_3_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_commit_uops_3_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_3_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_commit_uops_3_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_commit_uops_3_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_commit_uops_3_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_3_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_3_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_3_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_3_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_3_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_commit_uops_3_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_3_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_commit_uops_3_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_commit_uops_3_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_commit_fflags_valid",
+   "width": 1
+  },
+  {
+   "name": "io_commit_fflags_bits",
+   "width": 5
+  },
+  {
+   "name": "io_commit_debug_insts_0",
+   "width": 32
+  },
+  {
+   "name": "io_commit_debug_insts_1",
+   "width": 32
+  },
+  {
+   "name": "io_commit_debug_insts_2",
+   "width": 32
+  },
+  {
+   "name": "io_commit_debug_insts_3",
+   "width": 32
+  },
+  {
+   "name": "io_commit_rbk_valids_0",
+   "width": 1
+  },
+  {
+   "name": "io_commit_rbk_valids_1",
+   "width": 1
+  },
+  {
+   "name": "io_commit_rbk_valids_2",
+   "width": 1
+  },
+  {
+   "name": "io_commit_rbk_valids_3",
+   "width": 1
+  },
+  {
+   "name": "io_commit_rollback",
+   "width": 1
+  },
+  {
+   "name": "io_commit_debug_wdata_0",
+   "width": 64
+  },
+  {
+   "name": "io_commit_debug_wdata_1",
+   "width": 64
+  },
+  {
+   "name": "io_commit_debug_wdata_2",
+   "width": 64
+  },
+  {
+   "name": "io_commit_debug_wdata_3",
+   "width": 64
+  },
+  {
+   "name": "io_com_load_is_at_rob_head",
+   "width": 1
+  },
+  {
+   "name": "io_com_xcpt_valid",
+   "width": 1
+  },
+  {
+   "name": "io_com_xcpt_bits_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_com_xcpt_bits_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_com_xcpt_bits_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_com_xcpt_bits_cause",
+   "width": 64
+  },
+  {
+   "name": "io_com_xcpt_bits_badvaddr",
+   "width": 64
+  },
+  {
+   "name": "io_flush_valid",
+   "width": 1
+  },
+  {
+   "name": "io_flush_bits_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_flush_bits_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_flush_bits_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_flush_bits_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_flush_bits_flush_typ",
+   "width": 3
+  },
+  {
+   "name": "io_empty",
+   "width": 1
+  },
+  {
+   "name": "io_ready",
+   "width": 1
+  },
+  {
+   "name": "io_flush_frontend",
+   "width": 1
+  },
+  {
+   "name": "io_tma_killed_by_branch_count",
+   "width": 8
+  },
+  {
+   "name": "io_tma_killed_by_rollback_count",
+   "width": 8
+  }
+ ],
+ "comb_deps": {
+  "io_commit_valids_0": [
+   "io_csr_stall"
+  ],
+  "io_commit_valids_1": [
+   "io_csr_stall"
+  ],
+  "io_commit_valids_2": [
+   "io_csr_stall"
+  ],
+  "io_commit_valids_3": [
+   "io_csr_stall"
+  ],
+  "io_commit_arch_valids_0": [
+   "io_csr_stall"
+  ],
+  "io_commit_arch_valids_1": [
+   "io_csr_stall"
+  ],
+  "io_commit_arch_valids_2": [
+   "io_csr_stall"
+  ],
+  "io_commit_arch_valids_3": [
+   "io_csr_stall"
+  ],
+  "io_commit_uops_0_debug_fsrc": [
+   "io_brupdate_b2_mispredict",
+   "io_brupdate_b2_uop_rob_idx"
+  ],
+  "io_commit_uops_1_debug_fsrc": [
+   "io_brupdate_b2_mispredict",
+   "io_brupdate_b2_uop_rob_idx"
+  ],
+  "io_commit_uops_2_debug_fsrc": [
+   "io_brupdate_b2_mispredict",
+   "io_brupdate_b2_uop_rob_idx"
+  ],
+  "io_commit_uops_3_debug_fsrc": [
+   "io_brupdate_b2_mispredict",
+   "io_brupdate_b2_uop_rob_idx"
+  ],
+  "io_commit_fflags_valid": [
+   "io_csr_stall"
+  ],
+  "io_commit_fflags_bits": [
+   "io_csr_stall"
+  ],
+  "io_com_xcpt_valid": [
+   "io_csr_stall"
+  ],
+  "io_flush_valid": [
+   "io_csr_stall"
+  ],
+  "io_flush_bits_ftq_idx": [
+   "io_csr_stall"
+  ],
+  "io_flush_bits_edge_inst": [
+   "io_csr_stall"
+  ],
+  "io_flush_bits_is_rvc": [
+   "io_csr_stall"
+  ],
+  "io_flush_bits_pc_lob": [
+   "io_csr_stall"
+  ],
+  "io_flush_bits_flush_typ": [
+   "io_csr_stall"
+  ]
+ },
+ "in_bits": 1921,
+ "out_bits": 1077,
+ "n_regs_detected": 4345
+}

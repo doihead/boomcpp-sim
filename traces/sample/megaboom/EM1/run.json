@@ -1,0 +1,637 @@
+{
+ "cycles": 57743,
+ "cycles_neg": 0,
+ "cycles_pos": 57743,
+ "phases": 2,
+ "modules": [
+  {
+   "id": "TOP.chiptop0.system",
+   "module": "DigitalTop",
+   "record_bytes": 179
+  },
+  {
+   "id": "coh_wrapper.l2",
+   "module": "InclusiveCache",
+   "record_bytes": 283
+  },
+  {
+   "id": "tile",
+   "module": "BoomTile",
+   "record_bytes": 377
+  },
+  {
+   "id": "tile.dcache",
+   "module": "BoomNonBlockingDCache",
+   "record_bytes": 254
+  },
+  {
+   "id": "tile.dcache.mshrs",
+   "module": "BoomMSHRFile",
+   "record_bytes": 340
+  },
+  {
+   "id": "tile.frontend",
+   "module": "BoomFrontend",
+   "record_bytes": 261
+  },
+  {
+   "id": "tile.frontend.icache",
+   "module": "ICache",
+   "record_bytes": 49
+  },
+  {
+   "id": "tile.frontend.bpd",
+   "module": "BranchPredictor",
+   "record_bytes": 233
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_0",
+   "module": "ComposedBranchPredictorBank",
+   "record_bytes": 131
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_0.loop",
+   "module": "LoopBranchPredictorBank",
+   "record_bytes": 174
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_0.tage",
+   "module": "TageBranchPredictorBank",
+   "record_bytes": 191
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_0.btb",
+   "module": "BTBBranchPredictorBank",
+   "record_bytes": 180
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_0.bim",
+   "module": "BIMBranchPredictorBank",
+   "record_bytes": 174
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_0.ubtb",
+   "module": "FAMicroBTBBranchPredictorBank",
+   "record_bytes": 113
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_1",
+   "module": "ComposedBranchPredictorBank",
+   "record_bytes": 131
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_1.loop",
+   "module": "LoopBranchPredictorBank",
+   "record_bytes": 174
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_1.tage",
+   "module": "TageBranchPredictorBank",
+   "record_bytes": 191
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_1.btb",
+   "module": "BTBBranchPredictorBank",
+   "record_bytes": 180
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_1.bim",
+   "module": "BIMBranchPredictorBank",
+   "record_bytes": 174
+  },
+  {
+   "id": "tile.frontend.bpd.banked_predictors_1.ubtb",
+   "module": "FAMicroBTBBranchPredictorBank",
+   "record_bytes": 113
+  },
+  {
+   "id": "tile.frontend.fb",
+   "module": "FetchBuffer",
+   "record_bytes": 140
+  },
+  {
+   "id": "tile.frontend.ftq",
+   "module": "FetchTargetQueue",
+   "record_bytes": 170
+  },
+  {
+   "id": "tile.core",
+   "module": "BoomCore",
+   "record_bytes": 1635
+  },
+  {
+   "id": "tile.core.memExeUnit",
+   "module": "ALUExeUnit",
+   "record_bytes": 211
+  },
+  {
+   "id": "tile.core.memExeUnit_1",
+   "module": "ALUExeUnit",
+   "record_bytes": 211
+  },
+  {
+   "id": "tile.core.alu_exe_unit",
+   "module": "ALUExeUnit_2",
+   "record_bytes": 147
+  },
+  {
+   "id": "tile.core.alu_exe_unit_1",
+   "module": "ALUExeUnit_3",
+   "record_bytes": 72
+  },
+  {
+   "id": "tile.core.alu_exe_unit_2",
+   "module": "ALUExeUnit_4",
+   "record_bytes": 89
+  },
+  {
+   "id": "tile.core.alu_exe_unit_3",
+   "module": "ALUExeUnit_5",
+   "record_bytes": 72
+  },
+  {
+   "id": "tile.core.FpPipeline",
+   "module": "FpPipeline",
+   "record_bytes": 342
+  },
+  {
+   "id": "tile.core.FpPipeline.fpu_exe_unit",
+   "module": "FPUExeUnit",
+   "record_bytes": 119
+  },
+  {
+   "id": "tile.core.FpPipeline.fpu_exe_unit_1",
+   "module": "FPUExeUnit_1",
+   "record_bytes": 103
+  },
+  {
+   "id": "tile.core.FpPipeline.fp_issue_unit",
+   "module": "IssueUnitCollapsing",
+   "record_bytes": 350
+  },
+  {
+   "id": "tile.core.FpPipeline.fregfile",
+   "module": "RegisterFileSynthesizable",
+   "record_bytes": 91
+  },
+  {
+   "id": "tile.core.FpPipeline.fregister_read",
+   "module": "RegisterRead",
+   "record_bytes": 343
+  },
+  {
+   "id": "tile.core.decode_units_0",
+   "module": "DecodeUnit",
+   "record_bytes": 65
+  },
+  {
+   "id": "tile.core.decode_units_1",
+   "module": "DecodeUnit",
+   "record_bytes": 65
+  },
+  {
+   "id": "tile.core.decode_units_2",
+   "module": "DecodeUnit",
+   "record_bytes": 65
+  },
+  {
+   "id": "tile.core.decode_units_3",
+   "module": "DecodeUnit",
+   "record_bytes": 65
+  },
+  {
+   "id": "tile.core.rename_stage",
+   "module": "RenameStage",
+   "record_bytes": 415
+  },
+  {
+   "id": "tile.core.fp_rename_stage",
+   "module": "RenameStage_1",
+   "record_bytes": 59
+  },
+  {
+   "id": "tile.core.mem_issue_unit",
+   "module": "IssueUnitCollapsing_1",
+   "record_bytes": 359
+  },
+  {
+   "id": "tile.core.int_issue_unit",
+   "module": "IssueUnitCollapsing_2",
+   "record_bytes": 355
+  },
+  {
+   "id": "tile.core.iregfile",
+   "module": "RegisterFileSynthesizable_1",
+   "record_bytes": 161
+  },
+  {
+   "id": "tile.core.iregister_read",
+   "module": "RegisterRead_1",
+   "record_bytes": 719
+  },
+  {
+   "id": "tile.core.rob",
+   "module": "Rob",
+   "record_bytes": 375
+  },
+  {
+   "id": "tile.lsu",
+   "module": "LSU",
+   "record_bytes": 814
+  },
+  {
+   "id": "tile.lsu.dtlb",
+   "module": "NBDTLB",
+   "record_bytes": 119
+  },
+  {
+   "id": "tile.ptw",
+   "module": "PTW",
+   "record_bytes": 285
+  },
+  {
+   "id": "uartClockDomainWrapper.uart_0",
+   "module": "TLUART",
+   "record_bytes": 27
+  }
+ ],
+ "sample_point": "posedge (pre-edge values)",
+ "result": {
+  "argv": [
+   "/home/ray/boomcpp_traces/EM1/simulator",
+   "+permissive",
+   "+max-cycles=40000000",
+   "+verbose",
+   "+bct_dir=/home/ray/boomcpp_traces/EM1/out",
+   "+bct_specs=/home/ray/boomcpp_traces/EM1/specs",
+   "+loadmem=/home/ray/boomcpp_traces/EM1/bench.riscv",
+   "+permissive-off",
+   "/home/ray/boomcpp_traces/EM1/bench.riscv"
+  ],
+  "kind": "ubench",
+  "rc": 0,
+  "timed_out": false,
+  "wall_s": 142.3,
+  "passed": true,
+  "marks": {},
+  "harness_cycles": 115486,
+  "bct_log": [
+   "[bct] tapping 50 modules (0 scopes missing, 0 vars missing, 0 width errors) -> /home/ray/boomcpp_traces/EM1/out",
+   "[bct] wrote 57743 cycles for 50 modules"
+  ]
+ },
+ "files": {
+  "TOP.chiptop0.system.bct": {
+   "bytes": 185265,
+   "sha256": "53d86ca094c447e791194d744db8709302b0fcd8a0c1402b2619fd06e14cf027",
+   "record_bytes": 179,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "coh_wrapper.l2.bct": {
+   "bytes": 38263,
+   "sha256": "e86efc9b6e28efdda8d480be6dfae5de378e160a27820379f4c692d55c8090fe",
+   "record_bytes": 283,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.bct": {
+   "bytes": 174763,
+   "sha256": "bf4eed6d99d17e202f6c4045147991266c752ece0239bf2d9215cd3987f4af9c",
+   "record_bytes": 377,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.FpPipeline.bct": {
+   "bytes": 431693,
+   "sha256": "633e8f58ccff09f9065c9d4e052233c7dd6319bd0e3750d9d239dbbf97e8725d",
+   "record_bytes": 342,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.FpPipeline.fp_issue_unit.bct": {
+   "bytes": 331166,
+   "sha256": "bf5f1bcb2fe2ada7a4e5bc809915a76f924a2f72bb9e7fefc6af00a3ebb0abe6",
+   "record_bytes": 350,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.FpPipeline.fpu_exe_unit.bct": {
+   "bytes": 7787,
+   "sha256": "8f92ddb2eb9058044a71fe2f67458427b69b7388dbc547f6c8164bae59dc9216",
+   "record_bytes": 119,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.FpPipeline.fpu_exe_unit_1.bct": {
+   "bytes": 6152,
+   "sha256": "0e6d3fc85594db4941e42179f430c9b74b49938cf50bc409894bce8c336719ac",
+   "record_bytes": 103,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.FpPipeline.fregfile.bct": {
+   "bytes": 18381,
+   "sha256": "ff66aa6bb9586e59e5018041d8f0719bd1d1ad01face48314a61c2727f43b5ea",
+   "record_bytes": 91,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.FpPipeline.fregister_read.bct": {
+   "bytes": 8503,
+   "sha256": "f9a25933ab3d09532edf831604c953da81087c724dc5ae5aa0365207c1c93849",
+   "record_bytes": 343,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.alu_exe_unit.bct": {
+   "bytes": 377588,
+   "sha256": "1343b9372f41376e1af9f8b869a75a1a16d3fd14309650343d1897b69691960a",
+   "record_bytes": 147,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.alu_exe_unit_1.bct": {
+   "bytes": 122366,
+   "sha256": "eb252633897b99532677cbc754a0ca478c7b09af3dc01297b0903fcb0a0db107",
+   "record_bytes": 72,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.alu_exe_unit_2.bct": {
+   "bytes": 78403,
+   "sha256": "d1631108e4b245e5523d60b72cc2639de6c202b51fbc9d825b2f421d09de56b0",
+   "record_bytes": 89,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.alu_exe_unit_3.bct": {
+   "bytes": 13826,
+   "sha256": "6b42527699007c42398448d700771dec1eadf10b85f792783f3471d117aec59d",
+   "record_bytes": 72,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.bct": {
+   "bytes": 1793208,
+   "sha256": "df07c3ad3c0b398f2d4cb1cc20cec2d4e031a404dc74c47b52aea2ba78fb418a",
+   "record_bytes": 1635,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.decode_units_0.bct": {
+   "bytes": 48006,
+   "sha256": "b9e18243404c32b6134588f5f428a0bffac2decb7fcb2923dd706f909fb63f5f",
+   "record_bytes": 65,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.decode_units_1.bct": {
+   "bytes": 55344,
+   "sha256": "3ea75e813a447fe6384a289aeac3b69cf9f67aef0fc0482e90ef5872c9f4579e",
+   "record_bytes": 65,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.decode_units_2.bct": {
+   "bytes": 61909,
+   "sha256": "f1f3d6f7584654f64fe807fce969075a9ecba05578af52394b09c793908cb9cb",
+   "record_bytes": 65,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.decode_units_3.bct": {
+   "bytes": 67072,
+   "sha256": "41f073ec59a57ee92a6d52200f65883ba2d186214954cce7b5047bf5460eac7d",
+   "record_bytes": 65,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.fp_rename_stage.bct": {
+   "bytes": 155208,
+   "sha256": "19dacfd72ab18d6305f3b6265d4f13ffe91d15ff3e665e6aa59e07ef05e5e183",
+   "record_bytes": 59,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.int_issue_unit.bct": {
+   "bytes": 624084,
+   "sha256": "cd467d2a3391e76b4e29a8db20e4a4e24f6a045679485b3285d3c050036af84b",
+   "record_bytes": 355,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.iregfile.bct": {
+   "bytes": 183928,
+   "sha256": "b177b2a4dd206c4f05e8a887cc36fa750cc07a4ff7eef43ed83658d5faae36f4",
+   "record_bytes": 161,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.iregister_read.bct": {
+   "bytes": 1000284,
+   "sha256": "52892c6150ef928397acdc6781a7c8afc4fccf3acd0c18619e9c03d7e6f1219b",
+   "record_bytes": 719,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.memExeUnit.bct": {
+   "bytes": 211529,
+   "sha256": "cf534f86fafe050a17823657f40f374d306a75e112cdcb0acf3dd2a41d4b2314",
+   "record_bytes": 211,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.memExeUnit_1.bct": {
+   "bytes": 141592,
+   "sha256": "fa283aaf0b4b79da5f217a0b4456df0bfc836388b8bb0a7fe8b09b3b06f7bfd8",
+   "record_bytes": 211,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.mem_issue_unit.bct": {
+   "bytes": 505903,
+   "sha256": "2ca8c6c1185f95203639855dd2d44ef9882e070859b8572e5b458f820803aa8d",
+   "record_bytes": 359,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.rename_stage.bct": {
+   "bytes": 614345,
+   "sha256": "a4f522a02ec17187b806732acb8c104b9e7a7e0bac32ce49e2ca3a2bebc4ccf1",
+   "record_bytes": 415,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.core.rob.bct": {
+   "bytes": 775712,
+   "sha256": "c588b37550ec768f5e2d21e1ee7c1a4a44f8d995f24b0145eff211ab3a400f75",
+   "record_bytes": 375,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.dcache.bct": {
+   "bytes": 225788,
+   "sha256": "cbaa0164c6ef225991a7eee843cf8f64adfa5a8429595e2d79bd1b11c64b8fd1",
+   "record_bytes": 254,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.dcache.mshrs.bct": {
+   "bytes": 220706,
+   "sha256": "9df0608bbeb74c4313d7b723bf6b4d828d557df22f65f18d4090c2e8bd90a8f7",
+   "record_bytes": 340,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bct": {
+   "bytes": 215076,
+   "sha256": "0dd17cd06fe902249a5e70506862ee53da467fda08c79a64b018473b16a61198",
+   "record_bytes": 261,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bpd.banked_predictors_0.bct": {
+   "bytes": 115410,
+   "sha256": "a4a109c619bef3c26355be8eca4806f2bfd5d209a5d81913746e90e125662391",
+   "record_bytes": 131,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bpd.banked_predictors_0.bim.bct": {
+   "bytes": 93670,
+   "sha256": "3d36b84c98aad86c3d2f4b09bf96d299f7479fdf4a2b40490fd663ea3e08d6bf",
+   "record_bytes": 174,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bpd.banked_predictors_0.btb.bct": {
+   "bytes": 82796,
+   "sha256": "ff833e5654d9e4b9c384a9406508cffdbb92634cada1587d4ffc3ce00f21f45f",
+   "record_bytes": 180,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bpd.banked_predictors_0.loop.bct": {
+   "bytes": 72940,
+   "sha256": "4d954ea04f880672a01b31da153d810864b66819e6aa4ee6825b9982413178a6",
+   "record_bytes": 174,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bpd.banked_predictors_0.tage.bct": {
+   "bytes": 112768,
+   "sha256": "de6a5ed708770215e11bf82ac2d7610318931eb1a61b2ca1c1e29a99e8838cfb",
+   "record_bytes": 191,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bpd.banked_predictors_0.ubtb.bct": {
+   "bytes": 72198,
+   "sha256": "8abd33bc13775d468da3b78f872e0ad575f92a79ae0832f9fd951e53cd577807",
+   "record_bytes": 113,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bpd.banked_predictors_1.bct": {
+   "bytes": 226235,
+   "sha256": "18816c87f3a1074d4fe6142a534062c6bf912311a55d9433e540299fc6c5417c",
+   "record_bytes": 131,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bpd.banked_predictors_1.bim.bct": {
+   "bytes": 137034,
+   "sha256": "8ab0a339b49bc2c42625861cc55e6358ee325e8c9c1457334bda3485c73859c1",
+   "record_bytes": 174,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bpd.banked_predictors_1.btb.bct": {
+   "bytes": 125904,
+   "sha256": "1c592ca01f3795ebd3a1e92e895f52de7e5d37e9f940c9397c6e19b388005613",
+   "record_bytes": 180,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bpd.banked_predictors_1.loop.bct": {
+   "bytes": 108743,
+   "sha256": "74c8784a6116aecddfdfd935a10b600ac4d68044af6478bca371afb918cd950e",
+   "record_bytes": 174,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bpd.banked_predictors_1.tage.bct": {
+   "bytes": 151042,
+   "sha256": "1d55579b0f9cf1d63197b6ac793abf6cd4e6de0fc07403d29e0dba09595012c9",
+   "record_bytes": 191,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bpd.banked_predictors_1.ubtb.bct": {
+   "bytes": 113772,
+   "sha256": "94f411958e08811215206e789ed290cc58d794b7f08234adb08426c57384d8b1",
+   "record_bytes": 113,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.bpd.bct": {
+   "bytes": 296553,
+   "sha256": "778bb2725eba9944eb3daebc7b586800700d0be53f73a9b28c8294f9c995399b",
+   "record_bytes": 233,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.fb.bct": {
+   "bytes": 130841,
+   "sha256": "2739c3469834fdb629f8585c7a310d01653358981c555597d6a892c5cd762337",
+   "record_bytes": 140,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.ftq.bct": {
+   "bytes": 369062,
+   "sha256": "d69a079016c1bbbe11e7184d6d960b2f580c4863820bd2f0c7cb5eda4e039ec4",
+   "record_bytes": 170,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.frontend.icache.bct": {
+   "bytes": 50208,
+   "sha256": "ccf15baf1bb2c52226bcb4ba72efb571422735dc976b4d77d6c7c2f2a3f22b9e",
+   "record_bytes": 49,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.lsu.bct": {
+   "bytes": 935314,
+   "sha256": "0bf2f5e57a00a166d8ab89706f1020c606e50379c9db192b3ac697658e57e887",
+   "record_bytes": 814,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.lsu.dtlb.bct": {
+   "bytes": 12038,
+   "sha256": "39da41c9f5d7d714ac31e5abd5cfa646cf97374a340c62c4e8792a3e71ae6bc8",
+   "record_bytes": 119,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "tile.ptw.bct": {
+   "bytes": 14265,
+   "sha256": "986d06ed2f6f44d8684ecc58afca5bce91d1603d53b1a8e1a338662aaa791546",
+   "record_bytes": 285,
+   "cycles": 57743,
+   "header_ok": true
+  },
+  "uartClockDomainWrapper.uart_0.bct": {
+   "bytes": 167,
+   "sha256": "81d767c08078447930efed4dbdae7ced57c6367686ecc4baa64ba326b3a3acb9",
+   "record_bytes": 27,
+   "cycles": 57743,
+   "header_ok": true
+  }
+ },
+ "elf": "bench.riscv",
+ "finished": "2026-10-06T17:47:33"
+}

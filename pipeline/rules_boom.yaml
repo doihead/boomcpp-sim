@@ -1,0 +1,54 @@
+# Module-boundary rules for BOOM v3 SoCs (pipeline stage 2: derive the manifest from the instance hierarchy).
+# These encode the judgement made by hand for MediumBoomV3 (modules.yaml, 2026-10-06) as rules, so every
+# configuration gets the same module boundaries.  Classes are Chisel class names as firtool emits them,
+# with its uniquification suffix stripped (ALUExeUnit_1 -> ALUExeUnit).
+version: 1
+hierarchy_root_path: TOP.chiptop0.system          # the SoC root (DigitalTop); the manifest's first entry
+# ids are instance paths relative to the root; these path pieces are shortened (same ids as Medium)
+path_aliases:
+  tile_prci_domain.element_reset_domain_boom_tile: tile
+# instances of these classes become modules (loop boundaries); every other instance is absorbed into the
+# nearest tapped ancestor's model
+tap_classes:
+  - DigitalTop
+  - InclusiveCache
+  - BoomTile
+  - BoomNonBlockingDCache
+  - BoomMSHRFile
+  - BoomFrontend
+  - ICache
+  - BranchPredictor
+  - ComposedBranchPredictorBank
+  - LoopBranchPredictorBank
+  - TageBranchPredictorBank
+  - BTBBranchPredictorBank
+  - BIMBranchPredictorBank
+  - FAMicroBTBBranchPredictorBank
+  - BoomRAS
+  - FetchBuffer
+  - FetchTargetQueue
+  - BoomCore
+  - ALUExeUnit
+  - FpPipeline
+  - FPUExeUnit
+  - IssueUnitCollapsing
+  - RegisterFileSynthesizable
+  - RegisterRead
+  - DecodeUnit
+  - RenameStage
+  - Rob
+  - LSU
+  - NBDTLB
+  - PTW
+  - TLUART
+# integration-only modules: their own logic is glue between tapped children; modelled in phase 6 as composites
+parent_classes: [DigitalTop, BoomTile, BoomCore]
+# tapped (traced, so a mismatch can be localised) but modelled inside the parent rather than by its own loop
+absorb_classes: [BoomRAS]
+# the test-harness pseudo-module: modelled from the root's trace with input/output roles swapped
+harness:
+  id: harness
+  module: TestHarness
+  ports_spec_of: root
+# derived, not configured:  children = nearest tapped descendants in instantiation order;
+#   absorb_children_by_default = (no tapped children);  ports/bits come from the port specs (stage 4).

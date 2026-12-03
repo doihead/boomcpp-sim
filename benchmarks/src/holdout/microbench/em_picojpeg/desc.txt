@@ -1,0 +1,1 @@
+JPEG decode of a small embedded image (picojpeg)

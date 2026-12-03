@@ -1,0 +1,485 @@
+{
+ "module": "BoomTile",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "reset",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_in_a_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_in_a_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_buffer_in_a_bits_param",
+   "width": 3
+  },
+  {
+   "name": "auto_buffer_in_a_bits_size",
+   "width": 3
+  },
+  {
+   "name": "auto_buffer_in_a_bits_source",
+   "width": 7
+  },
+  {
+   "name": "auto_buffer_in_a_bits_address",
+   "width": 29
+  },
+  {
+   "name": "auto_buffer_in_a_bits_mask",
+   "width": 8
+  },
+  {
+   "name": "auto_buffer_in_a_bits_data",
+   "width": 64
+  },
+  {
+   "name": "auto_buffer_in_a_bits_corrupt",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_in_d_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_out_a_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_out_b_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_out_b_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_buffer_out_b_bits_param",
+   "width": 2
+  },
+  {
+   "name": "auto_buffer_out_b_bits_size",
+   "width": 4
+  },
+  {
+   "name": "auto_buffer_out_b_bits_source",
+   "width": 5
+  },
+  {
+   "name": "auto_buffer_out_b_bits_address",
+   "width": 37
+  },
+  {
+   "name": "auto_buffer_out_b_bits_mask",
+   "width": 16
+  },
+  {
+   "name": "auto_buffer_out_b_bits_corrupt",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_out_c_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_out_d_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_out_d_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_buffer_out_d_bits_param",
+   "width": 2
+  },
+  {
+   "name": "auto_buffer_out_d_bits_size",
+   "width": 4
+  },
+  {
+   "name": "auto_buffer_out_d_bits_source",
+   "width": 5
+  },
+  {
+   "name": "auto_buffer_out_d_bits_sink",
+   "width": 4
+  },
+  {
+   "name": "auto_buffer_out_d_bits_denied",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_out_d_bits_data",
+   "width": 128
+  },
+  {
+   "name": "auto_buffer_out_d_bits_corrupt",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_out_e_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_0",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_1",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_2",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_3",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_4",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_5",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_6",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_7",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_8",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_9",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_10",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_11",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_12",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_13",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_14",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_15",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_16",
+   "width": 64
+  },
+  {
+   "name": "auto_l2perf_counter_sink_in_17",
+   "width": 64
+  },
+  {
+   "name": "auto_int_local_in_3_0",
+   "width": 1
+  },
+  {
+   "name": "auto_int_local_in_2_0",
+   "width": 1
+  },
+  {
+   "name": "auto_int_local_in_1_0",
+   "width": 1
+  },
+  {
+   "name": "auto_int_local_in_1_1",
+   "width": 1
+  },
+  {
+   "name": "auto_int_local_in_0_0",
+   "width": 1
+  },
+  {
+   "name": "auto_hartid_in",
+   "width": 1
+  }
+ ],
+ "outputs": [
+  {
+   "name": "auto_buffer_in_a_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_in_d_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_in_d_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_buffer_in_d_bits_size",
+   "width": 3
+  },
+  {
+   "name": "auto_buffer_in_d_bits_source",
+   "width": 7
+  },
+  {
+   "name": "auto_buffer_in_d_bits_data",
+   "width": 64
+  },
+  {
+   "name": "auto_buffer_out_a_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_out_a_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_buffer_out_a_bits_param",
+   "width": 3
+  },
+  {
+   "name": "auto_buffer_out_a_bits_size",
+   "width": 4
+  },
+  {
+   "name": "auto_buffer_out_a_bits_source",
+   "width": 5
+  },
+  {
+   "name": "auto_buffer_out_a_bits_address",
+   "width": 37
+  },
+  {
+   "name": "auto_buffer_out_a_bits_mask",
+   "width": 16
+  },
+  {
+   "name": "auto_buffer_out_a_bits_data",
+   "width": 128
+  },
+  {
+   "name": "auto_buffer_out_b_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_out_c_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_out_c_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_buffer_out_c_bits_param",
+   "width": 3
+  },
+  {
+   "name": "auto_buffer_out_c_bits_size",
+   "width": 4
+  },
+  {
+   "name": "auto_buffer_out_c_bits_source",
+   "width": 5
+  },
+  {
+   "name": "auto_buffer_out_c_bits_address",
+   "width": 37
+  },
+  {
+   "name": "auto_buffer_out_c_bits_data",
+   "width": 128
+  },
+  {
+   "name": "auto_buffer_out_d_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_out_e_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_buffer_out_e_bits_sink",
+   "width": 4
+  },
+  {
+   "name": "auto_trace_source_out_insns_0_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_trace_source_out_insns_0_iaddr",
+   "width": 40
+  },
+  {
+   "name": "auto_trace_source_out_insns_0_insn",
+   "width": 32
+  },
+  {
+   "name": "auto_trace_source_out_insns_0_priv",
+   "width": 3
+  },
+  {
+   "name": "auto_trace_source_out_insns_0_exception",
+   "width": 1
+  },
+  {
+   "name": "auto_trace_source_out_insns_0_interrupt",
+   "width": 1
+  },
+  {
+   "name": "auto_trace_source_out_insns_0_cause",
+   "width": 64
+  },
+  {
+   "name": "auto_trace_source_out_insns_0_tval",
+   "width": 40
+  },
+  {
+   "name": "auto_trace_source_out_insns_0_wdata",
+   "width": 64
+  },
+  {
+   "name": "auto_trace_source_out_insns_1_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_trace_source_out_insns_1_iaddr",
+   "width": 40
+  },
+  {
+   "name": "auto_trace_source_out_insns_1_insn",
+   "width": 32
+  },
+  {
+   "name": "auto_trace_source_out_insns_1_priv",
+   "width": 3
+  },
+  {
+   "name": "auto_trace_source_out_insns_1_exception",
+   "width": 1
+  },
+  {
+   "name": "auto_trace_source_out_insns_1_interrupt",
+   "width": 1
+  },
+  {
+   "name": "auto_trace_source_out_insns_1_cause",
+   "width": 64
+  },
+  {
+   "name": "auto_trace_source_out_insns_1_tval",
+   "width": 40
+  },
+  {
+   "name": "auto_trace_source_out_insns_1_wdata",
+   "width": 64
+  },
+  {
+   "name": "auto_trace_source_out_insns_2_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_trace_source_out_insns_2_iaddr",
+   "width": 40
+  },
+  {
+   "name": "auto_trace_source_out_insns_2_insn",
+   "width": 32
+  },
+  {
+   "name": "auto_trace_source_out_insns_2_priv",
+   "width": 3
+  },
+  {
+   "name": "auto_trace_source_out_insns_2_exception",
+   "width": 1
+  },
+  {
+   "name": "auto_trace_source_out_insns_2_interrupt",
+   "width": 1
+  },
+  {
+   "name": "auto_trace_source_out_insns_2_cause",
+   "width": 64
+  },
+  {
+   "name": "auto_trace_source_out_insns_2_tval",
+   "width": 40
+  },
+  {
+   "name": "auto_trace_source_out_insns_2_wdata",
+   "width": 64
+  },
+  {
+   "name": "auto_trace_source_out_insns_3_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_trace_source_out_insns_3_iaddr",
+   "width": 40
+  },
+  {
+   "name": "auto_trace_source_out_insns_3_insn",
+   "width": 32
+  },
+  {
+   "name": "auto_trace_source_out_insns_3_priv",
+   "width": 3
+  },
+  {
+   "name": "auto_trace_source_out_insns_3_exception",
+   "width": 1
+  },
+  {
+   "name": "auto_trace_source_out_insns_3_interrupt",
+   "width": 1
+  },
+  {
+   "name": "auto_trace_source_out_insns_3_cause",
+   "width": 64
+  },
+  {
+   "name": "auto_trace_source_out_insns_3_tval",
+   "width": 40
+  },
+  {
+   "name": "auto_trace_source_out_insns_3_wdata",
+   "width": 64
+  },
+  {
+   "name": "auto_trace_source_out_time",
+   "width": 64
+  },
+  {
+   "name": "auto_trace_source_out_custom_rob_empty",
+   "width": 1
+  }
+ ],
+ "comb_deps": {},
+ "in_bits": 1500,
+ "out_bits": 1513,
+ "n_regs_detected": 1384
+}

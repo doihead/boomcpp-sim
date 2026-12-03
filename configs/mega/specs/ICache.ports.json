@@ -1,0 +1,93 @@
+{
+ "module": "ICache",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "reset",
+   "width": 1
+  },
+  {
+   "name": "auto_master_out_a_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_master_out_d_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_master_out_d_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_master_out_d_bits_size",
+   "width": 4
+  },
+  {
+   "name": "auto_master_out_d_bits_data",
+   "width": 128
+  },
+  {
+   "name": "io_req_valid",
+   "width": 1
+  },
+  {
+   "name": "io_req_bits_addr",
+   "width": 39
+  },
+  {
+   "name": "io_s1_paddr",
+   "width": 37
+  },
+  {
+   "name": "io_s1_kill",
+   "width": 1
+  },
+  {
+   "name": "io_s2_kill",
+   "width": 1
+  },
+  {
+   "name": "io_invalidate",
+   "width": 1
+  }
+ ],
+ "outputs": [
+  {
+   "name": "auto_master_out_a_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_master_out_a_bits_address",
+   "width": 37
+  },
+  {
+   "name": "io_resp_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_bits_data",
+   "width": 128
+  },
+  {
+   "name": "io_perf_acquire",
+   "width": 1
+  },
+  {
+   "name": "io_perf_lookups",
+   "width": 1
+  }
+ ],
+ "comb_deps": {
+  "auto_master_out_a_valid": [
+   "io_s2_kill"
+  ],
+  "io_perf_acquire": [
+   "auto_master_out_a_ready",
+   "io_s2_kill"
+  ]
+ },
+ "in_bits": 218,
+ "out_bits": 169,
+ "n_regs_detected": 49
+}

@@ -1,0 +1,285 @@
+{
+ "module": "ALUExeUnit_3",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "reset",
+   "width": 1
+  },
+  {
+   "name": "io_req_valid",
+   "width": 1
+  },
+  {
+   "name": "io_req_bits_uop_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_req_bits_uop_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_req_bits_uop_fu_code",
+   "width": 10
+  },
+  {
+   "name": "io_req_bits_uop_ctrl_br_type",
+   "width": 4
+  },
+  {
+   "name": "io_req_bits_uop_ctrl_op1_sel",
+   "width": 2
+  },
+  {
+   "name": "io_req_bits_uop_ctrl_op2_sel",
+   "width": 3
+  },
+  {
+   "name": "io_req_bits_uop_ctrl_imm_sel",
+   "width": 3
+  },
+  {
+   "name": "io_req_bits_uop_ctrl_op_fcn",
+   "width": 5
+  },
+  {
+   "name": "io_req_bits_uop_ctrl_fcn_dw",
+   "width": 1
+  },
+  {
+   "name": "io_req_bits_uop_ctrl_csr_cmd",
+   "width": 3
+  },
+  {
+   "name": "io_req_bits_uop_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_req_bits_uop_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_req_bits_uop_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_req_bits_uop_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_req_bits_uop_br_mask",
+   "width": 20
+  },
+  {
+   "name": "io_req_bits_uop_br_tag",
+   "width": 5
+  },
+  {
+   "name": "io_req_bits_uop_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_req_bits_uop_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_req_bits_uop_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_req_bits_uop_taken",
+   "width": 1
+  },
+  {
+   "name": "io_req_bits_uop_imm_packed",
+   "width": 20
+  },
+  {
+   "name": "io_req_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_req_bits_uop_ldq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_req_bits_uop_stq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_req_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_req_bits_uop_prs1",
+   "width": 7
+  },
+  {
+   "name": "io_req_bits_uop_bypassable",
+   "width": 1
+  },
+  {
+   "name": "io_req_bits_uop_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_req_bits_uop_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_req_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_req_bits_uop_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_req_bits_rs1_data",
+   "width": 65
+  },
+  {
+   "name": "io_req_bits_rs2_data",
+   "width": 65
+  },
+  {
+   "name": "io_req_bits_kill",
+   "width": 1
+  },
+  {
+   "name": "io_brupdate_b1_resolve_mask",
+   "width": 20
+  },
+  {
+   "name": "io_brupdate_b1_mispredict_mask",
+   "width": 20
+  }
+ ],
+ "outputs": [
+  {
+   "name": "io_iresp_valid",
+   "width": 1
+  },
+  {
+   "name": "io_iresp_bits_uop_ctrl_csr_cmd",
+   "width": 3
+  },
+  {
+   "name": "io_iresp_bits_uop_csr_addr",
+   "width": 12
+  },
+  {
+   "name": "io_iresp_bits_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_iresp_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_iresp_bits_uop_bypassable",
+   "width": 1
+  },
+  {
+   "name": "io_iresp_bits_uop_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_iresp_bits_uop_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_iresp_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_iresp_bits_data",
+   "width": 65
+  },
+  {
+   "name": "io_bypass_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_bypass_0_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_bypass_0_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_bypass_0_bits_data",
+   "width": 65
+  },
+  {
+   "name": "io_brinfo_uop_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_brinfo_uop_br_mask",
+   "width": 20
+  },
+  {
+   "name": "io_brinfo_uop_br_tag",
+   "width": 5
+  },
+  {
+   "name": "io_brinfo_uop_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_brinfo_uop_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_brinfo_uop_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_brinfo_uop_rob_idx",
+   "width": 7
+  },
+  {
+   "name": "io_brinfo_uop_ldq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_brinfo_uop_stq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_brinfo_uop_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_brinfo_valid",
+   "width": 1
+  },
+  {
+   "name": "io_brinfo_mispredict",
+   "width": 1
+  },
+  {
+   "name": "io_brinfo_taken",
+   "width": 1
+  },
+  {
+   "name": "io_brinfo_cfi_type",
+   "width": 3
+  },
+  {
+   "name": "io_brinfo_pc_sel",
+   "width": 2
+  },
+  {
+   "name": "io_brinfo_target_offset",
+   "width": 21
+  }
+ ],
+ "comb_deps": {},
+ "in_bits": 313,
+ "out_bits": 262,
+ "n_regs_detected": 31
+}

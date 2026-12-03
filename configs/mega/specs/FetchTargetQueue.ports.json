@@ -1,0 +1,321 @@
+{
+ "module": "FetchTargetQueue",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "reset",
+   "width": 1
+  },
+  {
+   "name": "io_enq_valid",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_pc",
+   "width": 40
+  },
+  {
+   "name": "io_enq_bits_cfi_idx_valid",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_cfi_idx_bits",
+   "width": 3
+  },
+  {
+   "name": "io_enq_bits_cfi_type",
+   "width": 3
+  },
+  {
+   "name": "io_enq_bits_cfi_is_call",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_cfi_is_ret",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_ras_top",
+   "width": 40
+  },
+  {
+   "name": "io_enq_bits_mask",
+   "width": 8
+  },
+  {
+   "name": "io_enq_bits_br_mask",
+   "width": 8
+  },
+  {
+   "name": "io_enq_bits_ghist_old_history",
+   "width": 64
+  },
+  {
+   "name": "io_enq_bits_ghist_current_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_ghist_new_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_ghist_new_saw_branch_taken",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_ghist_ras_idx",
+   "width": 5
+  },
+  {
+   "name": "io_enq_bits_bpd_meta_0",
+   "width": 120
+  },
+  {
+   "name": "io_enq_bits_bpd_meta_1",
+   "width": 120
+  },
+  {
+   "name": "io_deq_valid",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits",
+   "width": 6
+  },
+  {
+   "name": "io_get_ftq_pc_0_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_get_ftq_pc_1_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_debug_ftq_idx_0",
+   "width": 6
+  },
+  {
+   "name": "io_debug_ftq_idx_1",
+   "width": 6
+  },
+  {
+   "name": "io_debug_ftq_idx_2",
+   "width": 6
+  },
+  {
+   "name": "io_debug_ftq_idx_3",
+   "width": 6
+  },
+  {
+   "name": "io_redirect_valid",
+   "width": 1
+  },
+  {
+   "name": "io_redirect_bits",
+   "width": 6
+  },
+  {
+   "name": "io_brupdate_b2_uop_ftq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_brupdate_b2_uop_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_brupdate_b2_mispredict",
+   "width": 1
+  },
+  {
+   "name": "io_brupdate_b2_taken",
+   "width": 1
+  }
+ ],
+ "outputs": [
+  {
+   "name": "io_enq_ready",
+   "width": 1
+  },
+  {
+   "name": "io_enq_idx",
+   "width": 6
+  },
+  {
+   "name": "io_get_ftq_pc_0_entry_cfi_idx_valid",
+   "width": 1
+  },
+  {
+   "name": "io_get_ftq_pc_0_entry_cfi_idx_bits",
+   "width": 3
+  },
+  {
+   "name": "io_get_ftq_pc_0_entry_ras_idx",
+   "width": 5
+  },
+  {
+   "name": "io_get_ftq_pc_0_entry_start_bank",
+   "width": 1
+  },
+  {
+   "name": "io_get_ftq_pc_0_pc",
+   "width": 40
+  },
+  {
+   "name": "io_get_ftq_pc_0_com_pc",
+   "width": 40
+  },
+  {
+   "name": "io_get_ftq_pc_0_next_val",
+   "width": 1
+  },
+  {
+   "name": "io_get_ftq_pc_0_next_pc",
+   "width": 40
+  },
+  {
+   "name": "io_get_ftq_pc_1_entry_cfi_idx_bits",
+   "width": 3
+  },
+  {
+   "name": "io_get_ftq_pc_1_entry_br_mask",
+   "width": 8
+  },
+  {
+   "name": "io_get_ftq_pc_1_entry_cfi_is_call",
+   "width": 1
+  },
+  {
+   "name": "io_get_ftq_pc_1_entry_cfi_is_ret",
+   "width": 1
+  },
+  {
+   "name": "io_get_ftq_pc_1_entry_start_bank",
+   "width": 1
+  },
+  {
+   "name": "io_get_ftq_pc_1_ghist_old_history",
+   "width": 64
+  },
+  {
+   "name": "io_get_ftq_pc_1_ghist_current_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_get_ftq_pc_1_ghist_new_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_get_ftq_pc_1_ghist_new_saw_branch_taken",
+   "width": 1
+  },
+  {
+   "name": "io_get_ftq_pc_1_ghist_ras_idx",
+   "width": 5
+  },
+  {
+   "name": "io_get_ftq_pc_1_pc",
+   "width": 40
+  },
+  {
+   "name": "io_debug_fetch_pc_0",
+   "width": 40
+  },
+  {
+   "name": "io_debug_fetch_pc_1",
+   "width": 40
+  },
+  {
+   "name": "io_debug_fetch_pc_2",
+   "width": 40
+  },
+  {
+   "name": "io_debug_fetch_pc_3",
+   "width": 40
+  },
+  {
+   "name": "io_bpdupdate_valid",
+   "width": 1
+  },
+  {
+   "name": "io_bpdupdate_bits_is_mispredict_update",
+   "width": 1
+  },
+  {
+   "name": "io_bpdupdate_bits_is_repair_update",
+   "width": 1
+  },
+  {
+   "name": "io_bpdupdate_bits_pc",
+   "width": 40
+  },
+  {
+   "name": "io_bpdupdate_bits_br_mask",
+   "width": 8
+  },
+  {
+   "name": "io_bpdupdate_bits_cfi_idx_valid",
+   "width": 1
+  },
+  {
+   "name": "io_bpdupdate_bits_cfi_idx_bits",
+   "width": 3
+  },
+  {
+   "name": "io_bpdupdate_bits_cfi_taken",
+   "width": 1
+  },
+  {
+   "name": "io_bpdupdate_bits_cfi_mispredicted",
+   "width": 1
+  },
+  {
+   "name": "io_bpdupdate_bits_cfi_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_bpdupdate_bits_cfi_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_bpdupdate_bits_ghist_old_history",
+   "width": 64
+  },
+  {
+   "name": "io_bpdupdate_bits_ghist_new_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_bpdupdate_bits_ghist_new_saw_branch_taken",
+   "width": 1
+  },
+  {
+   "name": "io_bpdupdate_bits_target",
+   "width": 40
+  },
+  {
+   "name": "io_bpdupdate_bits_meta_0",
+   "width": 120
+  },
+  {
+   "name": "io_bpdupdate_bits_meta_1",
+   "width": 120
+  },
+  {
+   "name": "io_ras_update",
+   "width": 1
+  },
+  {
+   "name": "io_ras_update_idx",
+   "width": 5
+  },
+  {
+   "name": "io_ras_update_pc",
+   "width": 40
+  }
+ ],
+ "comb_deps": {},
+ "in_bits": 483,
+ "out_bits": 875,
+ "n_regs_detected": 563
+}

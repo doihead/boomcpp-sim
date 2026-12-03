@@ -1,0 +1,605 @@
+{
+ "module": "BranchPredictor",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "reset",
+   "width": 1
+  },
+  {
+   "name": "io_f0_req_valid",
+   "width": 1
+  },
+  {
+   "name": "io_f0_req_bits_pc",
+   "width": 40
+  },
+  {
+   "name": "io_f0_req_bits_ghist_old_history",
+   "width": 64
+  },
+  {
+   "name": "io_f0_req_bits_ghist_new_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_f0_req_bits_ghist_new_saw_branch_taken",
+   "width": 1
+  },
+  {
+   "name": "io_f3_fire",
+   "width": 1
+  },
+  {
+   "name": "io_update_valid",
+   "width": 1
+  },
+  {
+   "name": "io_update_bits_is_mispredict_update",
+   "width": 1
+  },
+  {
+   "name": "io_update_bits_is_repair_update",
+   "width": 1
+  },
+  {
+   "name": "io_update_bits_btb_mispredicts",
+   "width": 8
+  },
+  {
+   "name": "io_update_bits_pc",
+   "width": 40
+  },
+  {
+   "name": "io_update_bits_br_mask",
+   "width": 8
+  },
+  {
+   "name": "io_update_bits_cfi_idx_valid",
+   "width": 1
+  },
+  {
+   "name": "io_update_bits_cfi_idx_bits",
+   "width": 3
+  },
+  {
+   "name": "io_update_bits_cfi_taken",
+   "width": 1
+  },
+  {
+   "name": "io_update_bits_cfi_mispredicted",
+   "width": 1
+  },
+  {
+   "name": "io_update_bits_cfi_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_update_bits_cfi_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_update_bits_ghist_old_history",
+   "width": 64
+  },
+  {
+   "name": "io_update_bits_ghist_new_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_update_bits_ghist_new_saw_branch_taken",
+   "width": 1
+  },
+  {
+   "name": "io_update_bits_target",
+   "width": 40
+  },
+  {
+   "name": "io_update_bits_meta_0",
+   "width": 120
+  },
+  {
+   "name": "io_update_bits_meta_1",
+   "width": 120
+  }
+ ],
+ "outputs": [
+  {
+   "name": "io_resp_f1_preds_0_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_0_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_0_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_0_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_0_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f1_preds_1_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_1_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_1_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_1_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_1_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f1_preds_2_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_2_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_2_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_2_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_2_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f1_preds_3_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_3_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_3_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_3_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_3_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f1_preds_4_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_4_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_4_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_4_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_4_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f1_preds_5_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_5_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_5_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_5_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_5_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f1_preds_6_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_6_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_6_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_6_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_6_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f1_preds_7_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_7_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_7_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_7_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f1_preds_7_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f2_preds_0_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_0_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_0_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_0_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_0_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f2_preds_1_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_1_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_1_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_1_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_1_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f2_preds_2_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_2_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_2_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_2_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_2_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f2_preds_3_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_3_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_3_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_3_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_3_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f2_preds_4_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_4_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_4_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_4_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_4_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f2_preds_5_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_5_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_5_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_5_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_5_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f2_preds_6_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_6_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_6_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_6_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_6_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f2_preds_7_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_7_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_7_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_7_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f2_preds_7_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f3_pc",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f3_preds_0_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_0_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_0_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_0_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_0_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f3_preds_1_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_1_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_1_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_1_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_1_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f3_preds_2_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_2_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_2_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_2_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_2_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f3_preds_3_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_3_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_3_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_3_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_3_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f3_preds_4_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_4_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_4_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_4_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_4_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f3_preds_5_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_5_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_5_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_5_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_5_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f3_preds_6_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_6_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_6_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_6_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_6_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f3_preds_7_taken",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_7_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_7_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_7_predicted_pc_valid",
+   "width": 1
+  },
+  {
+   "name": "io_resp_f3_preds_7_predicted_pc_bits",
+   "width": 40
+  },
+  {
+   "name": "io_resp_f3_meta_0",
+   "width": 120
+  },
+  {
+   "name": "io_resp_f3_meta_1",
+   "width": 120
+  }
+ ],
+ "comb_deps": {},
+ "in_bits": 522,
+ "out_bits": 1336,
+ "n_regs_detected": 137
+}

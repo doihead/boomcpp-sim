@@ -1,0 +1,4 @@
+{"module":"Counter","clock":"clock","reset":"reset",
+ "inputs":[{"name":"reset","width":1},{"name":"io_en","width":1},{"name":"io_load","width":1},{"name":"io_din","width":8},{"name":"io_wide_in","width":100}],
+ "outputs":[{"name":"io_count","width":8},{"name":"io_wrap","width":1},{"name":"io_wide_out","width":100}],
+ "comb_deps":{"io_wrap":["io_en"],"io_wide_out":["io_wide_in"]}}

@@ -1,0 +1,40 @@
+# Note: Ray's working_dir upload (loop/submit.py, the pipeline's ray job submit) also applies this file, through
+# pathspec, which does not re-include a directory excluded by a parent pattern. Avoid negation patterns.
+
+# build outputs
+build/
+*.o
+*.gcda
+*.gcno
+
+# optional symlink to a Chipyard checkout
+/chipyard
+
+# golden traces live in S3 and local caches
+traces/*.bct
+traces/v*/
+*.part*
+
+# loop runs: databases, per-turn workspaces, logs, metrics (docs/loops.md)
+/loops/
+/snapshots/
+
+# per-config pipeline outputs (Verilog, simulator binaries, per-bench results; regenerable, S3 holds them)
+configs/*/rtl/
+configs/*/sim/
+configs/*/traces/
+configs/*/modules/
+configs/*/rtl.json
+configs/*/bundle.json
+configs/*/rtl_stage.log
+configs/*/rtl_build/
+configs/*/build_rtl.log
+
+# speed sweep outputs
+eval/speed_sweep/*.jsonl
+eval/speed_sweep/*.png
+eval/speed_sweep/*.pdf
+
+# python / editor noise
+__pycache__/
+*.pyc

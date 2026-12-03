@@ -1,0 +1,78 @@
+# BOOM v3 size parameters per configuration (from generators/boom/src/main/scala/v3/common/config-mixins.scala and the
+# Chipyard *HumanCommitLogTMAConfig definitions).  Shown to conversion agents; derived values follow the Chisel.
+medium:
+  mixin: WithNMediumBooms
+  fetchWidth: 4
+  decodeWidth: 2
+  numRobEntries: 64
+  issue: {mem: {width: 1, entries: 12}, int: {width: 2, entries: 20}, fp: {width: 1, entries: 16}, dispatchWidth: 2}
+  numIntPhysRegisters: 80
+  numFpPhysRegisters: 64
+  numLdqEntries: 16
+  numStqEntries: 16
+  maxBrCount: 12
+  numFetchBufferEntries: 16
+  ftqEntries: 32
+  enablePrefetching: false
+  nPerfCounters: 16        # WithNBoomPerfCounters(16) in the TMA config
+  dcache: {rowBits: 64, nSets: 64, nWays: 4, nMSHRs: 2, nTLBWays: 8}
+  icache: {rowBits: 64, nSets: 64, nWays: 4, fetchBytes: 8}
+  frontendBanks: 1         # fetchBytes <= 8
+  systemBusWidthBits: 64
+mega:
+  mixin: WithNMegaBooms
+  fetchWidth: 8
+  decodeWidth: 4
+  numRobEntries: 128
+  issue: {mem: {width: 2, entries: 24}, int: {width: 4, entries: 40}, fp: {width: 2, entries: 32}, dispatchWidth: 4}
+  numIntPhysRegisters: 128
+  numFpPhysRegisters: 128
+  numLdqEntries: 32
+  numStqEntries: 32
+  maxBrCount: 20
+  numFetchBufferEntries: 32
+  ftqEntries: 40
+  enablePrefetching: true
+  nPerfCounters: 16
+  dcache: {rowBits: 128, nSets: 64, nWays: 8, nMSHRs: 8, nTLBWays: 32}
+  icache: {rowBits: 128, nSets: 64, nWays: 8, fetchBytes: 16}
+  frontendBanks: 2         # fetchBytes > 8
+  systemBusWidthBits: 128  # WithSystemBusWidth(128) in MegaBoomV3HumanCommitLogTMAConfig
+large:
+  mixin: WithNLargeBooms
+  fetchWidth: 8
+  decodeWidth: 3
+  numRobEntries: 96
+  issue: {mem: {width: 1, entries: 16}, int: {width: 3, entries: 32}, fp: {width: 1, entries: 24}, dispatchWidth: 3}
+  numIntPhysRegisters: 100
+  numFpPhysRegisters: 96
+  numLdqEntries: 24
+  numStqEntries: 24
+  maxBrCount: 16
+  numFetchBufferEntries: 24
+  ftqEntries: 32
+  enablePrefetching: false
+  nPerfCounters: 16
+  dcache: {rowBits: 128, nSets: 64, nWays: 8, nMSHRs: 4, nTLBWays: 16}
+  icache: {rowBits: 128, nSets: 64, nWays: 8, fetchBytes: 16}
+  frontendBanks: 2
+  systemBusWidthBits: 128
+small:
+  mixin: WithNSmallBooms
+  fetchWidth: 4
+  decodeWidth: 1
+  numRobEntries: 32
+  issue: {mem: {width: 1, entries: 8}, int: {width: 1, entries: 8}, fp: {width: 1, entries: 8}, dispatchWidth: 1}
+  numIntPhysRegisters: 52
+  numFpPhysRegisters: 48
+  numLdqEntries: 8
+  numStqEntries: 8
+  maxBrCount: 8
+  numFetchBufferEntries: 8
+  ftqEntries: 16
+  enablePrefetching: false
+  nPerfCounters: 16
+  dcache: {rowBits: 64, nSets: 64, nWays: 4, nMSHRs: 2, nTLBWays: 8}
+  icache: {rowBits: 64, nSets: 64, nWays: 4, fetchBytes: 8}
+  frontendBanks: 1
+  systemBusWidthBits: 64

@@ -1,0 +1,705 @@
+{
+ "module": "BoomFrontend",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "reset",
+   "width": 1
+  },
+  {
+   "name": "auto_icache_master_out_a_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_icache_master_out_d_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_icache_master_out_d_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_icache_master_out_d_bits_size",
+   "width": 4
+  },
+  {
+   "name": "auto_icache_master_out_d_bits_data",
+   "width": 64
+  },
+  {
+   "name": "io_cpu_fetchpacket_ready",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_get_pc_0_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_cpu_get_pc_1_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_cpu_debug_ftq_idx_0",
+   "width": 5
+  },
+  {
+   "name": "io_cpu_debug_ftq_idx_1",
+   "width": 5
+  },
+  {
+   "name": "io_cpu_sfence_valid",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_sfence_bits_rs1",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_sfence_bits_rs2",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_sfence_bits_addr",
+   "width": 39
+  },
+  {
+   "name": "io_cpu_brupdate_b2_uop_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_cpu_brupdate_b2_uop_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_cpu_brupdate_b2_mispredict",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_brupdate_b2_taken",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_redirect_flush",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_redirect_val",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_redirect_pc",
+   "width": 40
+  },
+  {
+   "name": "io_cpu_redirect_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_cpu_redirect_ghist_old_history",
+   "width": 64
+  },
+  {
+   "name": "io_cpu_redirect_ghist_current_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_redirect_ghist_new_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_redirect_ghist_new_saw_branch_taken",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_redirect_ghist_ras_idx",
+   "width": 5
+  },
+  {
+   "name": "io_cpu_commit_valid",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_commit_bits",
+   "width": 32
+  },
+  {
+   "name": "io_cpu_flush_icache",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_req_ready",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_valid",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_ae_ptw",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_ae_final",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pf",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_gf",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_hr",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_hw",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_hx",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_ppn",
+   "width": 44
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_d",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_a",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_g",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_u",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_v",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_level",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_resp_bits_homogeneous",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_ptbr_mode",
+   "width": 4
+  },
+  {
+   "name": "io_ptw_status_debug",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_status_prv",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_0_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_1_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_1_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_2_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_2_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_3_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_3_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_4_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_4_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_5_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_5_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_6_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_6_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_7_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_7_mask",
+   "width": 37
+  }
+ ],
+ "outputs": [
+  {
+   "name": "auto_icache_master_out_a_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_icache_master_out_a_bits_address",
+   "width": 37
+  },
+  {
+   "name": "io_cpu_fetchpacket_valid",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_inst",
+   "width": 32
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_taken",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_bp_debug_if",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_bp_xcpt_if",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_0_bits_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_valid",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_inst",
+   "width": 32
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_taken",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_bp_debug_if",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_bp_xcpt_if",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_fetchpacket_bits_uops_1_bits_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_cpu_get_pc_0_entry_cfi_idx_valid",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_get_pc_0_entry_cfi_idx_bits",
+   "width": 2
+  },
+  {
+   "name": "io_cpu_get_pc_0_entry_ras_idx",
+   "width": 5
+  },
+  {
+   "name": "io_cpu_get_pc_0_entry_start_bank",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_get_pc_0_pc",
+   "width": 40
+  },
+  {
+   "name": "io_cpu_get_pc_0_com_pc",
+   "width": 40
+  },
+  {
+   "name": "io_cpu_get_pc_0_next_val",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_get_pc_0_next_pc",
+   "width": 40
+  },
+  {
+   "name": "io_cpu_get_pc_1_entry_cfi_idx_bits",
+   "width": 2
+  },
+  {
+   "name": "io_cpu_get_pc_1_entry_br_mask",
+   "width": 4
+  },
+  {
+   "name": "io_cpu_get_pc_1_entry_cfi_is_call",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_get_pc_1_entry_cfi_is_ret",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_get_pc_1_entry_start_bank",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_get_pc_1_ghist_old_history",
+   "width": 64
+  },
+  {
+   "name": "io_cpu_get_pc_1_ghist_current_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_get_pc_1_ghist_new_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_get_pc_1_ghist_new_saw_branch_taken",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_get_pc_1_ghist_ras_idx",
+   "width": 5
+  },
+  {
+   "name": "io_cpu_get_pc_1_pc",
+   "width": 40
+  },
+  {
+   "name": "io_cpu_debug_fetch_pc_0",
+   "width": 40
+  },
+  {
+   "name": "io_cpu_debug_fetch_pc_1",
+   "width": 40
+  },
+  {
+   "name": "io_cpu_perf_acquire",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_perf_tlbMiss",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_perf_lookups",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_perf_icacheStall",
+   "width": 1
+  },
+  {
+   "name": "io_cpu_perf_itlbStall",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_req_valid",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_req_bits_bits_addr",
+   "width": 27
+  },
+  {
+   "name": "io_ptw_req_bits_bits_need_gpa",
+   "width": 1
+  }
+ ],
+ "comb_deps": {
+  "io_cpu_perf_tlbMiss": [
+   "io_ptw_req_ready"
+  ]
+ },
+ "in_bits": 998,
+ "out_bits": 656,
+ "n_regs_detected": 338
+}

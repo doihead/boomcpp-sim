@@ -1,0 +1,9 @@
+{
+ "note": "Record of the pipeline run that produced the golden traces the shipped simulators were built and checked against. The RTL came from Chipyard 4ab72313 + BOOM a7523dc5; branch chia-fast-sim-artifact (configs/chipyard_pin.json) holds the same RTL sources. A rerun writes rtl.json/bundle.json next to this file; compare manifest/specs hashes with these (sim_sha256 also depends on the Verilator build and host toolchain).",
+ "base_config": "MediumBoomV3HumanCommitLogTMAConfig",
+ "ckpt_config": "CkptMediumBoomV3HumanCommitLogTMAConfig",
+ "boom_commit": "a7523dc55bded1a01ece06e8d58d95214f9f6794",
+ "verilator": "Verilator 5.022 2024-02-24 rev conda-forge build 1",
+ "sim_sha256": "4df12258eeb09962f3849470119c55bdacc7391e21d3468437db716d284f7a18",
+ "n_instances": 1934
+}

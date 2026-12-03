@@ -1,0 +1,3101 @@
+{
+ "module": "LSU",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "reset",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_req_ready",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_valid",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_ae_final",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_ppn",
+   "width": 44
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_d",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_a",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_g",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_u",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_pte_v",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_resp_bits_level",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_resp_bits_homogeneous",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_ptbr_mode",
+   "width": 4
+  },
+  {
+   "name": "io_ptw_status_dprv",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_status_mxr",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_status_sum",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_0_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_1_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_1_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_2_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_2_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_3_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_3_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_4_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_4_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_5_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_5_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_6_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_6_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_7_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_7_mask",
+   "width": 37
+  },
+  {
+   "name": "io_core_exe_0_req_valid",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_inst",
+   "width": 32
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_iq_type",
+   "width": 3
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_fu_code",
+   "width": 10
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ctrl_br_type",
+   "width": 4
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ctrl_op1_sel",
+   "width": 2
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ctrl_op2_sel",
+   "width": 3
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ctrl_imm_sel",
+   "width": 3
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ctrl_op_fcn",
+   "width": 5
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ctrl_fcn_dw",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ctrl_csr_cmd",
+   "width": 3
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_iw_state",
+   "width": 2
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_br_mask",
+   "width": 12
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_br_tag",
+   "width": 4
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_taken",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_imm_packed",
+   "width": 20
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_csr_addr",
+   "width": 12
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ldq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_rxq_idx",
+   "width": 2
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_prs1",
+   "width": 7
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_prs2",
+   "width": 7
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_prs3",
+   "width": 7
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ppred",
+   "width": 5
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_prs1_busy",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_prs2_busy",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_prs3_busy",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ppred_busy",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_exception",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_exc_cause",
+   "width": 64
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_bypassable",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_mem_cmd",
+   "width": 5
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_mem_size",
+   "width": 2
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_mem_signed",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_is_fence",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_is_sys_pc2epc",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_flush_on_commit",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ldst_is_rs1",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_lrs1",
+   "width": 6
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_lrs2",
+   "width": 6
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_lrs3",
+   "width": 6
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_lrs1_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_lrs2_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_frs3_en",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_fp_single",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_xcpt_ma_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_bp_debug_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_bp_xcpt_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_debug_tsrc",
+   "width": 2
+  },
+  {
+   "name": "io_core_exe_0_req_bits_uop_debug_seqno",
+   "width": 64
+  },
+  {
+   "name": "io_core_exe_0_req_bits_data",
+   "width": 64
+  },
+  {
+   "name": "io_core_exe_0_req_bits_addr",
+   "width": 40
+  },
+  {
+   "name": "io_core_exe_0_req_bits_mxcpt_valid",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_sfence_valid",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_sfence_bits_rs1",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_sfence_bits_rs2",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_req_bits_sfence_bits_addr",
+   "width": 39
+  },
+  {
+   "name": "io_core_dis_uops_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_inst",
+   "width": 32
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_iq_type",
+   "width": 3
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_fu_code",
+   "width": 10
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ctrl_br_type",
+   "width": 4
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ctrl_op1_sel",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ctrl_op2_sel",
+   "width": 3
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ctrl_imm_sel",
+   "width": 3
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ctrl_op_fcn",
+   "width": 5
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ctrl_fcn_dw",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ctrl_csr_cmd",
+   "width": 3
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ctrl_is_load",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ctrl_is_sta",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ctrl_is_std",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_iw_state",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_iw_p1_poisoned",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_iw_p2_poisoned",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_br_mask",
+   "width": 12
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_br_tag",
+   "width": 4
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_taken",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_imm_packed",
+   "width": 20
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_csr_addr",
+   "width": 12
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ldq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_rxq_idx",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_prs1",
+   "width": 7
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_prs2",
+   "width": 7
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_prs3",
+   "width": 7
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_prs1_busy",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_prs2_busy",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_prs3_busy",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_exception",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_exc_cause",
+   "width": 64
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_bypassable",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_mem_cmd",
+   "width": 5
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_mem_size",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_mem_signed",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_is_fence",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_is_sys_pc2epc",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_flush_on_commit",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ldst_is_rs1",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_lrs1",
+   "width": 6
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_lrs2",
+   "width": 6
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_lrs3",
+   "width": 6
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_lrs1_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_lrs2_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_frs3_en",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_fp_single",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_xcpt_ma_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_bp_debug_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_bp_xcpt_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_debug_tsrc",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_0_bits_debug_seqno",
+   "width": 64
+  },
+  {
+   "name": "io_core_dis_uops_1_valid",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_inst",
+   "width": 32
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_iq_type",
+   "width": 3
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_fu_code",
+   "width": 10
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ctrl_br_type",
+   "width": 4
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ctrl_op1_sel",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ctrl_op2_sel",
+   "width": 3
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ctrl_imm_sel",
+   "width": 3
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ctrl_op_fcn",
+   "width": 5
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ctrl_fcn_dw",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ctrl_csr_cmd",
+   "width": 3
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ctrl_is_load",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ctrl_is_sta",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ctrl_is_std",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_iw_state",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_iw_p1_poisoned",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_iw_p2_poisoned",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_br_mask",
+   "width": 12
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_br_tag",
+   "width": 4
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_taken",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_imm_packed",
+   "width": 20
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_csr_addr",
+   "width": 12
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ldq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_rxq_idx",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_prs1",
+   "width": 7
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_prs2",
+   "width": 7
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_prs3",
+   "width": 7
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_prs1_busy",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_prs2_busy",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_prs3_busy",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_exception",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_exc_cause",
+   "width": 64
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_bypassable",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_mem_cmd",
+   "width": 5
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_mem_size",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_mem_signed",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_is_fence",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_is_sys_pc2epc",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_flush_on_commit",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ldst_is_rs1",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_lrs1",
+   "width": 6
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_lrs2",
+   "width": 6
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_lrs3",
+   "width": 6
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_lrs1_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_lrs2_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_frs3_en",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_fp_single",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_xcpt_ma_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_bp_debug_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_bp_xcpt_if",
+   "width": 1
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_debug_tsrc",
+   "width": 2
+  },
+  {
+   "name": "io_core_dis_uops_1_bits_debug_seqno",
+   "width": 64
+  },
+  {
+   "name": "io_core_dis_uops_valid_early_0",
+   "width": 1
+  },
+  {
+   "name": "io_core_fp_stdata_valid",
+   "width": 1
+  },
+  {
+   "name": "io_core_fp_stdata_bits_uop_br_mask",
+   "width": 12
+  },
+  {
+   "name": "io_core_fp_stdata_bits_uop_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_core_fp_stdata_bits_uop_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_core_fp_stdata_bits_data",
+   "width": 64
+  },
+  {
+   "name": "io_core_commit_valids_0",
+   "width": 1
+  },
+  {
+   "name": "io_core_commit_valids_1",
+   "width": 1
+  },
+  {
+   "name": "io_core_commit_uops_0_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_core_commit_uops_0_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_core_commit_uops_1_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_core_commit_uops_1_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_core_commit_load_at_rob_head",
+   "width": 1
+  },
+  {
+   "name": "io_core_fence_dmem",
+   "width": 1
+  },
+  {
+   "name": "io_core_brupdate_b1_resolve_mask",
+   "width": 12
+  },
+  {
+   "name": "io_core_brupdate_b1_mispredict_mask",
+   "width": 12
+  },
+  {
+   "name": "io_core_brupdate_b2_uop_ldq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_core_brupdate_b2_uop_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_core_brupdate_b2_mispredict",
+   "width": 1
+  },
+  {
+   "name": "io_core_rob_head_idx",
+   "width": 6
+  },
+  {
+   "name": "io_core_exception",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_ready",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_resp_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_resp_0_bits_uop_ldq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_dmem_resp_0_bits_uop_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_dmem_resp_0_bits_uop_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_resp_0_bits_uop_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_resp_0_bits_uop_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_resp_0_bits_data",
+   "width": 64
+  },
+  {
+   "name": "io_dmem_resp_0_bits_is_hella",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_nack_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_nack_0_bits_uop_ldq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_dmem_nack_0_bits_uop_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_dmem_nack_0_bits_uop_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_nack_0_bits_uop_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_nack_0_bits_is_hella",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_release_valid",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_release_bits_address",
+   "width": 37
+  },
+  {
+   "name": "io_dmem_ordered",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_perf_acquire",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_perf_release",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_refill_in_flight",
+   "width": 1
+  },
+  {
+   "name": "io_hellacache_req_valid",
+   "width": 1
+  },
+  {
+   "name": "io_hellacache_req_bits_addr",
+   "width": 40
+  },
+  {
+   "name": "io_hellacache_s1_kill",
+   "width": 1
+  }
+ ],
+ "outputs": [
+  {
+   "name": "io_ptw_req_valid",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_req_bits_valid",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_req_bits_bits_addr",
+   "width": 27
+  },
+  {
+   "name": "io_core_exe_0_iresp_valid",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_iresp_bits_uop_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_core_exe_0_iresp_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_core_exe_0_iresp_bits_uop_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_iresp_bits_uop_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_iresp_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_core_exe_0_iresp_bits_data",
+   "width": 64
+  },
+  {
+   "name": "io_core_exe_0_fresp_valid",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_fresp_bits_uop_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_core_exe_0_fresp_bits_uop_br_mask",
+   "width": 12
+  },
+  {
+   "name": "io_core_exe_0_fresp_bits_uop_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_core_exe_0_fresp_bits_uop_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_core_exe_0_fresp_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_core_exe_0_fresp_bits_uop_mem_size",
+   "width": 2
+  },
+  {
+   "name": "io_core_exe_0_fresp_bits_uop_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_fresp_bits_uop_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_fresp_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_core_exe_0_fresp_bits_uop_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_core_exe_0_fresp_bits_data",
+   "width": 65
+  },
+  {
+   "name": "io_core_dis_ldq_idx_0",
+   "width": 4
+  },
+  {
+   "name": "io_core_dis_ldq_idx_1",
+   "width": 4
+  },
+  {
+   "name": "io_core_dis_stq_idx_0",
+   "width": 4
+  },
+  {
+   "name": "io_core_dis_stq_idx_1",
+   "width": 4
+  },
+  {
+   "name": "io_core_ldq_full_0",
+   "width": 1
+  },
+  {
+   "name": "io_core_ldq_full_1",
+   "width": 1
+  },
+  {
+   "name": "io_core_stq_full_0",
+   "width": 1
+  },
+  {
+   "name": "io_core_stq_full_1",
+   "width": 1
+  },
+  {
+   "name": "io_core_fp_stdata_ready",
+   "width": 1
+  },
+  {
+   "name": "io_core_clr_bsy_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_core_clr_bsy_0_bits",
+   "width": 6
+  },
+  {
+   "name": "io_core_clr_bsy_1_valid",
+   "width": 1
+  },
+  {
+   "name": "io_core_clr_bsy_1_bits",
+   "width": 6
+  },
+  {
+   "name": "io_core_spec_ld_wakeup_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_core_spec_ld_wakeup_0_bits",
+   "width": 7
+  },
+  {
+   "name": "io_core_ld_miss",
+   "width": 1
+  },
+  {
+   "name": "io_core_fencei_rdy",
+   "width": 1
+  },
+  {
+   "name": "io_core_lxcpt_valid",
+   "width": 1
+  },
+  {
+   "name": "io_core_lxcpt_bits_uop_br_mask",
+   "width": 12
+  },
+  {
+   "name": "io_core_lxcpt_bits_uop_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_core_lxcpt_bits_cause",
+   "width": 5
+  },
+  {
+   "name": "io_core_lxcpt_bits_badvaddr",
+   "width": 40
+  },
+  {
+   "name": "io_core_perf_acquire",
+   "width": 1
+  },
+  {
+   "name": "io_core_perf_release",
+   "width": 1
+  },
+  {
+   "name": "io_core_perf_tlbMiss",
+   "width": 1
+  },
+  {
+   "name": "io_core_perf_stldForwardStall",
+   "width": 64
+  },
+  {
+   "name": "io_core_perf_stldForwardSuccess",
+   "width": 64
+  },
+  {
+   "name": "io_core_perf_stldForwardWakeupRetry",
+   "width": 64
+  },
+  {
+   "name": "io_core_perf_stldBlockLoadWakeup",
+   "width": 64
+  },
+  {
+   "name": "io_core_perf_loadOrderingFailure",
+   "width": 64
+  },
+  {
+   "name": "io_core_perf_loadNackRetry",
+   "width": 64
+  },
+  {
+   "name": "io_core_refill_in_flight",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_valid",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_inst",
+   "width": 32
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_iq_type",
+   "width": 3
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_fu_code",
+   "width": 10
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ctrl_br_type",
+   "width": 4
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ctrl_op1_sel",
+   "width": 2
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ctrl_op2_sel",
+   "width": 3
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ctrl_imm_sel",
+   "width": 3
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ctrl_op_fcn",
+   "width": 5
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ctrl_fcn_dw",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ctrl_csr_cmd",
+   "width": 3
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ctrl_is_load",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ctrl_is_sta",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ctrl_is_std",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_iw_state",
+   "width": 2
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_iw_p1_poisoned",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_iw_p2_poisoned",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_br_mask",
+   "width": 12
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_br_tag",
+   "width": 4
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_taken",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_imm_packed",
+   "width": 20
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_csr_addr",
+   "width": 12
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ldq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_rxq_idx",
+   "width": 2
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_prs1",
+   "width": 7
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_prs2",
+   "width": 7
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_prs3",
+   "width": 7
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ppred",
+   "width": 5
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_prs1_busy",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_prs2_busy",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_prs3_busy",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ppred_busy",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_exception",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_exc_cause",
+   "width": 64
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_bypassable",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_mem_cmd",
+   "width": 5
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_mem_size",
+   "width": 2
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_mem_signed",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_is_fence",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_is_sys_pc2epc",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_flush_on_commit",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ldst_is_rs1",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_lrs1",
+   "width": 6
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_lrs2",
+   "width": 6
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_lrs3",
+   "width": 6
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_lrs1_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_lrs2_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_frs3_en",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_fp_single",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_xcpt_ma_if",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_bp_debug_if",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_bp_xcpt_if",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_debug_tsrc",
+   "width": 2
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_uop_debug_seqno",
+   "width": 64
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_addr",
+   "width": 40
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_data",
+   "width": 64
+  },
+  {
+   "name": "io_dmem_req_bits_0_bits_is_hella",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_s1_kill_0",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_brupdate_b1_resolve_mask",
+   "width": 12
+  },
+  {
+   "name": "io_dmem_brupdate_b1_mispredict_mask",
+   "width": 12
+  },
+  {
+   "name": "io_dmem_exception",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_release_ready",
+   "width": 1
+  },
+  {
+   "name": "io_dmem_force_order",
+   "width": 1
+  },
+  {
+   "name": "io_hellacache_req_ready",
+   "width": 1
+  },
+  {
+   "name": "io_hellacache_s2_nack",
+   "width": 1
+  },
+  {
+   "name": "io_hellacache_resp_valid",
+   "width": 1
+  },
+  {
+   "name": "io_hellacache_resp_bits_data",
+   "width": 64
+  },
+  {
+   "name": "io_hellacache_s2_xcpt_ae_ld",
+   "width": 1
+  }
+ ],
+ "comb_deps": {
+  "io_core_dis_ldq_idx_1": [
+   "io_core_dis_uops_0_bits_exception",
+   "io_core_dis_uops_0_bits_uses_ldq",
+   "io_core_dis_uops_0_valid"
+  ],
+  "io_core_dis_stq_idx_1": [
+   "io_core_dis_uops_0_bits_exception",
+   "io_core_dis_uops_0_bits_uses_stq",
+   "io_core_dis_uops_0_valid"
+  ],
+  "io_core_ldq_full_1": [
+   "io_core_dis_uops_0_bits_exception",
+   "io_core_dis_uops_0_bits_uses_ldq",
+   "io_core_dis_uops_valid_early_0"
+  ],
+  "io_core_stq_full_1": [
+   "io_core_dis_uops_0_bits_exception",
+   "io_core_dis_uops_0_bits_uses_stq",
+   "io_core_dis_uops_valid_early_0"
+  ],
+  "io_core_fp_stdata_ready": [
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid"
+  ],
+  "io_core_clr_bsy_0_valid": [
+   "io_core_brupdate_b1_mispredict_mask",
+   "io_core_exception"
+  ],
+  "io_core_clr_bsy_1_valid": [
+   "io_core_brupdate_b1_mispredict_mask",
+   "io_core_exception"
+  ],
+  "io_core_ld_miss": [
+   "io_core_brupdate_b1_mispredict_mask",
+   "io_dmem_resp_0_bits_uop_is_amo",
+   "io_dmem_resp_0_bits_uop_ldq_idx",
+   "io_dmem_resp_0_bits_uop_stq_idx",
+   "io_dmem_resp_0_bits_uop_uses_ldq",
+   "io_dmem_resp_0_bits_uop_uses_stq",
+   "io_dmem_resp_0_valid"
+  ],
+  "io_core_fencei_rdy": [
+   "io_dmem_ordered"
+  ],
+  "io_core_lxcpt_valid": [
+   "io_core_brupdate_b1_mispredict_mask",
+   "io_core_exception"
+  ],
+  "io_core_perf_acquire": [
+   "io_dmem_perf_acquire"
+  ],
+  "io_core_perf_release": [
+   "io_dmem_perf_release"
+  ],
+  "io_core_perf_tlbMiss": [
+   "io_ptw_req_ready"
+  ],
+  "io_core_perf_stldForwardSuccess": [
+   "io_core_brupdate_b1_mispredict_mask",
+   "io_dmem_resp_0_bits_uop_is_amo",
+   "io_dmem_resp_0_bits_uop_uses_ldq",
+   "io_dmem_resp_0_bits_uop_uses_stq",
+   "io_dmem_resp_0_valid"
+  ],
+  "io_core_refill_in_flight": [
+   "io_dmem_refill_in_flight"
+  ],
+  "io_dmem_req_valid": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid",
+   "io_hellacache_s1_kill"
+  ],
+  "io_dmem_req_bits_0_valid": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid",
+   "io_hellacache_s1_kill"
+  ],
+  "io_dmem_req_bits_0_bits_uop_uopc": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_uopc",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_inst": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_inst",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_debug_inst": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_debug_inst",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_is_rvc": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_is_rvc",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_debug_pc": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_debug_pc",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_iq_type": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_iq_type",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_fu_code": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_fu_code",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ctrl_br_type": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_br_type",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ctrl_op1_sel": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_ctrl_op1_sel",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ctrl_op2_sel": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_ctrl_op2_sel",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ctrl_imm_sel": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_imm_sel",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ctrl_op_fcn": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_ctrl_op_fcn",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ctrl_fcn_dw": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_fcn_dw",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ctrl_csr_cmd": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_csr_cmd",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ctrl_is_load": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ctrl_is_sta": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ctrl_is_std": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_iw_state": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_iw_state",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_iw_p1_poisoned": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_iw_p2_poisoned": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_is_br": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_is_br",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_is_jalr": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_is_jalr",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_is_jal": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_is_jal",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_is_sfb": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_is_sfb",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_br_mask": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_br_mask",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_br_tag": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_br_tag",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ftq_idx": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_ftq_idx",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_edge_inst": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_edge_inst",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_pc_lob": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_pc_lob",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_taken": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_taken",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_imm_packed": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_imm_packed",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_csr_addr": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_csr_addr",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_rob_idx": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_rob_idx",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ldq_idx": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_ldq_idx",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_stq_idx": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_stq_idx",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_rxq_idx": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_rxq_idx",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_pdst": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_pdst",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_prs1": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_prs1",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_prs2": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_prs2",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_prs3": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_prs3",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ppred": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_ppred",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_prs1_busy": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_prs1_busy",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_prs2_busy": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_prs2_busy",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_prs3_busy": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_prs3_busy",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ppred_busy": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_ppred_busy",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_stale_pdst": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_stale_pdst",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_exception": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_exception",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_exc_cause": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_exc_cause",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_bypassable": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_bypassable",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_mem_cmd": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_mem_cmd",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_mem_size": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_mem_size",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_mem_signed": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_mem_signed",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_is_fence": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_is_fence",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_is_fencei": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_is_fencei",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_is_amo": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_is_amo",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_uses_ldq": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_uses_ldq",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_uses_stq": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_uses_stq",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_is_sys_pc2epc": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_is_sys_pc2epc",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_is_unique": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_is_unique",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_flush_on_commit": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_flush_on_commit",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ldst_is_rs1": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_ldst_is_rs1",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ldst": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_ldst",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_lrs1": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_lrs1",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_lrs2": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_lrs2",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_lrs3": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_lrs3",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_ldst_val": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_ldst_val",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_dst_rtype": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_dst_rtype",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_lrs1_rtype": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_lrs1_rtype",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_lrs2_rtype": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_lrs2_rtype",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_frs3_en": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_frs3_en",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_fp_val": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_fp_val",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_fp_single": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_fp_single",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_xcpt_pf_if": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_xcpt_pf_if",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_xcpt_ae_if": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_xcpt_ae_if",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_xcpt_ma_if": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_xcpt_ma_if",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_bp_debug_if": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_bp_debug_if",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_bp_xcpt_if": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_bp_xcpt_if",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_debug_fsrc": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_debug_fsrc",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_debug_tsrc": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_debug_tsrc",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_uop_debug_seqno": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_bits_uop_debug_seqno",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_addr": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_addr",
+   "io_core_exe_0_req_bits_sfence_bits_addr",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_data": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_req_bits_0_bits_is_hella": [
+   "io_core_commit_load_at_rob_head",
+   "io_core_exe_0_req_bits_sfence_valid",
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_ordered",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_s1_kill_0": [
+   "io_dmem_nack_0_bits_is_hella",
+   "io_dmem_nack_0_bits_uop_ldq_idx",
+   "io_dmem_nack_0_bits_uop_uses_ldq",
+   "io_dmem_nack_0_valid"
+  ],
+  "io_dmem_brupdate_b1_resolve_mask": [
+   "io_core_brupdate_b1_resolve_mask"
+  ],
+  "io_dmem_brupdate_b1_mispredict_mask": [
+   "io_core_brupdate_b1_mispredict_mask"
+  ],
+  "io_dmem_exception": [
+   "io_core_exception"
+  ],
+  "io_dmem_release_ready": [
+   "io_core_exe_0_req_bits_uop_ctrl_is_load",
+   "io_core_exe_0_req_bits_uop_ctrl_is_sta",
+   "io_core_exe_0_req_bits_uop_ctrl_is_std",
+   "io_core_exe_0_req_valid",
+   "io_dmem_release_valid"
+  ],
+  "io_dmem_force_order": [
+   "io_core_fence_dmem",
+   "io_dmem_ordered"
+  ],
+  "io_hellacache_resp_valid": [
+   "io_dmem_resp_0_bits_is_hella",
+   "io_dmem_resp_0_valid"
+  ],
+  "io_hellacache_resp_bits_data": [
+   "io_dmem_resp_0_bits_data"
+  ]
+ },
+ "in_bits": 2541,
+ "out_bits": 1388,
+ "n_regs_detected": 3254
+}

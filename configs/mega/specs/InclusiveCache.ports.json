@@ -1,0 +1,417 @@
+{
+ "module": "InclusiveCache",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "reset",
+   "width": 1
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_a_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_a_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_a_bits_param",
+   "width": 3
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_a_bits_size",
+   "width": 2
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_a_bits_source",
+   "width": 11
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_a_bits_address",
+   "width": 26
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_a_bits_mask",
+   "width": 8
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_a_bits_data",
+   "width": 64
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_a_bits_corrupt",
+   "width": 1
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_d_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_in_a_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_in_a_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_in_a_bits_param",
+   "width": 3
+  },
+  {
+   "name": "auto_in_a_bits_size",
+   "width": 3
+  },
+  {
+   "name": "auto_in_a_bits_source",
+   "width": 6
+  },
+  {
+   "name": "auto_in_a_bits_address",
+   "width": 37
+  },
+  {
+   "name": "auto_in_a_bits_mask",
+   "width": 16
+  },
+  {
+   "name": "auto_in_a_bits_data",
+   "width": 128
+  },
+  {
+   "name": "auto_in_a_bits_corrupt",
+   "width": 1
+  },
+  {
+   "name": "auto_in_b_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_in_c_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_in_c_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_in_c_bits_param",
+   "width": 3
+  },
+  {
+   "name": "auto_in_c_bits_size",
+   "width": 3
+  },
+  {
+   "name": "auto_in_c_bits_source",
+   "width": 6
+  },
+  {
+   "name": "auto_in_c_bits_address",
+   "width": 37
+  },
+  {
+   "name": "auto_in_c_bits_data",
+   "width": 128
+  },
+  {
+   "name": "auto_in_c_bits_corrupt",
+   "width": 1
+  },
+  {
+   "name": "auto_in_d_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_in_e_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_in_e_bits_sink",
+   "width": 4
+  },
+  {
+   "name": "auto_out_a_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_out_c_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_out_d_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_out_d_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_out_d_bits_param",
+   "width": 2
+  },
+  {
+   "name": "auto_out_d_bits_size",
+   "width": 3
+  },
+  {
+   "name": "auto_out_d_bits_source",
+   "width": 4
+  },
+  {
+   "name": "auto_out_d_bits_sink",
+   "width": 3
+  },
+  {
+   "name": "auto_out_d_bits_denied",
+   "width": 1
+  },
+  {
+   "name": "auto_out_d_bits_data",
+   "width": 64
+  },
+  {
+   "name": "auto_out_d_bits_corrupt",
+   "width": 1
+  }
+ ],
+ "outputs": [
+  {
+   "name": "auto_ctrls_ctrl_in_a_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_d_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_d_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_d_bits_size",
+   "width": 2
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_d_bits_source",
+   "width": 11
+  },
+  {
+   "name": "auto_ctrls_ctrl_in_d_bits_data",
+   "width": 64
+  },
+  {
+   "name": "auto_in_a_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_in_b_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_in_b_bits_param",
+   "width": 2
+  },
+  {
+   "name": "auto_in_b_bits_address",
+   "width": 37
+  },
+  {
+   "name": "auto_in_c_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_in_d_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_in_d_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_in_d_bits_param",
+   "width": 2
+  },
+  {
+   "name": "auto_in_d_bits_size",
+   "width": 3
+  },
+  {
+   "name": "auto_in_d_bits_source",
+   "width": 6
+  },
+  {
+   "name": "auto_in_d_bits_sink",
+   "width": 4
+  },
+  {
+   "name": "auto_in_d_bits_denied",
+   "width": 1
+  },
+  {
+   "name": "auto_in_d_bits_data",
+   "width": 128
+  },
+  {
+   "name": "auto_in_d_bits_corrupt",
+   "width": 1
+  },
+  {
+   "name": "auto_out_a_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_out_a_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_out_a_bits_param",
+   "width": 3
+  },
+  {
+   "name": "auto_out_a_bits_size",
+   "width": 3
+  },
+  {
+   "name": "auto_out_a_bits_source",
+   "width": 4
+  },
+  {
+   "name": "auto_out_a_bits_address",
+   "width": 37
+  },
+  {
+   "name": "auto_out_a_bits_mask",
+   "width": 8
+  },
+  {
+   "name": "auto_out_a_bits_data",
+   "width": 64
+  },
+  {
+   "name": "auto_out_a_bits_corrupt",
+   "width": 1
+  },
+  {
+   "name": "auto_out_c_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_out_c_bits_opcode",
+   "width": 3
+  },
+  {
+   "name": "auto_out_c_bits_param",
+   "width": 3
+  },
+  {
+   "name": "auto_out_c_bits_size",
+   "width": 3
+  },
+  {
+   "name": "auto_out_c_bits_source",
+   "width": 4
+  },
+  {
+   "name": "auto_out_c_bits_address",
+   "width": 37
+  },
+  {
+   "name": "auto_out_c_bits_data",
+   "width": 64
+  },
+  {
+   "name": "auto_out_c_bits_corrupt",
+   "width": 1
+  },
+  {
+   "name": "auto_out_d_ready",
+   "width": 1
+  },
+  {
+   "name": "auto_out_e_valid",
+   "width": 1
+  },
+  {
+   "name": "auto_out_e_bits_sink",
+   "width": 3
+  },
+  {
+   "name": "l2PerfCounters_0",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_1",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_2",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_3",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_4",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_5",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_6",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_7",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_8",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_9",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_10",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_11",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_12",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_13",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_14",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_15",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_16",
+   "width": 64
+  },
+  {
+   "name": "l2PerfCounters_17",
+   "width": 64
+  }
+ ],
+ "comb_deps": {},
+ "in_bits": 592,
+ "out_bits": 1670,
+ "n_regs_detected": 64
+}

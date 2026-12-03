@@ -1,0 +1,2426 @@
+{
+ "module": "BoomCore",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "reset",
+   "width": 1
+  },
+  {
+   "name": "io_hartid",
+   "width": 1
+  },
+  {
+   "name": "io_interrupts_debug",
+   "width": 1
+  },
+  {
+   "name": "io_interrupts_mtip",
+   "width": 1
+  },
+  {
+   "name": "io_interrupts_msip",
+   "width": 1
+  },
+  {
+   "name": "io_interrupts_meip",
+   "width": 1
+  },
+  {
+   "name": "io_interrupts_seip",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_valid",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_inst",
+   "width": 32
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_taken",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_bp_debug_if",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_bp_xcpt_if",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_0_bits_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_valid",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_inst",
+   "width": 32
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_taken",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_bp_debug_if",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_bp_xcpt_if",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_fetchpacket_bits_uops_1_bits_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_ifu_get_pc_0_entry_cfi_idx_valid",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_get_pc_0_entry_cfi_idx_bits",
+   "width": 2
+  },
+  {
+   "name": "io_ifu_get_pc_0_entry_ras_idx",
+   "width": 5
+  },
+  {
+   "name": "io_ifu_get_pc_0_entry_start_bank",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_get_pc_0_pc",
+   "width": 40
+  },
+  {
+   "name": "io_ifu_get_pc_0_com_pc",
+   "width": 40
+  },
+  {
+   "name": "io_ifu_get_pc_0_next_val",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_get_pc_0_next_pc",
+   "width": 40
+  },
+  {
+   "name": "io_ifu_get_pc_1_entry_cfi_idx_bits",
+   "width": 2
+  },
+  {
+   "name": "io_ifu_get_pc_1_entry_br_mask",
+   "width": 4
+  },
+  {
+   "name": "io_ifu_get_pc_1_entry_cfi_is_call",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_get_pc_1_entry_cfi_is_ret",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_get_pc_1_entry_start_bank",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_get_pc_1_ghist_old_history",
+   "width": 64
+  },
+  {
+   "name": "io_ifu_get_pc_1_ghist_current_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_get_pc_1_ghist_new_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_get_pc_1_ghist_new_saw_branch_taken",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_get_pc_1_ghist_ras_idx",
+   "width": 5
+  },
+  {
+   "name": "io_ifu_get_pc_1_pc",
+   "width": 40
+  },
+  {
+   "name": "io_ifu_debug_fetch_pc_0",
+   "width": 40
+  },
+  {
+   "name": "io_ifu_debug_fetch_pc_1",
+   "width": 40
+  },
+  {
+   "name": "io_ifu_perf_acquire",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_perf_tlbMiss",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_perf_lookups",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_perf_icacheStall",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_perf_itlbStall",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_perf_l2miss",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_iresp_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_iresp_bits_uop_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_exe_0_iresp_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_exe_0_iresp_bits_uop_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_iresp_bits_uop_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_iresp_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_exe_0_iresp_bits_data",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_exe_0_fresp_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_fresp_bits_uop_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_exe_0_fresp_bits_uop_br_mask",
+   "width": 12
+  },
+  {
+   "name": "io_lsu_exe_0_fresp_bits_uop_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_exe_0_fresp_bits_uop_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_exe_0_fresp_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_exe_0_fresp_bits_uop_mem_size",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_exe_0_fresp_bits_uop_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_fresp_bits_uop_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_fresp_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_exe_0_fresp_bits_uop_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_fresp_bits_data",
+   "width": 65
+  },
+  {
+   "name": "io_lsu_dis_ldq_idx_0",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_dis_ldq_idx_1",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_dis_stq_idx_0",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_dis_stq_idx_1",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_ldq_full_0",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_ldq_full_1",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_stq_full_0",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_stq_full_1",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_fp_stdata_ready",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_clr_bsy_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_clr_bsy_0_bits",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_clr_bsy_1_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_clr_bsy_1_bits",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_spec_ld_wakeup_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_spec_ld_wakeup_0_bits",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_ld_miss",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_fencei_rdy",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_lxcpt_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_lxcpt_bits_uop_br_mask",
+   "width": 12
+  },
+  {
+   "name": "io_lsu_lxcpt_bits_uop_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_lxcpt_bits_cause",
+   "width": 5
+  },
+  {
+   "name": "io_lsu_lxcpt_bits_badvaddr",
+   "width": 40
+  },
+  {
+   "name": "io_lsu_perf_acquire",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_perf_release",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_perf_tlbMiss",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_perf_stldForwardStall",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_perf_stldForwardSuccess",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_perf_stldForwardWakeupRetry",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_perf_stldBlockLoadWakeup",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_perf_loadOrderingFailure",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_perf_loadNackRetry",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_refill_in_flight",
+   "width": 1
+  }
+ ],
+ "outputs": [
+  {
+   "name": "io_ifu_fetchpacket_ready",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_get_pc_0_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_ifu_get_pc_1_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_ifu_debug_ftq_idx_0",
+   "width": 5
+  },
+  {
+   "name": "io_ifu_debug_ftq_idx_1",
+   "width": 5
+  },
+  {
+   "name": "io_ifu_sfence_valid",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_sfence_bits_rs1",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_sfence_bits_rs2",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_sfence_bits_addr",
+   "width": 39
+  },
+  {
+   "name": "io_ifu_brupdate_b2_uop_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_ifu_brupdate_b2_uop_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_ifu_brupdate_b2_mispredict",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_brupdate_b2_taken",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_redirect_flush",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_redirect_val",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_redirect_pc",
+   "width": 40
+  },
+  {
+   "name": "io_ifu_redirect_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_ifu_redirect_ghist_old_history",
+   "width": 64
+  },
+  {
+   "name": "io_ifu_redirect_ghist_current_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_redirect_ghist_new_saw_branch_not_taken",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_redirect_ghist_new_saw_branch_taken",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_redirect_ghist_ras_idx",
+   "width": 5
+  },
+  {
+   "name": "io_ifu_commit_valid",
+   "width": 1
+  },
+  {
+   "name": "io_ifu_commit_bits",
+   "width": 32
+  },
+  {
+   "name": "io_ifu_flush_icache",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_ptbr_mode",
+   "width": 4
+  },
+  {
+   "name": "io_ptw_ptbr_ppn",
+   "width": 44
+  },
+  {
+   "name": "io_ptw_sfence_valid",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_sfence_bits_rs1",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_sfence_bits_rs2",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_sfence_bits_addr",
+   "width": 39
+  },
+  {
+   "name": "io_ptw_status_debug",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_status_dprv",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_status_prv",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_status_mxr",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_status_sum",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_0_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_0_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_1_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_1_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_1_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_2_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_2_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_2_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_3_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_3_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_3_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_4_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_4_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_4_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_5_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_5_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_5_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_6_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_6_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_6_mask",
+   "width": 37
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_l",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_a",
+   "width": 2
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_x",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_w",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_7_cfg_r",
+   "width": 1
+  },
+  {
+   "name": "io_ptw_pmp_7_addr",
+   "width": 35
+  },
+  {
+   "name": "io_ptw_pmp_7_mask",
+   "width": 37
+  },
+  {
+   "name": "io_lsu_exe_0_req_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_inst",
+   "width": 32
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_iq_type",
+   "width": 3
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_fu_code",
+   "width": 10
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ctrl_br_type",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ctrl_op1_sel",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ctrl_op2_sel",
+   "width": 3
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ctrl_imm_sel",
+   "width": 3
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ctrl_op_fcn",
+   "width": 5
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ctrl_fcn_dw",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ctrl_csr_cmd",
+   "width": 3
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ctrl_is_load",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ctrl_is_sta",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ctrl_is_std",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_iw_state",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_br_mask",
+   "width": 12
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_br_tag",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_taken",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_imm_packed",
+   "width": 20
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_csr_addr",
+   "width": 12
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ldq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_rxq_idx",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_prs1",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_prs2",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_prs3",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ppred",
+   "width": 5
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_prs1_busy",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_prs2_busy",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_prs3_busy",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ppred_busy",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_exception",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_exc_cause",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_bypassable",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_mem_cmd",
+   "width": 5
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_mem_size",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_mem_signed",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_is_fence",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_is_sys_pc2epc",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_flush_on_commit",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ldst_is_rs1",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_lrs1",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_lrs2",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_lrs3",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_lrs1_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_lrs2_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_frs3_en",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_fp_single",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_xcpt_ma_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_bp_debug_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_bp_xcpt_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_debug_tsrc",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_uop_debug_seqno",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_data",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_addr",
+   "width": 40
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_mxcpt_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_sfence_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_sfence_bits_rs1",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_sfence_bits_rs2",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_exe_0_req_bits_sfence_bits_addr",
+   "width": 39
+  },
+  {
+   "name": "io_lsu_dis_uops_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_inst",
+   "width": 32
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_iq_type",
+   "width": 3
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_fu_code",
+   "width": 10
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ctrl_br_type",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ctrl_op1_sel",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ctrl_op2_sel",
+   "width": 3
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ctrl_imm_sel",
+   "width": 3
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ctrl_op_fcn",
+   "width": 5
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ctrl_fcn_dw",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ctrl_csr_cmd",
+   "width": 3
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ctrl_is_load",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ctrl_is_sta",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ctrl_is_std",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_iw_state",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_iw_p1_poisoned",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_iw_p2_poisoned",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_br_mask",
+   "width": 12
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_br_tag",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_taken",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_imm_packed",
+   "width": 20
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_csr_addr",
+   "width": 12
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ldq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_rxq_idx",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_prs1",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_prs2",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_prs3",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_prs1_busy",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_prs2_busy",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_prs3_busy",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_exception",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_exc_cause",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_bypassable",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_mem_cmd",
+   "width": 5
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_mem_size",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_mem_signed",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_is_fence",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_is_sys_pc2epc",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_flush_on_commit",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ldst_is_rs1",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_lrs1",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_lrs2",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_lrs3",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_lrs1_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_lrs2_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_frs3_en",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_fp_single",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_xcpt_ma_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_bp_debug_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_bp_xcpt_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_debug_tsrc",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_0_bits_debug_seqno",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_dis_uops_1_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_uopc",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_inst",
+   "width": 32
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_iq_type",
+   "width": 3
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_fu_code",
+   "width": 10
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ctrl_br_type",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ctrl_op1_sel",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ctrl_op2_sel",
+   "width": 3
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ctrl_imm_sel",
+   "width": 3
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ctrl_op_fcn",
+   "width": 5
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ctrl_fcn_dw",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ctrl_csr_cmd",
+   "width": 3
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ctrl_is_load",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ctrl_is_sta",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ctrl_is_std",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_iw_state",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_iw_p1_poisoned",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_iw_p2_poisoned",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_is_jal",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_br_mask",
+   "width": 12
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_br_tag",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_taken",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_imm_packed",
+   "width": 20
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_csr_addr",
+   "width": 12
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ldq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_rxq_idx",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_prs1",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_prs2",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_prs3",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_prs1_busy",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_prs2_busy",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_prs3_busy",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_exception",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_exc_cause",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_bypassable",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_mem_cmd",
+   "width": 5
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_mem_size",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_mem_signed",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_is_fence",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_is_fencei",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_is_amo",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_is_sys_pc2epc",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_is_unique",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_flush_on_commit",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ldst_is_rs1",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_lrs1",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_lrs2",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_lrs3",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_lrs1_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_lrs2_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_frs3_en",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_fp_val",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_fp_single",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_xcpt_ma_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_bp_debug_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_bp_xcpt_if",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_debug_tsrc",
+   "width": 2
+  },
+  {
+   "name": "io_lsu_dis_uops_1_bits_debug_seqno",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_dis_uops_valid_early_0",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_fp_stdata_valid",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_fp_stdata_bits_uop_br_mask",
+   "width": 12
+  },
+  {
+   "name": "io_lsu_fp_stdata_bits_uop_rob_idx",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_fp_stdata_bits_uop_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_fp_stdata_bits_data",
+   "width": 64
+  },
+  {
+   "name": "io_lsu_commit_valids_0",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_commit_valids_1",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_commit_uops_0_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_commit_uops_0_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_commit_uops_1_uses_ldq",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_commit_uops_1_uses_stq",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_commit_load_at_rob_head",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_fence_dmem",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_brupdate_b1_resolve_mask",
+   "width": 12
+  },
+  {
+   "name": "io_lsu_brupdate_b1_mispredict_mask",
+   "width": 12
+  },
+  {
+   "name": "io_lsu_brupdate_b2_uop_ldq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_brupdate_b2_uop_stq_idx",
+   "width": 4
+  },
+  {
+   "name": "io_lsu_brupdate_b2_mispredict",
+   "width": 1
+  },
+  {
+   "name": "io_lsu_rob_head_idx",
+   "width": 6
+  },
+  {
+   "name": "io_lsu_exception",
+   "width": 1
+  },
+  {
+   "name": "io_trace_insns_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_trace_insns_0_iaddr",
+   "width": 40
+  },
+  {
+   "name": "io_trace_insns_0_insn",
+   "width": 32
+  },
+  {
+   "name": "io_trace_insns_0_priv",
+   "width": 3
+  },
+  {
+   "name": "io_trace_insns_0_exception",
+   "width": 1
+  },
+  {
+   "name": "io_trace_insns_0_interrupt",
+   "width": 1
+  },
+  {
+   "name": "io_trace_insns_0_cause",
+   "width": 64
+  },
+  {
+   "name": "io_trace_insns_0_tval",
+   "width": 40
+  },
+  {
+   "name": "io_trace_insns_0_wdata",
+   "width": 64
+  },
+  {
+   "name": "io_trace_insns_1_valid",
+   "width": 1
+  },
+  {
+   "name": "io_trace_insns_1_iaddr",
+   "width": 40
+  },
+  {
+   "name": "io_trace_insns_1_insn",
+   "width": 32
+  },
+  {
+   "name": "io_trace_insns_1_priv",
+   "width": 3
+  },
+  {
+   "name": "io_trace_insns_1_exception",
+   "width": 1
+  },
+  {
+   "name": "io_trace_insns_1_interrupt",
+   "width": 1
+  },
+  {
+   "name": "io_trace_insns_1_cause",
+   "width": 64
+  },
+  {
+   "name": "io_trace_insns_1_tval",
+   "width": 40
+  },
+  {
+   "name": "io_trace_insns_1_wdata",
+   "width": 64
+  },
+  {
+   "name": "io_trace_time",
+   "width": 64
+  },
+  {
+   "name": "io_trace_custom_rob_empty",
+   "width": 1
+  },
+  {
+   "name": "io_tma_counters_0",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_1",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_2",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_3",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_4",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_5",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_6",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_7",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_8",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_9",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_10",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_11",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_12",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_13",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_14",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_15",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_16",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_17",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_18",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_19",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_20",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_21",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_22",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_23",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_24",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_25",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_26",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_27",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_28",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_29",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_30",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_31",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_32",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_33",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_34",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_35",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_36",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_37",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_38",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_39",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_40",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_41",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_42",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_43",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_44",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_45",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_46",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_47",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_48",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_49",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_50",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_51",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_52",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_53",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_54",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_55",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_56",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_57",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_58",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_59",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_60",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_61",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_62",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_63",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_64",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_65",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_66",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_67",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_68",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_69",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_70",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_71",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_72",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_73",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_74",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_92",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_93",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_94",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_95",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_96",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_97",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_98",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_99",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_100",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_101",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_102",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_103",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_104",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_105",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_106",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_107",
+   "width": 64
+  },
+  {
+   "name": "io_tma_counters_108",
+   "width": 64
+  }
+ ],
+ "comb_deps": {
+  "io_ifu_fetchpacket_ready": [
+   "io_ifu_fetchpacket_bits_uops_0_valid",
+   "io_ifu_fetchpacket_bits_uops_1_valid",
+   "io_ifu_fetchpacket_valid",
+   "io_lsu_fencei_rdy",
+   "io_lsu_ldq_full_0",
+   "io_lsu_ldq_full_1",
+   "io_lsu_stq_full_0",
+   "io_lsu_stq_full_1"
+  ],
+  "io_ifu_redirect_pc": [
+   "io_ifu_get_pc_0_pc",
+   "io_ifu_get_pc_1_pc"
+  ],
+  "io_ifu_redirect_ghist_old_history": [
+   "io_ifu_get_pc_1_entry_br_mask",
+   "io_ifu_get_pc_1_ghist_current_saw_branch_not_taken",
+   "io_ifu_get_pc_1_ghist_old_history",
+   "io_ifu_get_pc_1_pc"
+  ],
+  "io_ifu_redirect_ghist_current_saw_branch_not_taken": [
+   "io_ifu_get_pc_1_pc"
+  ],
+  "io_ifu_redirect_ghist_new_saw_branch_not_taken": [
+   "io_ifu_get_pc_1_ghist_new_saw_branch_not_taken",
+   "io_ifu_get_pc_1_pc"
+  ],
+  "io_ifu_redirect_ghist_new_saw_branch_taken": [
+   "io_ifu_get_pc_1_ghist_new_saw_branch_taken",
+   "io_ifu_get_pc_1_pc"
+  ],
+  "io_ifu_redirect_ghist_ras_idx": [
+   "io_ifu_get_pc_0_entry_ras_idx",
+   "io_ifu_get_pc_1_entry_cfi_idx_bits",
+   "io_ifu_get_pc_1_entry_cfi_is_call",
+   "io_ifu_get_pc_1_entry_cfi_is_ret",
+   "io_ifu_get_pc_1_ghist_ras_idx",
+   "io_ifu_get_pc_1_pc"
+  ],
+  "io_lsu_dis_uops_0_valid": [
+   "io_lsu_fencei_rdy",
+   "io_lsu_ldq_full_0",
+   "io_lsu_stq_full_0"
+  ],
+  "io_lsu_dis_uops_0_bits_ldq_idx": [
+   "io_lsu_dis_ldq_idx_0"
+  ],
+  "io_lsu_dis_uops_0_bits_stq_idx": [
+   "io_lsu_dis_stq_idx_0"
+  ],
+  "io_lsu_dis_uops_1_valid": [
+   "io_lsu_fencei_rdy",
+   "io_lsu_ldq_full_0",
+   "io_lsu_ldq_full_1",
+   "io_lsu_stq_full_0",
+   "io_lsu_stq_full_1"
+  ],
+  "io_lsu_dis_uops_1_bits_ldq_idx": [
+   "io_lsu_dis_ldq_idx_1"
+  ],
+  "io_lsu_dis_uops_1_bits_stq_idx": [
+   "io_lsu_dis_stq_idx_1"
+  ],
+  "io_lsu_fence_dmem": [
+   "io_lsu_fencei_rdy"
+  ],
+  "io_trace_insns_0_iaddr": [
+   "io_ifu_debug_fetch_pc_0"
+  ],
+  "io_trace_insns_1_iaddr": [
+   "io_ifu_debug_fetch_pc_1"
+  ]
+ },
+ "in_bits": 1285,
+ "out_bits": 9071,
+ "n_regs_detected": 1721
+}

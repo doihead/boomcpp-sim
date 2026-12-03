@@ -1,0 +1,654 @@
+{
+ "module": "RenameStage_1",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "reset",
+   "width": 1
+  },
+  {
+   "name": "io_kill",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_0_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_0_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_0_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_0_br_tag",
+   "width": 5
+  },
+  {
+   "name": "io_dec_uops_0_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_0_lrs1",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_0_lrs2",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_0_lrs3",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_0_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_0_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dec_uops_0_lrs1_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dec_uops_0_lrs2_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dec_uops_0_frs3_en",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_1_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_1_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_1_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_1_br_tag",
+   "width": 5
+  },
+  {
+   "name": "io_dec_uops_1_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_1_lrs1",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_1_lrs2",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_1_lrs3",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_1_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_1_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dec_uops_1_lrs1_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dec_uops_1_lrs2_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dec_uops_1_frs3_en",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_2_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_2_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_2_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_2_br_tag",
+   "width": 5
+  },
+  {
+   "name": "io_dec_uops_2_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_2_lrs1",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_2_lrs2",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_2_lrs3",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_2_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_2_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dec_uops_2_lrs1_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dec_uops_2_lrs2_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dec_uops_2_frs3_en",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_3_is_br",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_3_is_jalr",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_3_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_3_br_tag",
+   "width": 5
+  },
+  {
+   "name": "io_dec_uops_3_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_3_lrs1",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_3_lrs2",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_3_lrs3",
+   "width": 6
+  },
+  {
+   "name": "io_dec_uops_3_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_dec_uops_3_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dec_uops_3_lrs1_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dec_uops_3_lrs2_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_dec_uops_3_frs3_en",
+   "width": 1
+  },
+  {
+   "name": "io_brupdate_b2_uop_br_tag",
+   "width": 5
+  },
+  {
+   "name": "io_brupdate_b2_mispredict",
+   "width": 1
+  },
+  {
+   "name": "io_dis_fire_0",
+   "width": 1
+  },
+  {
+   "name": "io_dis_fire_1",
+   "width": 1
+  },
+  {
+   "name": "io_dis_fire_2",
+   "width": 1
+  },
+  {
+   "name": "io_dis_fire_3",
+   "width": 1
+  },
+  {
+   "name": "io_dis_ready",
+   "width": 1
+  },
+  {
+   "name": "io_wakeups_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wakeups_0_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_wakeups_0_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_wakeups_1_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wakeups_1_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_wakeups_1_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_wakeups_2_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wakeups_2_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_wakeups_2_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_wakeups_3_valid",
+   "width": 1
+  },
+  {
+   "name": "io_wakeups_3_bits_uop_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_wakeups_3_bits_uop_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_com_valids_0",
+   "width": 1
+  },
+  {
+   "name": "io_com_valids_1",
+   "width": 1
+  },
+  {
+   "name": "io_com_valids_2",
+   "width": 1
+  },
+  {
+   "name": "io_com_valids_3",
+   "width": 1
+  },
+  {
+   "name": "io_com_uops_0_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_com_uops_0_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_com_uops_0_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_com_uops_0_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_com_uops_0_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_com_uops_1_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_com_uops_1_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_com_uops_1_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_com_uops_1_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_com_uops_1_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_com_uops_2_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_com_uops_2_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_com_uops_2_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_com_uops_2_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_com_uops_2_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_com_uops_3_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_com_uops_3_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_com_uops_3_ldst",
+   "width": 6
+  },
+  {
+   "name": "io_com_uops_3_ldst_val",
+   "width": 1
+  },
+  {
+   "name": "io_com_uops_3_dst_rtype",
+   "width": 2
+  },
+  {
+   "name": "io_rbk_valids_0",
+   "width": 1
+  },
+  {
+   "name": "io_rbk_valids_1",
+   "width": 1
+  },
+  {
+   "name": "io_rbk_valids_2",
+   "width": 1
+  },
+  {
+   "name": "io_rbk_valids_3",
+   "width": 1
+  },
+  {
+   "name": "io_rollback",
+   "width": 1
+  },
+  {
+   "name": "io_debug_rob_empty",
+   "width": 1
+  }
+ ],
+ "outputs": [
+  {
+   "name": "io_ren_stalls_0",
+   "width": 1
+  },
+  {
+   "name": "io_ren_stalls_1",
+   "width": 1
+  },
+  {
+   "name": "io_ren_stalls_2",
+   "width": 1
+  },
+  {
+   "name": "io_ren_stalls_3",
+   "width": 1
+  },
+  {
+   "name": "io_ren2_uops_0_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_0_prs1",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_0_prs2",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_0_prs3",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_0_prs1_busy",
+   "width": 1
+  },
+  {
+   "name": "io_ren2_uops_0_prs2_busy",
+   "width": 1
+  },
+  {
+   "name": "io_ren2_uops_0_prs3_busy",
+   "width": 1
+  },
+  {
+   "name": "io_ren2_uops_0_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_1_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_1_prs1",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_1_prs2",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_1_prs3",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_1_prs1_busy",
+   "width": 1
+  },
+  {
+   "name": "io_ren2_uops_1_prs2_busy",
+   "width": 1
+  },
+  {
+   "name": "io_ren2_uops_1_prs3_busy",
+   "width": 1
+  },
+  {
+   "name": "io_ren2_uops_1_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_2_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_2_prs1",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_2_prs2",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_2_prs3",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_2_prs1_busy",
+   "width": 1
+  },
+  {
+   "name": "io_ren2_uops_2_prs2_busy",
+   "width": 1
+  },
+  {
+   "name": "io_ren2_uops_2_prs3_busy",
+   "width": 1
+  },
+  {
+   "name": "io_ren2_uops_2_stale_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_3_pdst",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_3_prs1",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_3_prs2",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_3_prs3",
+   "width": 7
+  },
+  {
+   "name": "io_ren2_uops_3_prs1_busy",
+   "width": 1
+  },
+  {
+   "name": "io_ren2_uops_3_prs2_busy",
+   "width": 1
+  },
+  {
+   "name": "io_ren2_uops_3_prs3_busy",
+   "width": 1
+  },
+  {
+   "name": "io_ren2_uops_3_stale_pdst",
+   "width": 7
+  }
+ ],
+ "comb_deps": {
+  "io_ren2_uops_1_prs1": [
+   "io_dis_fire_0"
+  ],
+  "io_ren2_uops_1_prs2": [
+   "io_dis_fire_0"
+  ],
+  "io_ren2_uops_1_prs3": [
+   "io_dis_fire_0"
+  ],
+  "io_ren2_uops_1_prs1_busy": [
+   "io_dis_fire_0"
+  ],
+  "io_ren2_uops_1_prs2_busy": [
+   "io_dis_fire_0"
+  ],
+  "io_ren2_uops_1_prs3_busy": [
+   "io_dis_fire_0"
+  ],
+  "io_ren2_uops_1_stale_pdst": [
+   "io_dis_fire_0"
+  ],
+  "io_ren2_uops_2_prs1": [
+   "io_dis_fire_0",
+   "io_dis_fire_1"
+  ],
+  "io_ren2_uops_2_prs2": [
+   "io_dis_fire_0",
+   "io_dis_fire_1"
+  ],
+  "io_ren2_uops_2_prs3": [
+   "io_dis_fire_0",
+   "io_dis_fire_1"
+  ],
+  "io_ren2_uops_2_prs1_busy": [
+   "io_dis_fire_0",
+   "io_dis_fire_1"
+  ],
+  "io_ren2_uops_2_prs2_busy": [
+   "io_dis_fire_0",
+   "io_dis_fire_1"
+  ],
+  "io_ren2_uops_2_prs3_busy": [
+   "io_dis_fire_0",
+   "io_dis_fire_1"
+  ],
+  "io_ren2_uops_2_stale_pdst": [
+   "io_dis_fire_0",
+   "io_dis_fire_1"
+  ],
+  "io_ren2_uops_3_prs1": [
+   "io_dis_fire_0",
+   "io_dis_fire_1",
+   "io_dis_fire_2"
+  ],
+  "io_ren2_uops_3_prs2": [
+   "io_dis_fire_0",
+   "io_dis_fire_1",
+   "io_dis_fire_2"
+  ],
+  "io_ren2_uops_3_prs3": [
+   "io_dis_fire_0",
+   "io_dis_fire_1",
+   "io_dis_fire_2"
+  ],
+  "io_ren2_uops_3_prs1_busy": [
+   "io_dis_fire_0",
+   "io_dis_fire_1",
+   "io_dis_fire_2"
+  ],
+  "io_ren2_uops_3_prs2_busy": [
+   "io_dis_fire_0",
+   "io_dis_fire_1",
+   "io_dis_fire_2"
+  ],
+  "io_ren2_uops_3_prs3_busy": [
+   "io_dis_fire_0",
+   "io_dis_fire_1",
+   "io_dis_fire_2"
+  ],
+  "io_ren2_uops_3_stale_pdst": [
+   "io_dis_fire_0",
+   "io_dis_fire_1",
+   "io_dis_fire_2"
+  ]
+ },
+ "in_bits": 315,
+ "out_bits": 156,
+ "n_regs_detected": 113
+}

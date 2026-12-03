@@ -1,0 +1,425 @@
+{
+ "module": "DigitalTop",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "auto_chipyard_prcictrl_domain_reset_setter_clock_in_member_allClocks_uncore_clock",
+   "width": 1
+  },
+  {
+   "name": "auto_chipyard_prcictrl_domain_reset_setter_clock_in_member_allClocks_uncore_reset",
+   "width": 1
+  },
+  {
+   "name": "resetctrl_hartIsInReset_0",
+   "width": 1
+  },
+  {
+   "name": "debug_clock",
+   "width": 1
+  },
+  {
+   "name": "debug_reset",
+   "width": 1
+  },
+  {
+   "name": "debug_systemjtag_jtag_TCK",
+   "width": 1
+  },
+  {
+   "name": "debug_systemjtag_jtag_TMS",
+   "width": 1
+  },
+  {
+   "name": "debug_systemjtag_jtag_TDI",
+   "width": 1
+  },
+  {
+   "name": "debug_systemjtag_reset",
+   "width": 1
+  },
+  {
+   "name": "debug_dmactiveAck",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_aw_ready",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_w_ready",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_b_valid",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_b_bits_id",
+   "width": 4
+  },
+  {
+   "name": "mem_axi4_0_b_bits_resp",
+   "width": 2
+  },
+  {
+   "name": "mem_axi4_0_ar_ready",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_r_valid",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_r_bits_id",
+   "width": 4
+  },
+  {
+   "name": "mem_axi4_0_r_bits_data",
+   "width": 64
+  },
+  {
+   "name": "mem_axi4_0_r_bits_resp",
+   "width": 2
+  },
+  {
+   "name": "mem_axi4_0_r_bits_last",
+   "width": 1
+  },
+  {
+   "name": "custom_boot",
+   "width": 1
+  },
+  {
+   "name": "serial_tl_0_in_valid",
+   "width": 1
+  },
+  {
+   "name": "serial_tl_0_in_bits_phit",
+   "width": 32
+  },
+  {
+   "name": "serial_tl_0_out_ready",
+   "width": 1
+  },
+  {
+   "name": "serial_tl_0_clock_in",
+   "width": 1
+  },
+  {
+   "name": "uart_0_rxd",
+   "width": 1
+  }
+ ],
+ "outputs": [
+  {
+   "name": "auto_mbus_fixedClockNode_anon_out_clock",
+   "width": 1
+  },
+  {
+   "name": "auto_cbus_fixedClockNode_anon_out_clock",
+   "width": 1
+  },
+  {
+   "name": "auto_cbus_fixedClockNode_anon_out_reset",
+   "width": 1
+  },
+  {
+   "name": "debug_systemjtag_jtag_TDO_data",
+   "width": 1
+  },
+  {
+   "name": "debug_dmactive",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_aw_valid",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_aw_bits_id",
+   "width": 4
+  },
+  {
+   "name": "mem_axi4_0_aw_bits_addr",
+   "width": 37
+  },
+  {
+   "name": "mem_axi4_0_aw_bits_len",
+   "width": 8
+  },
+  {
+   "name": "mem_axi4_0_aw_bits_size",
+   "width": 3
+  },
+  {
+   "name": "mem_axi4_0_aw_bits_burst",
+   "width": 2
+  },
+  {
+   "name": "mem_axi4_0_aw_bits_lock",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_aw_bits_cache",
+   "width": 4
+  },
+  {
+   "name": "mem_axi4_0_aw_bits_prot",
+   "width": 3
+  },
+  {
+   "name": "mem_axi4_0_aw_bits_qos",
+   "width": 4
+  },
+  {
+   "name": "mem_axi4_0_w_valid",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_w_bits_data",
+   "width": 64
+  },
+  {
+   "name": "mem_axi4_0_w_bits_strb",
+   "width": 8
+  },
+  {
+   "name": "mem_axi4_0_w_bits_last",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_b_ready",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_ar_valid",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_ar_bits_id",
+   "width": 4
+  },
+  {
+   "name": "mem_axi4_0_ar_bits_addr",
+   "width": 37
+  },
+  {
+   "name": "mem_axi4_0_ar_bits_len",
+   "width": 8
+  },
+  {
+   "name": "mem_axi4_0_ar_bits_size",
+   "width": 3
+  },
+  {
+   "name": "mem_axi4_0_ar_bits_burst",
+   "width": 2
+  },
+  {
+   "name": "mem_axi4_0_ar_bits_lock",
+   "width": 1
+  },
+  {
+   "name": "mem_axi4_0_ar_bits_cache",
+   "width": 4
+  },
+  {
+   "name": "mem_axi4_0_ar_bits_prot",
+   "width": 3
+  },
+  {
+   "name": "mem_axi4_0_ar_bits_qos",
+   "width": 4
+  },
+  {
+   "name": "mem_axi4_0_r_ready",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_clock",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_reset",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_trace_insns_0_valid",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_trace_insns_0_iaddr",
+   "width": 40
+  },
+  {
+   "name": "tio_traces_0_trace_insns_0_insn",
+   "width": 32
+  },
+  {
+   "name": "tio_traces_0_trace_insns_0_priv",
+   "width": 3
+  },
+  {
+   "name": "tio_traces_0_trace_insns_0_exception",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_trace_insns_0_interrupt",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_trace_insns_0_cause",
+   "width": 64
+  },
+  {
+   "name": "tio_traces_0_trace_insns_0_tval",
+   "width": 40
+  },
+  {
+   "name": "tio_traces_0_trace_insns_0_wdata",
+   "width": 64
+  },
+  {
+   "name": "tio_traces_0_trace_insns_1_valid",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_trace_insns_1_iaddr",
+   "width": 40
+  },
+  {
+   "name": "tio_traces_0_trace_insns_1_insn",
+   "width": 32
+  },
+  {
+   "name": "tio_traces_0_trace_insns_1_priv",
+   "width": 3
+  },
+  {
+   "name": "tio_traces_0_trace_insns_1_exception",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_trace_insns_1_interrupt",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_trace_insns_1_cause",
+   "width": 64
+  },
+  {
+   "name": "tio_traces_0_trace_insns_1_tval",
+   "width": 40
+  },
+  {
+   "name": "tio_traces_0_trace_insns_1_wdata",
+   "width": 64
+  },
+  {
+   "name": "tio_traces_0_trace_insns_2_valid",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_trace_insns_2_iaddr",
+   "width": 40
+  },
+  {
+   "name": "tio_traces_0_trace_insns_2_insn",
+   "width": 32
+  },
+  {
+   "name": "tio_traces_0_trace_insns_2_priv",
+   "width": 3
+  },
+  {
+   "name": "tio_traces_0_trace_insns_2_exception",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_trace_insns_2_interrupt",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_trace_insns_2_cause",
+   "width": 64
+  },
+  {
+   "name": "tio_traces_0_trace_insns_2_tval",
+   "width": 40
+  },
+  {
+   "name": "tio_traces_0_trace_insns_2_wdata",
+   "width": 64
+  },
+  {
+   "name": "tio_traces_0_trace_insns_3_valid",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_trace_insns_3_iaddr",
+   "width": 40
+  },
+  {
+   "name": "tio_traces_0_trace_insns_3_insn",
+   "width": 32
+  },
+  {
+   "name": "tio_traces_0_trace_insns_3_priv",
+   "width": 3
+  },
+  {
+   "name": "tio_traces_0_trace_insns_3_exception",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_trace_insns_3_interrupt",
+   "width": 1
+  },
+  {
+   "name": "tio_traces_0_trace_insns_3_cause",
+   "width": 64
+  },
+  {
+   "name": "tio_traces_0_trace_insns_3_tval",
+   "width": 40
+  },
+  {
+   "name": "tio_traces_0_trace_insns_3_wdata",
+   "width": 64
+  },
+  {
+   "name": "tio_traces_0_trace_time",
+   "width": 64
+  },
+  {
+   "name": "tio_traces_0_trace_custom_rob_empty",
+   "width": 1
+  },
+  {
+   "name": "serial_tl_0_in_ready",
+   "width": 1
+  },
+  {
+   "name": "serial_tl_0_out_valid",
+   "width": 1
+  },
+  {
+   "name": "serial_tl_0_out_bits_phit",
+   "width": 32
+  },
+  {
+   "name": "uart_0_txd",
+   "width": 1
+  },
+  {
+   "name": "clock_tap",
+   "width": 1
+  }
+ ],
+ "comb_deps": {},
+ "in_bits": 129,
+ "out_bits": 1302,
+ "n_regs_detected": 498
+}

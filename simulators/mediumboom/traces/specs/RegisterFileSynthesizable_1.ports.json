@@ -1,0 +1,168 @@
+{
+ "module": "RegisterFileSynthesizable_1",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "reset",
+   "width": 1
+  },
+  {
+   "name": "io_read_ports_0_addr",
+   "width": 7
+  },
+  {
+   "name": "io_read_ports_1_addr",
+   "width": 7
+  },
+  {
+   "name": "io_read_ports_2_addr",
+   "width": 7
+  },
+  {
+   "name": "io_read_ports_3_addr",
+   "width": 7
+  },
+  {
+   "name": "io_read_ports_4_addr",
+   "width": 7
+  },
+  {
+   "name": "io_read_ports_5_addr",
+   "width": 7
+  },
+  {
+   "name": "io_write_ports_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_write_ports_0_bits_addr",
+   "width": 7
+  },
+  {
+   "name": "io_write_ports_0_bits_data",
+   "width": 64
+  },
+  {
+   "name": "io_write_ports_1_valid",
+   "width": 1
+  },
+  {
+   "name": "io_write_ports_1_bits_addr",
+   "width": 7
+  },
+  {
+   "name": "io_write_ports_1_bits_data",
+   "width": 64
+  },
+  {
+   "name": "io_write_ports_2_valid",
+   "width": 1
+  },
+  {
+   "name": "io_write_ports_2_bits_addr",
+   "width": 7
+  },
+  {
+   "name": "io_write_ports_2_bits_data",
+   "width": 64
+  }
+ ],
+ "outputs": [
+  {
+   "name": "io_read_ports_0_data",
+   "width": 64
+  },
+  {
+   "name": "io_read_ports_1_data",
+   "width": 64
+  },
+  {
+   "name": "io_read_ports_2_data",
+   "width": 64
+  },
+  {
+   "name": "io_read_ports_3_data",
+   "width": 64
+  },
+  {
+   "name": "io_read_ports_4_data",
+   "width": 64
+  },
+  {
+   "name": "io_read_ports_5_data",
+   "width": 64
+  }
+ ],
+ "comb_deps": {
+  "io_read_ports_0_data": [
+   "io_write_ports_0_bits_addr",
+   "io_write_ports_0_bits_data",
+   "io_write_ports_0_valid",
+   "io_write_ports_1_bits_addr",
+   "io_write_ports_1_bits_data",
+   "io_write_ports_1_valid",
+   "io_write_ports_2_bits_addr",
+   "io_write_ports_2_bits_data",
+   "io_write_ports_2_valid"
+  ],
+  "io_read_ports_1_data": [
+   "io_write_ports_0_bits_addr",
+   "io_write_ports_0_bits_data",
+   "io_write_ports_0_valid",
+   "io_write_ports_1_bits_addr",
+   "io_write_ports_1_bits_data",
+   "io_write_ports_1_valid",
+   "io_write_ports_2_bits_addr",
+   "io_write_ports_2_bits_data",
+   "io_write_ports_2_valid"
+  ],
+  "io_read_ports_2_data": [
+   "io_write_ports_0_bits_addr",
+   "io_write_ports_0_bits_data",
+   "io_write_ports_0_valid",
+   "io_write_ports_1_bits_addr",
+   "io_write_ports_1_bits_data",
+   "io_write_ports_1_valid",
+   "io_write_ports_2_bits_addr",
+   "io_write_ports_2_bits_data",
+   "io_write_ports_2_valid"
+  ],
+  "io_read_ports_3_data": [
+   "io_write_ports_0_bits_addr",
+   "io_write_ports_0_bits_data",
+   "io_write_ports_0_valid",
+   "io_write_ports_1_bits_addr",
+   "io_write_ports_1_bits_data",
+   "io_write_ports_1_valid",
+   "io_write_ports_2_bits_addr",
+   "io_write_ports_2_bits_data",
+   "io_write_ports_2_valid"
+  ],
+  "io_read_ports_4_data": [
+   "io_write_ports_0_bits_addr",
+   "io_write_ports_0_bits_data",
+   "io_write_ports_0_valid",
+   "io_write_ports_1_bits_addr",
+   "io_write_ports_1_bits_data",
+   "io_write_ports_1_valid",
+   "io_write_ports_2_bits_addr",
+   "io_write_ports_2_bits_data",
+   "io_write_ports_2_valid"
+  ],
+  "io_read_ports_5_data": [
+   "io_write_ports_0_bits_addr",
+   "io_write_ports_0_bits_data",
+   "io_write_ports_0_valid",
+   "io_write_ports_1_bits_addr",
+   "io_write_ports_1_bits_data",
+   "io_write_ports_1_valid",
+   "io_write_ports_2_bits_addr",
+   "io_write_ports_2_bits_data",
+   "io_write_ports_2_valid"
+  ]
+ },
+ "in_bits": 259,
+ "out_bits": 384,
+ "n_regs_detected": 33
+}

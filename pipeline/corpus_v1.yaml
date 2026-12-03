@@ -1,0 +1,15 @@
+# Golden-trace corpus definition (pipeline input).  Bench NAMES and splits come from traces/corpus_v1.json
+# (the same corpus for every configuration, so models of different configs are compared on the same programs);
+# this file says where the programs live and how checkpoint windows are run.
+version: 1
+names_from: traces/corpus_v1.json          # {train: {group: [bench...]}, holdout: {...}}
+elf_dir: benchmarks/bin                     # <bench>.riscv for every group but "ckpt" (repo-relative)
+ckpt:                                       # group "ckpt": Linux checkpoint windows (fesvr ELFs, self-restoring); empty in
+  bucket: ""                                #   this release (set BOOMCPP_CKPT_BUCKET or this key to use your own)
+  roi_start_pc: "8000052c"                  # the restore stub's mret
+  warmup_insts: 335                         # restore-stub instructions skipped before the window
+  roi_insts: 10000000                       # window length in retired instructions
+sim:
+  max_cycles: 40000000
+  timeout_s: 10800
+  ckpt_timeout_s: 21600

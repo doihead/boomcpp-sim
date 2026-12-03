@@ -1,0 +1,280 @@
+{
+ "module": "FetchBuffer",
+ "clock": "clock",
+ "reset": "reset",
+ "inputs": [
+  {
+   "name": "reset",
+   "width": 1
+  },
+  {
+   "name": "io_enq_valid",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_pc",
+   "width": 40
+  },
+  {
+   "name": "io_enq_bits_edge_inst_0",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_insts_0",
+   "width": 32
+  },
+  {
+   "name": "io_enq_bits_insts_1",
+   "width": 32
+  },
+  {
+   "name": "io_enq_bits_insts_2",
+   "width": 32
+  },
+  {
+   "name": "io_enq_bits_insts_3",
+   "width": 32
+  },
+  {
+   "name": "io_enq_bits_exp_insts_0",
+   "width": 32
+  },
+  {
+   "name": "io_enq_bits_exp_insts_1",
+   "width": 32
+  },
+  {
+   "name": "io_enq_bits_exp_insts_2",
+   "width": 32
+  },
+  {
+   "name": "io_enq_bits_exp_insts_3",
+   "width": 32
+  },
+  {
+   "name": "io_enq_bits_shadowed_mask_0",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_shadowed_mask_1",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_shadowed_mask_2",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_shadowed_mask_3",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_cfi_idx_valid",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_cfi_idx_bits",
+   "width": 2
+  },
+  {
+   "name": "io_enq_bits_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_enq_bits_mask",
+   "width": 4
+  },
+  {
+   "name": "io_enq_bits_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_bp_debug_if_oh_0",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_bp_debug_if_oh_1",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_bp_debug_if_oh_2",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_bp_debug_if_oh_3",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_bp_xcpt_if_oh_0",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_bp_xcpt_if_oh_1",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_bp_xcpt_if_oh_2",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_bp_xcpt_if_oh_3",
+   "width": 1
+  },
+  {
+   "name": "io_enq_bits_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_deq_ready",
+   "width": 1
+  },
+  {
+   "name": "io_clear",
+   "width": 1
+  }
+ ],
+ "outputs": [
+  {
+   "name": "io_enq_ready",
+   "width": 1
+  },
+  {
+   "name": "io_deq_valid",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_0_valid",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_inst",
+   "width": 32
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_taken",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_bp_debug_if",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_bp_xcpt_if",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_0_bits_debug_fsrc",
+   "width": 2
+  },
+  {
+   "name": "io_deq_bits_uops_1_valid",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_inst",
+   "width": 32
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_debug_inst",
+   "width": 32
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_is_rvc",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_debug_pc",
+   "width": 40
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_is_sfb",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_ftq_idx",
+   "width": 5
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_edge_inst",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_pc_lob",
+   "width": 6
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_taken",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_xcpt_pf_if",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_xcpt_ae_if",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_bp_debug_if",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_bp_xcpt_if",
+   "width": 1
+  },
+  {
+   "name": "io_deq_bits_uops_1_bits_debug_fsrc",
+   "width": 2
+  }
+ ],
+ "comb_deps": {
+  "io_deq_bits_uops_0_valid": [
+   "reset"
+  ],
+  "io_deq_bits_uops_1_valid": [
+   "reset"
+  ]
+ },
+ "in_bits": 329,
+ "out_bits": 254,
+ "n_regs_detected": 227
+}

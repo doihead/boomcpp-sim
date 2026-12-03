@@ -1,0 +1,10 @@
+{
+ "config": "medium_v2",
+ "entry_id": "9db961e1f303",
+ "iteration": 0,
+ "created": "2026-10-12T05:15:31",
+ "cycles_per_second": 243365.32898908146,
+ "parent_id": null,
+ "lockstep": 104,
+ "holdout": 40
+}

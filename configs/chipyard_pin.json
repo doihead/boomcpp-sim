@@ -1,0 +1,11 @@
+{
+ "repo": "https://github.com/ucb-bar/chipyard.git",
+ "branch": "chia-fast-sim-artifact",
+ "commit": "181a4022aa6f8b910e099321449a15d0e5fca670",
+ "submodules": {
+  "generators/boom": {"repo": "https://github.com/riscv-boom/riscv-boom.git", "branch": "chia-fast-sim-artifact", "commit": "d3603b74a2dd65ac65da6d6c0726f55373e6d108"},
+  "generators/testchipip": {"repo": "https://github.com/ucb-bar/testchipip.git", "branch": "chia-fast-sim-artifact", "commit": "d12435cfc543090da5443f731595120f89ec55c4"}
+ },
+ "rtl_paths": ["generators/chipyard/src/main/scala", "generators/rocket-chip/src/main/scala", "generators/boom", "generators/testchipip"],
+ "verilator": "Verilator 5.022 2024-02-24 rev conda-forge build 1 (Chipyard conda environment)"
+}

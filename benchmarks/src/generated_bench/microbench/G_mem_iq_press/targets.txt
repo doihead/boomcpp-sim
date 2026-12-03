@@ -1,0 +1,1 @@
+BOOM structure: MEM issue queue config-mixins.scala:207 — IssueParams(issueWidth=1, numEntries=12, iqType=IQT_MEM) lsu.scala:256-259 — DTLB + memory pipeline port arbitration exu/issue-units/ — IQ scheduling, wakeup, and operand-ready logic Coverage type: blind spot (MEM IQ capacity stalls had zero explicit coverage)
