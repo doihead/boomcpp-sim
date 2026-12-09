@@ -9,7 +9,11 @@ constexpr int coreWidth             = 4;    // decodeWidth: fetch-buffer dequeue
 constexpr int numFetchBufferEntries = 32;
 constexpr int ftqEntries            = 40;   // ftqSz
 constexpr int nRasEntries           = 32;
+#ifdef BOOMCPP_SWBPD
+constexpr int globalHistoryLength   = 32;   // SwBPDMegaBoomV3Config (WithSWBPD); predictor: modules/tile.frontend.swbpd
+#else
 constexpr int globalHistoryLength   = 64;
+#endif
 constexpr int vaddrBitsExtended     = 40;
 constexpr int paddrBits             = 37;
 // ---- ICache

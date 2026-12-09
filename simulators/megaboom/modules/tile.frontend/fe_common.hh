@@ -13,6 +13,7 @@ static inline u64 bit(u64 v, int i) { return (v >> i) & 1; }
 static inline u64 bits(u64 v, int hi, int lo) { return (v >> lo) & msk(hi - lo + 1); }
 static inline u64 sext(u64 v, int w) { return (u64)(((int64_t)(v << (64 - w))) >> (64 - w)); }
 static const u64 M40 = (1ull << cfg::vaddrBitsExtended) - 1;   // vaddrBitsExtended mask
+static const u64 GHM = cfg::globalHistoryLength >= 64 ? ~0ull : (1ull << (cfg::globalHistoryLength & 63)) - 1;   // old_history width
 
 // 120-bit value (bpd meta)
 struct U128 {
@@ -114,6 +115,7 @@ static inline GHist ghist_update(const GHist& g, u32 branches, bool cfi_taken, b
             r.nst = cfi_valid && cfi_taken && cfi_is_br && !in_b0;
         }
     }
+    r.old &= GHM;
     r.ras = (cfi_valid && is_call) ? ras_wrap_inc(g.ras) : (cfi_valid && is_ret) ? ras_wrap_dec(g.ras) : g.ras;
     return r;
 }

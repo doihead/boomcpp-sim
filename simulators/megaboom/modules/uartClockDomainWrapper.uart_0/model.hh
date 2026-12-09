@@ -95,6 +95,7 @@ struct TLUARTModel : boomcpp::Module<TLUARTPorts> {
     // UARTTx next state
     {
       bool in_fire = tx_ready && tx_valid;
+      if (in_fire && !reset) putchar(tx_bits);   // UARTTx.sv: $fwrite on io.in.fire & ~reset
       uint16_t np = tx_prescaler; uint8_t nc = tx_counter; uint16_t ns = tx_shifter; bool no = tx_out;
       if (in_fire && TX_PLUSARG) { ns = ((uint16_t)tx_bits << 1) & 0x1ff; nc = nstop ? 11 : 10; }
       if (tx_busy) np = tx_pulse ? (uint16_t)div : (uint16_t)(tx_prescaler - 1);   // UARTTx.sv: prescaler <= pulse ? io_div : prescaler - 1 (bit period div+1; fixed 2026-10-15)

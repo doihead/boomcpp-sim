@@ -74,12 +74,15 @@ struct HarnessMem {
     auto u64 = [&](size_t o) { uint64_t v; memcpy(&v, &b[o], 8); return v; };
     if (fsz < 64 || b[4] != 2) { fprintf(stderr, "harness: not ELF64\n"); return; }
     uint64_t phoff = u64(0x20); uint64_t phentsize = u16(0x36), phnum = u16(0x38);
+    // fesvr (elfloader.cc / htif.h load_offset): an ET_DYN image (e.g. FireMarshal's PIC OpenSBI fw_payload, linked at 0)
+    // is loaded at DRAM_BASE and its symbols offset with it; ET_EXEC images load at their physical addresses
+    const uint64_t load_offset = u16(0x10) == 3 ? 0x80000000ull : 0;   // DRAM_BASE
     for (uint64_t i = 0; i < phnum; i++) {
       size_t ph = phoff + i * phentsize;
       if (u32(ph) != 1) continue;  // PT_LOAD
       uint64_t off = u64(ph + 8), paddr = u64(ph + 24), filesz = u64(ph + 32), memsz = u64(ph + 40);
       if (!memsz) continue;
-      segs.push_back({paddr, filesz, memsz, b + off});
+      segs.push_back({paddr + load_offset, filesz, memsz, b + off});
     }
     // symbols (tohost / fromhost)
     uint64_t shoff = u64(0x28), shentsize = u16(0x3a), shnum = u16(0x3c);
@@ -92,8 +95,8 @@ struct HarnessMem {
         size_t sy = off + k * ent;
         const char* nm = (const char*)&b[stroff + u32(sy)];
         uint64_t val = u64(sy + 8);
-        if (!strcmp(nm, "tohost")) sym_tohost = val;
-        if (!strcmp(nm, "fromhost")) sym_fromhost = val;
+        if (!strcmp(nm, "tohost")) sym_tohost = val + load_offset;
+        if (!strcmp(nm, "fromhost")) sym_fromhost = val + load_offset;
       }
     }
   }

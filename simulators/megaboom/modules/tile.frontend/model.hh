@@ -5,6 +5,9 @@
 #include "fe_common.hh"
 #include "fe_decode.hh"
 #include "fe_bpd.hh"
+#ifdef BOOMCPP_SWBPD
+#include "../tile.frontend.swbpd/swbpd.hh"
+#endif
 #include "fe_parts.hh"
 #include "fe_tlb.hh"
 #include "kernel/sect_prof.hh"
@@ -34,7 +37,11 @@ struct BoomFrontendModel : boomcpp::Module<BoomFrontendPorts> {
         bool f4_full; F4Data f4d;
         u32 f4c_enq, f4c_deq; bool f4c_mf; F4CData f4cd[2];
     } s;
+#ifdef BOOMCPP_SWBPD
+    fe::ICache ic; fe::SwBPD bpd; fe::FetchBuffer fb; fe::FTQ ftq; fe::ITLB tlb;   // SwBPDMegaBoomV3Config predictor
+#else
     fe::ICache ic; fe::BPD bpd; fe::FetchBuffer fb; fe::FTQ ftq; fe::ITLB tlb;
+#endif
     fe::PMPIn pmp[fe::cfg::nPMPs];
     fe::DecodeCache dcache;   // pure memo (no model state)
 
@@ -315,7 +322,7 @@ struct BoomFrontendModel : boomcpp::Module<BoomFrontendPorts> {
         // ---- s0
         bool s0_valid; u64 s0_vpc; GHist s0_ghist; u32 s0_tsrc;
         GHist zero_g;
-        GHist redir_g; redir_g.old = I.io_cpu_redirect_ghist_old_history; redir_g.cs = I.io_cpu_redirect_ghist_current_saw_branch_not_taken;
+        GHist redir_g; redir_g.old = I.io_cpu_redirect_ghist_old_history & GHM; redir_g.cs = I.io_cpu_redirect_ghist_current_saw_branch_not_taken;
         redir_g.nsnt = I.io_cpu_redirect_ghist_new_saw_branch_not_taken; redir_g.nst = I.io_cpu_redirect_ghist_new_saw_branch_taken;
         redir_g.ras = (u32)I.io_cpu_redirect_ghist_ras_idx;
         if (sfence) s0_valid = false;

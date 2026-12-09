@@ -143,6 +143,31 @@ $(B)/run_soc: tools/run_soc_main.cc tools/hugepages.hh $(B)/merged_tree.hh $(POR
 .PHONY: run_soc
 run_soc: $(B)/run_soc
 
+# run_soc_swbpd: run_soc for SwBPDMegaBoomV3Config.  The frontend's predictor is fe::SwBPD
+# (modules/tile.frontend.swbpd/swbpd.hh), which drives the software BTB and bimodal predictor of that config.  Those
+# are btb_sw.cc and predictor_sw.cc, copied unchanged from its generated-src and linked as they are.  Built with
+# -DBOOMCPP_SWBPD (globalHistoryLength = 32) and without the PGO profile, which was recorded on the baseline predictor.
+SWBPD_DIR := modules/tile.frontend.swbpd
+SWBPD_OBJS := $(B)/swbpd_btb_sw.o $(B)/swbpd_predictor_sw.o
+$(B)/swbpd_%.o: $(SWBPD_DIR)/%.cc | $(B)
+	$(CXX) $(CXXFLAGS) -Wno-unused-parameter -c $< -o $@
+$(B)/run_soc_swbpd: tools/run_soc_main.cc tools/hugepages.hh $(B)/merged_tree.hh $(PORT_HDRS) $(COMPOSITE_HDRS) $(B)/TestHarness_ports.hh $(B)/trace.o $(SWBPD_OBJS) kernel/*.hh modules/*/*.hh modules/*/*.inc Makefile
+	$(CXX) $(CXXFLAGS) $(TRUST_FLAGS) -DBOOMCPP_SWBPD $(HUGE_LDFLAGS) -I$(B) $< $(B)/trace.o $(SWBPD_OBJS) $(LDLIBS) -o $@
+.PHONY: run_soc_swbpd
+run_soc_swbpd: $(B)/run_soc_swbpd
+# swbpd_test: lockstep unit test of fe::SwBPD against a Verilator build of that config's BranchPredictor module, with
+# random stimulus (tests/swbpd).  Needs SWBPD_RTL (the config's gen-collateral directory) and Verilator (VERILATOR).
+.PHONY: swbpd_test
+swbpd_test:
+	tests/swbpd/run.sh
+
+# soc_tests: bare-metal programs for the SoC devices outside the traced corpus (UART transmit, PLIC interrupts, the
+# error device), run on run_soc; each exits 0 on success.  Needs a RISC-V GNU toolchain (RISCV_PREFIX, default
+# riscv64-unknown-elf-).
+.PHONY: soc_tests
+soc_tests: $(B)/run_soc
+	tests/soc/run.sh $(B)/run_soc
+
 # Portability gate (2026-10-11): the whole tree must compile for a plain x86-64-v3 host (no AVX-512).  Models use the
 # bc:: wrappers in kernel/simd512.hh (scalar fallback) or guard intrinsics with BC_HAVE_AVX512 and an #else path.
 .PHONY: portable_check

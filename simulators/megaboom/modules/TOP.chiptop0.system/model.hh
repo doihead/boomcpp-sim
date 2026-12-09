@@ -50,8 +50,11 @@ struct DigitalTopModel : DigitalTopComposite {
   // ---------------- state
   uint64_t cyc = 0;
   uint8_t rs1 = 0, rs2 = 0, rs3 = 0; bool first = true; uint32_t since_rst = 0;
+  // PLIC (TLPLIC.sv: one source, uart_0's interrupt; contexts 0 = M and 1 = S of hart 0; 1-bit priority / thresholds
+  // (maxPriorities = 1).  pl_maxdev / pl_maxreg: maxDevs / intnodeOut_REG (registered fan-in); pl_infl: the LevelGateway's
+  // inFlight; int_plic_q: the IntSyncCrossingSource register in front of the tile's meip (bit 0) / seip (bit 1).
+  uint8_t pl_prio = 0, pl_thr[2] = {}, pl_en[2] = {}, pl_pend = 0, pl_infl = 0, pl_maxdev[2] = {}, pl_maxreg[2] = {}, int_plic_q = 0;
   // CLINT
-  std::map<uint64_t, uint64_t> plicRegs;
   uint64_t mtime = 0, mtimecmp = 0; uint8_t msip = 0; uint16_t rtc = 0; uint8_t int_clint_q = 0;
   // tile crossing
   Q2<TLA> tA; Q2<TLB> tB; Q2<TLC> tC; Q2<TLD> tD; Q2<TLE> tE;
@@ -60,6 +63,7 @@ struct DigitalTopModel : DigitalTopComposite {
   // cbus
   Q2<TLA> cA; Q2<TLD> cD;
   bool br_full = false; TLA br_saved; uint32_t br_cnt = 0;           // bootrom fragmenter repeater
+  bool er_full = false; TLA er_saved; uint32_t er_cnt = 0;           // error device repeater (beats of a multi-beat denied AccessAckData)
   Q2<TLA> pA1, pA2; Q2<TLD> pD1, pD2;                               // prci ctrl domain
   Q2<TLA> xA; Q2<TLD> xD;                                           // tile slave port crossing
   // serial
@@ -87,7 +91,7 @@ struct DigitalTopModel : DigitalTopComposite {
     bool cAv; TLA ca, cA_enq_n; int cdev; bool cA_deq_fire;
     // cbus devices
     bool dv[8]; TLD db[8]; bool dready[8]; bool cD_enq_v; TLD cD_enq_b;
-    bool br_fire, cl_fire, p_fire, x_fire;
+    bool br_fire, er_fire, cl_fire, p_fire, x_fire;
     bool xa_deq_fire, xd_enq_fire; bool pa2_deq_fire; bool pd_enq_v; TLD pd_enq_b; uint32_t vPD;
     // sbus D
     bool l2dV, cdV; TLD l2d, cdd, l2dRaw; bool l2fD_deq_ready; TLA l2a_enq; bool l2d_fire, cd_fire; bool tD_enq_v; TLD tD_enq_b; bool fD_v; TLD fD_b;
@@ -146,10 +150,22 @@ struct DigitalTopModel : DigitalTopComposite {
     if (a >= 0x10000 && a < 0x20000) return 1;          // bootrom
     if (a >= 0x10030000 && a < 0x10031000) return 2;    // tile slave port
     if (a < 0x1000) return 3;                           // debug
+    if (a >= 0x3000 && a < 0x4000) return 0;            // error device
     if (a >= 0xc000000 && a < 0x10000000) return 4;     // plic
     if (a >= 0x2000000 && a < 0x2010000) return 5;      // clint
     if (a >= 0x10020000 && a < 0x10021000) return 6;    // pbus (uart)
     return 7;                                           // l2 ctrl
+  }
+  uint64_t plicRead(uint64_t a) const {   // TLPLIC regmap (8-byte words; anything else reads 0)
+    switch (a & 0x3fffff8) {
+      case 0x0:      return (uint64_t)pl_prio << 32;                       // priority[1] at +4
+      case 0x1000:   return (uint64_t)pl_pend << 1;                        // pending bit 1
+      case 0x2000:   return (uint64_t)pl_en[0] << 1;                       // enables, context 0 / 1
+      case 0x2080:   return (uint64_t)pl_en[1] << 1;
+      case 0x200000: return (uint64_t)pl_maxdev[0] << 32 | pl_thr[0];      // threshold, claim/complete at +4
+      case 0x201000: return (uint64_t)pl_maxdev[1] << 32 | pl_thr[1];
+    }
+    return 0;
   }
   uint64_t clintRead(uint64_t a) const {
     uint64_t off = a & 0xfff8;
@@ -172,14 +188,15 @@ struct DigitalTopModel : DigitalTopComposite {
   static uint32_t limitBeats(uint8_t size, int lgWide, int lgNarrow) { return (uint32_t)(((1ull << size) - 1) & ((1ull << lgWide) - 1)) >> lgNarrow; }
   void init() override {
     cyc = 0; rs1 = rs2 = rs3 = 0; first = true; since_rst = 0;
-    plicRegs.clear(); mtime = mtimecmp = 0; msip = 0; rtc = 0; int_clint_q = 0;
+    pl_prio = pl_pend = pl_infl = int_plic_q = 0; for (int c = 0; c < 2; c++) pl_thr[c] = pl_en[c] = pl_maxdev[c] = pl_maxreg[c] = 0;
+    mtime = mtimecmp = 0; msip = 0; rtc = 0; int_clint_q = 0;
     l2fA.init(); l2fD.init(); tA.init(); tB.init(); tC.init(); tD.init(); tE.init(); cA.init(); cD.init();
     fs_full = false; fs_saved = TLD(); fs_count = fs_hold = 0; for (auto& x : fs_srcSel) x = 0;
     uFragToggle = false; mg_count = 0; mg_corrupt = false; for (auto& x : mg_rdata) x = 0;
     pA1.init(); pA2.init(); pD1.init(); pD2.init(); xA.init(); xD.init(); kcD.init(); kaD.init(); qARW.init(); qW.init();
     arbAL2.init(2, RRA); arbAC.init(2, RRA); arbDT.init(2, RRD); arbDF.init(2, RRD); arbCD.init(8, true); arbPD.init(2, true);
     arbKA.init(2, false); arbKD.init(3, false);
-    br_full = false; br_cnt = 0;
+    br_full = false; br_cnt = 0; er_full = false; er_cnt = 0;
     prev_sclk = 0; sin_state = 0; sin_flits.clear(); sin_beats.clear(); fbA.clear(); sout.clear(); so_valid = 0; so_phit = 4; sd_cnt = 0;
     ka_cnt = 0; doneAW = false; for (int i = 0; i < TL_IDS; i++) idcnt[i] = idwrite[i] = 0; for (int i = 0; i < AXI_IDS; i++) { yq_r[i].clear(); yq_w[i].clear(); }
     r_holds_d = false; b_delay = 0; kd_cnt = 0; kd_sink_held = 0; pool_bitmap = 0xff; pool_select = 0; pool_valid = true;
@@ -215,7 +232,7 @@ struct DigitalTopModel : DigitalTopComposite {
   //       counters are read by feed_tile() alone; of the tile's, the retire-trace fields by the passthrough alone),
   // plus three things handled separately: since_rst (read only as since_rst >= 11), cyc (read only as fbA.front().t <= cyc,
   // i.e. when the serial-input queue fbA is non-empty) and the CLINT / PLIC registers (read only for a cbus A beat to
-  // device 5 / 4 at the head of cA: clintRead / plicRegs).
+  // device 5 / 4 at the head of cA: clintRead / plicRead).
   // latch() reports in memo_dirty_ whether it wrote any of (a) (every state write ORs into it, see chg_; reset counts).
   // When it did not, the parent's inputs equal those of the previous pass, fbA is empty and no such access is pending,
   // every value feed_l2() would store (li.*, po.mem_axi4_*, t.*) is already in place from the last real glue evaluation:
@@ -232,8 +249,8 @@ struct DigitalTopModel : DigitalTopComposite {
   // (of an arbiter only its persistent state: mask / beatsLeft / state; the eval() results it also holds are recomputed by
   // every glue evaluation from the inputs and that state)
 #define DTOP_ARB(X, a) X(a.mask) X(a.beatsLeft) X(a.state)
-#define DTOP_MEMO_STATE(X) X(rs3) X(int_clint_q) X(tA) X(tB) X(tC) X(tD) X(tE) X(l2fA) X(l2fD) \
-    DTOP_ARB(X, arbAL2) DTOP_ARB(X, arbAC) DTOP_ARB(X, arbDT) DTOP_ARB(X, arbDF) DTOP_ARB(X, arbCD) DTOP_ARB(X, arbPD) X(cA) X(cD) X(br_full) X(br_saved) X(br_cnt) \
+#define DTOP_MEMO_STATE(X) X(rs3) X(int_clint_q) X(int_plic_q) X(tA) X(tB) X(tC) X(tD) X(tE) X(l2fA) X(l2fD) \
+    DTOP_ARB(X, arbAL2) DTOP_ARB(X, arbAC) DTOP_ARB(X, arbDT) DTOP_ARB(X, arbDF) DTOP_ARB(X, arbCD) DTOP_ARB(X, arbPD) X(cA) X(cD) X(br_full) X(br_saved) X(br_cnt) X(er_full) X(er_saved) X(er_cnt) \
     X(pA1) X(pA2) X(pD1) X(pD2) X(xA) X(xD) X(so_valid) X(so_phit) DTOP_ARB(X, arbKA) DTOP_ARB(X, arbKD) X(kcD) X(kaD) X(ka_cnt) X(doneAW) \
     X(qARW) X(qW) X(idcnt) X(idwrite) X(yq_r) X(yq_w) X(r_holds_d) X(b_delay) X(kd_cnt) X(kd_sink_held) \
     X(pool_bitmap) X(pool_select) X(pool_valid) X(uFragToggle) X(mg_count) X(mg_corrupt) X(mg_rdata) \
@@ -441,7 +458,7 @@ struct DigitalTopModel : DigitalTopComposite {
     auto& ti = kids.element_reset_domain_boom_tile.in; auto& lo = kids.l2.out;
     bool rst = sreset();
     ti.reset = rst; ti.auto_hartid_in = 0;
-    ti.auto_int_local_in_0_0 = 0; ti.auto_int_local_in_2_0 = 0; ti.auto_int_local_in_3_0 = 0;
+    ti.auto_int_local_in_0_0 = 0; ti.auto_int_local_in_2_0 = int_plic_q & 1; ti.auto_int_local_in_3_0 = (int_plic_q >> 1) & 1;
     ti.auto_int_local_in_1_0 = int_clint_q & 1; ti.auto_int_local_in_1_1 = (int_clint_q >> 1) & 1;
     ti.auto_l2perf_counter_sink_in_0 = lo.l2PerfCounters_0; ti.auto_l2perf_counter_sink_in_1 = lo.l2PerfCounters_1;
     ti.auto_l2perf_counter_sink_in_2 = lo.l2PerfCounters_2; ti.auto_l2perf_counter_sink_in_3 = lo.l2PerfCounters_3;
@@ -497,7 +514,7 @@ struct DigitalTopModel : DigitalTopComposite {
     // ================= tile misc inputs (as feed_tile(); skipped when it just ran in this pass, see fed_current)
     if (!fed_current) {
     ti.reset = rst; ti.auto_hartid_in = 0;
-    ti.auto_int_local_in_0_0 = 0; ti.auto_int_local_in_2_0 = 0; ti.auto_int_local_in_3_0 = 0;
+    ti.auto_int_local_in_0_0 = 0; ti.auto_int_local_in_2_0 = int_plic_q & 1; ti.auto_int_local_in_3_0 = (int_plic_q >> 1) & 1;
     ti.auto_int_local_in_1_0 = int_clint_q & 1; ti.auto_int_local_in_1_1 = (int_clint_q >> 1) & 1;
     ti.auto_l2perf_counter_sink_in_0 = lo.l2PerfCounters_0; ti.auto_l2perf_counter_sink_in_1 = lo.l2PerfCounters_1;
     ti.auto_l2perf_counter_sink_in_2 = lo.l2PerfCounters_2; ti.auto_l2perf_counter_sink_in_3 = lo.l2PerfCounters_3;
@@ -586,6 +603,15 @@ struct DigitalTopModel : DigitalTopComposite {
       d.data = dtop::dw(w < (uint64_t)dtop::BOOTROM_WORDS ? dtop::BOOTROM[w] : 0);
       t.dv[1] = true; t.db[1] = d;
     }
+    // [0] error device (0x3000-0x3fff, chipyard's TLError): answers every request with denied (and corrupt data), so a
+    // wrong-path instruction fetch or a stray access there completes instead of waiting forever.  A data response gets
+    // one cbus beat per 8 bytes through a repeater like the bootrom's.  Requests reaching it are single-beat (I-cache Gets,
+    // uncached core accesses of at most 8 bytes); a multi-beat Put would be answered per beat.
+    TLA ercur = er_full ? er_saved : t.ca; bool erv = er_full || (t.cAv && t.cdev == 0);
+    if (erv) {
+      TLD d; d.opcode = errRespOp_(ercur.opcode); d.size = ercur.size; d.source = ercur.source; d.denied = 1; d.corrupt = d.opcode == 1;
+      t.dv[0] = true; t.db[0] = d;
+    }
     // [2] tile slave port: xA -> tile, tile -> xD
     { t.dv[2] = xD.deq_valid(); t.db[2] = xD.head(); }
     // [5] CLINT (combinational regmap)
@@ -593,11 +619,11 @@ struct DigitalTopModel : DigitalTopComposite {
       TLD d; d.opcode = aHasData_(t.ca.opcode) ? 0 : 1; d.size = t.ca.size; d.source = t.ca.source; d.data = dtop::dw(clintRead(t.ca.address));
       t.dv[5] = true; t.db[5] = d;
     }
-    // [3] debug, [4] PLIC: simple combinational register devices (no interrupt sources modelled)
+    // [3] debug, [4] PLIC: combinational register devices (the PLIC's side effects: latch())
     if (t.cAv && (t.cdev == 3 || t.cdev == 4)) {
       TLD d; d.opcode = aHasData_(t.ca.opcode) ? 0 : 1; d.size = t.ca.size; d.source = t.ca.source;
       d.data = DW{};
-      if (t.cdev == 4) { auto it = plicRegs.find(t.ca.address & ~7ull); if (it != plicRegs.end()) d.data = dtop::dw(it->second); }
+      if (t.cdev == 4) d.data = dtop::dw(plicRead(t.ca.address));
       t.dv[t.cdev] = true; t.db[t.cdev] = d;
     }
     t.vCD = 0; for (int i = 0; i < 8; i++) if (t.dv[i]) t.vCD |= 1u << i;
@@ -609,6 +635,7 @@ struct DigitalTopModel : DigitalTopComposite {
     switch (t.cdev) {
       case 6: caReady = pA1.enq_ready(); break;
       case 1: caReady = t.dready[1] && !br_full; break;
+      case 0: caReady = t.dready[0] && !er_full; break;
       case 2: caReady = xA.enq_ready(); break;
       case 5: caReady = t.dready[5]; break;
       case 3: case 4: caReady = t.dready[t.cdev]; break;
@@ -616,6 +643,7 @@ struct DigitalTopModel : DigitalTopComposite {
     }
     t.cA_deq_fire = t.cAv && caReady;
     t.br_fire = brv && t.dready[1];
+    t.er_fire = erv && t.dready[0];
     // pbus internals: pA2 -> {boot addr reg (combinational), uart (child)} -> pD1
     {
       auto& uo = kids.uart_0.out;
@@ -689,6 +717,8 @@ struct DigitalTopModel : DigitalTopComposite {
   }
 
   static bool aHasData_(uint8_t op) { return op < 4; }
+  // TileLink D opcode answering an A opcode: Put{Full,Partial}Data -> AccessAck, Arithmetic/Logical/Get -> AccessAckData, Hint -> HintAck
+  static uint8_t errRespOp_(uint8_t op) { return op <= 1 ? 0 : op <= 4 ? 1 : 2; }
 
   void evalMem() {
     auto& pi = ports.in; auto& po = ports.out;
@@ -904,6 +934,14 @@ struct DigitalTopModel : DigitalTopComposite {
       if (!br_full) { if (n > 1) { br_full = true; br_saved = cur; br_cnt = 1; } }
       else { br_cnt++; if (br_cnt >= n) { br_full = false; br_cnt = 0; } }
     }
+    // error device repeater
+    if (rst) { er_full = false; er_cnt = 0; }
+    else if (t.er_fire) { chgq_ = true;
+      TLA cur = er_full ? er_saved : t.ca;
+      uint32_t n = errRespOp_(cur.opcode) == 1 && cur.size > 3 ? (1u << (cur.size - 3)) : 1;
+      if (!er_full) { if (n > 1) { er_full = true; er_saved = cur; er_cnt = 1; } }
+      else { er_cnt++; if (er_cnt >= n) { er_full = false; er_cnt = 0; } }
+    }
     // prci
     {
       bool pa1_deq = pA1.deq_valid() && pA2.enq_ready();
@@ -925,12 +963,6 @@ struct DigitalTopModel : DigitalTopComposite {
       TLD d; d.opcode = to.auto_buffer_in_d_bits_opcode; d.size = to.auto_buffer_in_d_bits_size; d.source = to.auto_buffer_in_d_bits_source; d.data = dtop::dw(to.auto_buffer_in_d_bits_data);
       chgq_ |= xD.step(t.xd_enq_fire, d, t.dv[2] && t.dready[2], false, rst);
     }
-    // PLIC register storage (writes only; claim/complete read as stored)
-    if (t.cA_deq_fire && t.cdev == 4 && aHasData_(t.ca.opcode)) {
-      uint64_t& r = plicRegs[t.ca.address & ~7ull];
-      for (int b = 0; b < 8; b++) if ((t.ca.mask >> b) & 1) r = (r & ~(0xffull << (8 * b))) | (t.ca.data[0] & (0xffull << (8 * b)));
-      chgq_ = true;   // (not memo state, but reported so that the idle-latch assertion covers it; a pending PLIC access disables the memo anyway)
-    }
     }   // run_q_
     // CLINT
     {
@@ -947,6 +979,32 @@ struct DigitalTopModel : DigitalTopComposite {
       }
       if (tick) mtime++;
       if (clr) { msip = 0; mtime = 0; rtc = 0; } else rtc = tick ? 0 : rtc + 1;
+    }
+    // PLIC (TLPLIC.sv / LevelGateway.sv / PLICFanIn.sv).  Like the CLINT, outside the skippable part: a register access
+    // (cbus A beat to device 4) disables the memo, and t holds no stale fire on a skipped latch (see latch_skip_).
+    {
+      const bool acc = t.cA_deq_fire && t.cdev == 4, rd = acc && !aHasData_(t.ca.opcode), wr = acc && aHasData_(t.ca.opcode);
+      const uint64_t off = t.ca.address & 0x3fffff8, d = t.ca.data[0]; const uint8_t m = t.ca.mask;
+      const uint8_t intin = kids.uart_0.out.auto_int_xing_out_sync_0 & 1, dev = (d >> 32) & 1;
+      bool claiming = false, complete = false;
+      for (int c = 0; c < 2; c++) {
+        const uint64_t cr = c ? 0x201000 : 0x200000;
+        if (rd && off == cr && (m & 0xf0) && pl_maxdev[c]) claiming = true;                     // claim read
+        if (wr && off == cr && (m & 0xf0) == 0xf0 && dev && pl_en[c]) complete = true;           // complete write
+      }
+      const uint8_t pend = pl_pend, infl = pl_infl;
+      const uint8_t q = rst ? 0 : (uint8_t)((pl_maxreg[0] && !pl_thr[0]) | (pl_maxreg[1] && !pl_thr[1]) << 1);
+      chg_ |= q != int_plic_q; int_plic_q = q;
+      for (int c = 0; c < 2; c++) pl_maxdev[c] = pl_maxreg[c] = pl_en[c] & pend & pl_prio;
+      pl_pend = rst ? 0 : (claiming || (intin && !infl)) ? !claiming : pend;
+      pl_infl = rst ? 0 : !complete && ((intin && !pend) || infl);
+      if (wr) {
+        if (off == 0x0 && ((m >> 4) & 1)) pl_prio = dev;
+        if (off == 0x2000 && (m & 1)) pl_en[0] = (d >> 1) & 1;
+        if (off == 0x2080 && (m & 1)) pl_en[1] = (d >> 1) & 1;
+        if (off == 0x200000 && (m & 1)) pl_thr[0] = d & 1;
+        if (off == 0x201000 && (m & 1)) pl_thr[1] = d & 1;
+      }
     }
     if (run_q_) {
     // ---- fbus / serial
