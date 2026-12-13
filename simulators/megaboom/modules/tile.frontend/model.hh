@@ -401,6 +401,27 @@ struct BoomFrontendModel : boomcpp::Module<BoomFrontendPorts> {
                  I.auto_icache_master_out_a_ready, I.auto_icache_master_out_d_valid, (u32)I.auto_icache_master_out_d_bits_opcode,
                  (u32)I.auto_icache_master_out_d_bits_size, I.auto_icache_master_out_d_bits_data.data());
         FE_PROF_SECT(7, "ic_latch");
+#ifdef BOOMCPP_CBP
+        {   // what this latch decided, for the CBP predictor host (modules/tile.frontend.swbpd/cbp_host.hh); observation only
+            ::cbpsim::FeFacts& F = ::cbpsim::fe;
+            F.valid = !reset;
+            F.s1_go = s.s1_valid && !f1_clear;
+            F.s1_hit = ic.s2_valid && ic.s2_hit;   // the I-cache lookup of the F1 packet, as F2 will see it
+            F.s1_xcpt = s1_pf || s1_ae || s1_tlb_miss;
+            F.s1_pc = s.s1_vpc; F.s1_mask = f1_mask; F.s1_bmask = bank_mask(s.s1_vpc);
+            { u64 d[ICache::RB]; ic.resp_data(d); for (int k = 0; k < FW; k++) F.hw[k] = (uint16_t)(d[k >> 2] >> (16 * (k & 3))); }
+            F.ras_guess = s.ras[s.s1_ghist.ras];
+            F.s2_to_f3 = f3_enq_fire;
+            F.f3_deq = GEN_45; F.f3_mask = mask_f;
+            F.f4_deq = s.f4_full && f4_deq_ready;
+            F.clear = f4_clear;
+            F.dec_ready = I.io_cpu_fetchpacket_ready;
+            F.dec_valid = fb.deq_valids();
+            F.dec_deq = I.io_cpu_fetchpacket_ready && fb.slot_hit() == 0;   // FetchBuffer::latch do_deq
+            F.dec_xcpt = 0;
+            for (int k = 0; k < CW; k++) { fe::FBUop u; fb.deq_uop(k, u); F.dec_pc[k] = u.debug_pc; F.dec_xcpt |= (u32)(u.xcpt_pf || u.xcpt_ae) << k; }
+        }
+#endif
         bpd.latch(reset, s0_valid, s0_vpc, s0_ghist, bpd_f3_fire, upd);
         FE_PROF_SECT(8, "bpd_latch");
         fb.latch(reset, fe_, I.io_cpu_fetchpacket_ready, f4_clear);

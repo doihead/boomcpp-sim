@@ -155,6 +155,14 @@ $(B)/run_soc_swbpd: tools/run_soc_main.cc tools/hugepages.hh $(B)/merged_tree.hh
 	$(CXX) $(CXXFLAGS) $(TRUST_FLAGS) -DBOOMCPP_SWBPD $(HUGE_LDFLAGS) -I$(B) $< $(B)/trace.o $(SWBPD_OBJS) $(LDLIBS) -o $@
 .PHONY: run_soc_swbpd
 run_soc_swbpd: $(B)/run_soc_swbpd
+# run_soc_cbp: run_soc_swbpd with the direction predictor replaced by a CBP2025-style predictor
+# (branch_predictor_cbp_t, modules/tile.frontend.swbpd/cbp/branch_predictor.h) loaded at run time from a shared
+# library, the same ones Spike loads: run_soc_cbp --cbp-lib libX.so [--cbp-name X] [--cbp-check] --elf ...
+# The software BTB stays; see modules/tile.frontend.swbpd/cbp_host.hh for when each predictor call is made.
+$(B)/run_soc_cbp: tools/run_soc_main.cc tools/hugepages.hh $(B)/merged_tree.hh $(PORT_HDRS) $(COMPOSITE_HDRS) $(B)/TestHarness_ports.hh $(B)/trace.o $(B)/swbpd_btb_sw.o kernel/*.hh modules/*/*.hh modules/*/*.inc modules/tile.frontend.swbpd/cbp/*.h Makefile
+	$(CXX) $(CXXFLAGS) $(TRUST_FLAGS) -DBOOMCPP_SWBPD -DBOOMCPP_CBP $(HUGE_LDFLAGS) -rdynamic -I$(B) $< $(B)/trace.o $(B)/swbpd_btb_sw.o $(LDLIBS) -ldl -o $@
+.PHONY: run_soc_cbp
+run_soc_cbp: $(B)/run_soc_cbp
 # swbpd_test: lockstep unit test of fe::SwBPD against a Verilator build of that config's BranchPredictor module, with
 # random stimulus (tests/swbpd).  Needs SWBPD_RTL (the config's gen-collateral directory) and Verilator (VERILATOR).
 .PHONY: swbpd_test

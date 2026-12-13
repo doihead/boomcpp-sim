@@ -32,6 +32,11 @@
 //  * hist arguments carry the 32-bit (globalHistoryLength = 32) bank histories, zero-extended.  The C code ignores them.
 //
 // Only one SwBPD may exist per process: the C tables are globals.
+//
+// With -DBOOMCPP_CBP (make run_soc_cbp) the direction comes from a CBP2025-style predictor instead of
+// predictor_sw.cc: the harness lanes of a requested bank predict not-taken here, and the CBP host
+// (cbp_host.hh, after the cycle's latch) writes the predictions of the packet it notifies into pr_tmp / pr_reg of
+// its lanes.  The BTB harnesses are unchanged.
 #pragma once
 #include "../tile.frontend/fe_bpd.hh"   // Pred, BpdUpdateFull, U128, bank helpers
 
@@ -84,7 +89,9 @@ struct SwBPD {
         f1_pc = f2_pc = f3_pc = 0;
         for (int i = 0; i < FW; i++) f1[i] = f2[i] = f3[i] = Pred();   // f1 stays zero: no bank drives resp.f1
         for (auto& m : f3_meta) m = U128();
+#ifndef BOOMCPP_CBP
         initialize_branch_predictor();   // the harnesses' initial blocks
+#endif
         initialize_btb();
     }
     static int phys(u64 pc, int h) { return (int)(bank_of(pc) ^ (u32)h); }
@@ -151,13 +158,19 @@ struct SwBPD {
             Bank& k = bk[o[0]]; const int w = o[1];
             if (reset) { k.pr_tmp[w] = k.pr_reg[w] = false; continue; }
             if (k.s1_valid) {
+#ifdef BOOMCPP_CBP
+                k.pr_tmp[w] = false;   // run_soc_cbp: the CBP host writes the lanes of the packet it predicts (cbp_host.hh)
+#else
                 unsigned char p = k.pr_tmp[w];
                 predict_branch((bank_align(k.s1_pc) + 2 * w) & M40, k.f1_hist, &p);
                 k.pr_tmp[w] = p & 1;
+#endif
             }
+#ifndef BOOMCPP_CBP   // a CBP predictor trains from its own execute / commit notifications
             const Upd& x = bu[o[0]];
             if (commit[o[0]] && ((x.br_mask >> w) & 1))
                 update_branch((x.pc + 2 * w) & M40, uhist[o[0]], x.cfi_idx == (u32)w && x.cfi_idx_valid && u.cfi_taken);
+#endif
             k.pr_reg[w] = k.pr_tmp[w];
         }
         // ---- registers without reset: f3 taken, s1 request, f1 histories, response pcs
