@@ -1,11 +1,17 @@
 // Standalone BOOM SoC run: harness model + stitched SoC, no trace needed.
 //   run_soc --elf <program> [--max-cycles N] [--trace-dir <bench dir>]   (with --trace-dir the DigitalTop trace is
 //   compared cycle by cycle on both directions: the ultimate self-check of harness + SoC together)
+//   run_soc --checkpoint <spike checkpoint dir> [--commit-log FILE [N]] [--checkpoint-no-fixup] [--checkpoint-export FILE]
+//   (modules/harness/spike_ckpt.hh: HTIF's tohost/fromhost, so that the run can end through HTIF, come from state.txt;
+//   a checkpoint from before spike recorded them runs without HTIF, until --max-cycles; the commit log lists the first N (default 100000) instructions retired after the restore, as spike --log-commits
+//   lists them: "core   0: <prv> 0x<pc> (0x<insn>)".  --checkpoint-no-fixup runs the restore program alone, as the RTL
+//   does; --checkpoint-export writes the restored checkpoint as a self-restoring ELF, e.g. for +loadmem=, and exits)
 // Per cycle: fixpoint between the harness model (SoC outputs -> SoC inputs) and the SoC (inputs -> outputs); the
 // harness model signals completion through `done` / `exit_code` members (see loop/prompts/harness_block.md).
 #include "kernel/sect_prof.hh"   // BOOMCPP_TIMING section profiling (global-scope struct; no-op macros otherwise)
 #include <link.h>        // system headers used by tools/hugepages.hh, included at global scope before the harness model
 #include <sys/mman.h>    // (modules/harness/model.hh includes <sys/mman.h> inside its namespace)
+#include "modules/harness/spike_ckpt.hh"   // likewise before it (<sys/stat.h>)
 #ifdef BOOMCPP_CBP
 #include "modules/tile.frontend.swbpd/cbp_host.hh"   // at global scope (the frontend model refers to ::cbpsim)
 #endif
@@ -18,6 +24,7 @@
 namespace m_harness {
 #include "modules/harness/model.hh"
 }
+#include <cctype>
 #include <chrono>
 #include <unistd.h>
 using namespace boomcpp;
@@ -81,10 +88,13 @@ template <class T> auto exit_of(const T& h, int) -> decltype(h.exit_code, int())
 template <class T> int exit_of(const T&, long) { return 0; }
 
 int main(int argc, char** argv) {
-    std::string elf, tdir; uint64_t max_cycles = 400000000ull; bool dump_counters = getenv("BOOMCPP_DUMP_COUNTERS") != nullptr;
+    std::string elf, tdir, ckdir, clog; uint64_t clog_n = 100000; bool ck_unsafe = false, ck_nofix = false; std::string ckexport; uint64_t max_cycles = 400000000ull; bool dump_counters = getenv("BOOMCPP_DUMP_COUNTERS") != nullptr;
     std::string cbp_lib, cbp_name; bool cbp_check = false;
     for (int i = 1; i < argc; ++i) { std::string a = argv[i]; if (a == "--elf") elf = argv[++i]; else if (a == "--dump-counters" || a == "+dump-tma-counters") dump_counters = true; else if (a == "--max-cycles") max_cycles = strtoull(argv[++i], nullptr, 10); else if (a == "--trace-dir") tdir = argv[++i];
-        else if (a == "--cbp-lib") cbp_lib = argv[++i]; else if (a == "--cbp-name") cbp_name = argv[++i]; else if (a == "--cbp-check") cbp_check = true; }
+        else if (a == "--cbp-lib") cbp_lib = argv[++i]; else if (a == "--cbp-name") cbp_name = argv[++i]; else if (a == "--cbp-check") cbp_check = true;
+        else if (a == "--checkpoint") ckdir = argv[++i]; else if (a == "--checkpoint-unsafe") ck_unsafe = true;
+        else if (a == "--checkpoint-no-fixup") ck_nofix = true; else if (a == "--checkpoint-export") ckexport = argv[++i];
+        else if (a == "--commit-log") { clog = argv[++i]; if (i + 1 < argc && isdigit((unsigned char)argv[i + 1][0])) clog_n = strtoull(argv[++i], nullptr, 10); } }
 #ifdef BOOMCPP_CBP
     if (cbp_lib.empty()) { fprintf(stderr, "run_soc_cbp: --cbp-lib <predictor .so> is required\n"); return 2; }
     cbpsim::host.bp = cbpsim::load(cbp_lib, cbp_name); cbpsim::host.check = cbp_check;
@@ -93,7 +103,10 @@ int main(int argc, char** argv) {
 #else
     if (!cbp_lib.empty()) { fprintf(stderr, "run_soc: --cbp-lib needs run_soc_cbp\n"); return 2; }
 #endif
-    if (elf.empty() && tdir.empty()) { fprintf(stderr, "usage: run_soc --elf prog.riscv [--max-cycles N] [--trace-dir DIR]\n"); return 2; }
+    if ((elf.empty() && tdir.empty() && ckdir.empty()) || (!ckdir.empty() && (!elf.empty() || !tdir.empty()))) {
+      fprintf(stderr, "usage: run_soc --elf prog.riscv [--max-cycles N] [--trace-dir DIR]\n"
+                      "       run_soc --checkpoint DIR [--commit-log FILE [N]] [--checkpoint-no-fixup]\n"
+                      "               [--checkpoint-export FILE] [--max-cycles N]\n"); return 2; }
     // the harness model finds the program as <trace_context().dir>/bench.elf: point it at the ELF's directory
     { auto& tc = trace_context();
       if (!elf.empty()) {   // the harness model loads <trace_context().dir>/bench.elf: stage a symlink in a private dir
@@ -104,11 +117,81 @@ int main(int argc, char** argv) {
           { auto sl = abs.rfind('/'); std::string src_dir = sl == std::string::npos ? "." : abs.substr(0, sl);
             for (const char* fn : {"roi.txt", "run.json"}) { std::string src = src_dir + "/" + fn; if (access(src.c_str(), R_OK) == 0) (void)!symlink(src.c_str(), (std::string(d) + "/" + fn).c_str()); } }
           tc.dir = d; auto s = elf.rfind('/'); tc.bench = elf.substr(s == std::string::npos ? 0 : s + 1);
+      } else if (!ckdir.empty()) {   // the harness looks for roi.txt / run.json in tc.dir (a checkpoint has neither)
+          tc.dir = ckdir; while (tc.dir.size() > 1 && tc.dir.back() == '/') tc.dir.pop_back();
+          auto s = tc.dir.rfind('/'); tc.bench = tc.dir.substr(s == std::string::npos ? 0 : s + 1);
       } else tc.dir = tdir; }
     boomcpp::hugepages::text();
     MergedRoot& soc = *boomcpp::hugepages::make<MergedRoot>(); m_harness::TestHarnessModel hw;   // the tree in a huge-page region (never freed: the process ends with main)
     TraceReader* tr = tdir.empty() ? nullptr : new TraceReader(tdir + "/" + MERGED_ROOT_ID + ".bct");
+    spike_ckpt::Checkpoint ck; spike_ckpt::Image ckim; const bool ck_on = !ckdir.empty();
+    if (ck_on) { ck = spike_ckpt::parse(ckdir); hw.no_elf = true; }
     soc.init(); hw.init();
+    auto& csr = soc.element_reset_domain_boom_tile.core.model.u_csr;
+    if (ck_on) {   // memory image, tohost, then the restore program (spike_ckpt.hh)
+        namespace sc = spike_ckpt;
+        auto tl = std::chrono::steady_clock::now();
+        const uint64_t np = sc::load_memory(ckdir, [&](uint64_t a, const uint8_t* p, size_t n) { hw.mem.write(a, p, n); });
+        if (ck.tohost && ck.fromhost) { hw.sp->tohost_addr = ck.tohost; hw.sp->fromhost_addr = ck.fromhost; }   // recorded by spike
+        else fprintf(stderr, "checkpoint: state.txt records no tohost / fromhost (spike before it did): no HTIF, so the run ends only at --max-cycles\n");
+        // the kernel chose at boot whether to use ASIDs; the core has none, so it must have chosen not to
+        if (ck.asid != 0) {
+            std::string m = ck.asid == 1 ? "was taken with ASIDs (spike without --no-asid)" : "does not record whether it was taken with ASIDs (spike before --no-asid)";
+            m += ": the kernel switches address spaces without flushing the TLB, which is wrong on this core (no ASIDs)";
+            if (!ck_unsafe) sc::fail(m + ".  Regenerate it with spike --no-asid, or pass --checkpoint-unsafe to run anyway");
+            fprintf(stderr, "checkpoint: WARNING: %s\n", m.c_str());
+        }
+        uint8_t orig[16]; for (int i = 0; i < 16; i++) orig[i] = hw.mem.at(sc::DRAM_BASE + i);
+        ckim = sc::build(ck, orig, [&](uint32_t a) { uint64_t v; return csr.read_csr(a, v); });
+        hw.mem.write(sc::DRAM_BASE, (const uint8_t*)ckim.stage1, sizeof ckim.stage1);
+        hw.mem.write(sc::RESTORE_BASE, (const uint8_t*)ckim.code.data(), 4 * ckim.code.size());
+        hw.mem.write(sc::RESTORE_BASE + sc::HANDLER_OFF, (const uint8_t*)ckim.handler.data(), 4 * ckim.handler.size());
+        hw.mem.write(sc::RESTORE_BASE + sc::DATA_OFF, (const uint8_t*)ckim.data.data(), 8 * ckim.data.size());
+        fprintf(stderr, "checkpoint: %s: %llu pages, pc %#llx prv %llu, minstret %llu; restore program %zu instructions, %zu CSRs (%.1f s)\n",
+                ckdir.c_str(), (unsigned long long)np, (unsigned long long)ck.pc, (unsigned long long)ck.prv, (unsigned long long)ck.minstret,
+                ckim.code.size(), ckim.restored.size(), std::chrono::duration<double>(std::chrono::steady_clock::now() - tl).count());
+        for (auto& n : ckim.notes) fprintf(stderr, "checkpoint: note: %s\n", n.c_str());
+        if (!ckexport.empty()) {
+            sc::export_elf(ckexport, ckdir, ckim, hw.sp->tohost_addr, hw.sp->fromhost_addr);
+            return 0;
+        }
+    }
+    // After the restore program's mret (the hart leaves M-mode for the first time since reset): the fixup, then a check
+    // of the result against the checkpoint, then the commit log.
+    bool ck_seen_m = false, ck_fixed = false; uint64_t ck_cycle = 0, clog_left = 0; FILE* clog_f = nullptr;
+    auto ck_fixup = [&](uint64_t c) {
+        const auto& f = ckim.fix;
+        if (csr.ms.prv != f.prv) spike_ckpt::fail("the restore program left M-mode for privilege " + std::to_string(csr.ms.prv));
+        ck_cycle = c;
+        if (!clog.empty()) { clog_f = fopen(clog.c_str(), "w"); if (!clog_f) { perror(clog.c_str()); clog_left = 0; } else clog_left = clog_n; }
+        if (ck_nofix) { fprintf(stderr, "checkpoint: restore program done at cycle %llu (no fixup)\n", (unsigned long long)c); return; }
+        csr.restore_m_trap_state(f.mepc, f.mcause, f.mtval, f.mstatus);
+        uint64_t hpm[sizeof(csr.hpmcounter) / sizeof(csr.hpmcounter[0])] = {};
+        for (size_t i = 0; i < sizeof(hpm) / sizeof(hpm[0]) && i < 29; i++) hpm[i] = f.mhpmcounter[i];
+        csr.restore_counters(f.mcycle, f.minstret, hpm);
+        soc.model.mtime = f.mtime; soc.model.rtc = 0; soc.model.memo_valid_ = false; soc.model.memo_dirty_ = true;
+        // check: every CSR the core implements, and the integer registers through the rename map
+        int bad = 0;
+        auto chk = [&](uint32_t a, uint64_t want) { uint64_t v; if (csr.read_csr(a, v) && v != want && bad++ < 40)
+            fprintf(stderr, "checkpoint: csr 0x%03x reads %#llx, saved %#llx\n", a, (unsigned long long)v, (unsigned long long)want); };
+        for (auto& [a, v] : ck.csrs) if (a != 0x001 && a != 0x002 && a != 0x003 && a != 0x100 && a != 0x144) chk(a, v);   // fcsr: below; sstatus/sip: views
+        chk(0xb00, f.mcycle); chk(0xb02, f.minstret);
+        auto& core = soc.element_reset_domain_boom_tile.core;
+        for (int i = 1; i < 32; i++) { uint64_t v = core.iregfile.model.mem[core.rename_stage.model.map_table[i]];
+            if (v != ck.x[i] && bad++ < 40) fprintf(stderr, "checkpoint: x%d = %#llx, saved %#llx\n", i, (unsigned long long)v, (unsigned long long)ck.x[i]); }
+        fprintf(stderr, "checkpoint: restored at cycle %llu: %s\n", (unsigned long long)c, bad ? "MISMATCHES above" : "CSRs and integer registers match the checkpoint");
+    };
+    auto commit_log = [&] {   // the SoC's trace port (its outputs, read by the harness): retired instructions of this cycle
+        const auto& t = soc.model.ports.out;
+#define CK_LANE(k) if (clog_left && t.tio_traces_0_trace_insns_##k##_valid && !t.tio_traces_0_trace_insns_##k##_exception) { \
+            uint64_t pc = t.tio_traces_0_trace_insns_##k##_iaddr; pc = (uint64_t)((int64_t)(pc << 24) >> 24); \
+            if (pc - spike_ckpt::RESTORE_BASE >= spike_ckpt::DATA_OFF)   /* the restore program's mret is reported a cycle late */ \
+            fprintf(clog_f, "core   0: %llu 0x%016llx (0x%08llx)\n", (unsigned long long)t.tio_traces_0_trace_insns_##k##_priv, \
+                    (unsigned long long)pc, (unsigned long long)t.tio_traces_0_trace_insns_##k##_insn); \
+            if (pc - spike_ckpt::RESTORE_BASE >= spike_ckpt::DATA_OFF && !--clog_left) { fclose(clog_f); clog_f = nullptr; } }
+        CK_LANE(0) CK_LANE(1) CK_LANE(2) CK_LANE(3)
+#undef CK_LANE
+    };
     // the harness writes the SoC's inputs and reads its outputs in place (modules/harness/model.hh bind_out / bind_in):
     // no per-cycle copy of either port struct
     hw.bind_out(&soc.model.ports.in); hw.bind_in(&soc.model.ports.out);
@@ -141,11 +224,16 @@ int main(int argc, char** argv) {
 #ifdef BOOMCPP_CBP
         cbp_capture(soc.element_reset_domain_boom_tile, cbp_core);
 #endif
+        if (clog_left) commit_log();
         hw.latch(); soc.latch();
 #ifdef BOOMCPP_CBP
         cbpsim::host.cycle(cbp_core);
         cbp_apply(soc.element_reset_domain_boom_tile);
 #endif
+        if (ck_on && !ck_fixed) {   // one compare per cycle until the restore is done
+            if (csr.ms.prv == 3) ck_seen_m = true;
+            else if (ck_seen_m) { ck_fixed = true; ck_fixup(c); }
+        }
         if (done_of(hw, 0)) { ++c; break; }
     }
     double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
@@ -161,6 +249,9 @@ int main(int argc, char** argv) {
             if (csr.hpmevent[i] || csr.hpmcounter[i]) fprintf(stderr, "  mhpmcounter%-2d (event 0x%04llx)   = %20llu\n", i + 3, (unsigned long long)csr.hpmevent[i], (unsigned long long)csr.hpmcounter[i]);
         fprintf(stderr, "==============================\n");
     }
+    if (ck_on && !ck_fixed) fprintf(stderr, "checkpoint: the restore program did not finish\n");
+    if (ck_on && ck_fixed) fprintf(stderr, "checkpoint: %llu cycles after the restore\n", (unsigned long long)(c - ck_cycle));
+    if (clog_f) fclose(clog_f);
 #ifdef BOOMCPP_CBP
     cbpsim::host.print(stderr);
     cbpsim::host.bp->cbp_terminate();

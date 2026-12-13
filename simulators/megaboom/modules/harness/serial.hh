@@ -274,6 +274,7 @@ struct Serial {
   void host_main() {
     switch_to_target();                       // testchip_tsi_t::load_program()
     uint32_t one = 1; write_chunk(0x2000000, 4, (const uint8_t*)&one);  // reset(): MSIP
+    if (!tohost_addr) for (;;) switch_to_target();   // no tohost (a checkpoint restored without its ELF): nothing to serve
     while (!should_exit()) {
       uint64_t tohost = read_u64(tohost_addr);
       if (tohost != 0) write_u64(tohost_addr, 0);

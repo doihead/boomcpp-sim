@@ -194,11 +194,12 @@ struct TestHarnessModel : boomcpp::Module<TestHarnessPorts> {
   std::deque<uint64_t> bresp;
   std::deque<RResp> rresp;
   static constexpr uint64_t MEM_BASE = 0x80000000ull;
+  bool no_elf = false;   // start with empty memory (the runner loads a checkpoint into `mem` after init())
 
   void init() override {
     cyc = 0;
     mem.clear();
-    mem.load_elf(boomcpp::trace_context().dir + "/bench.elf");
+    if (!no_elf) mem.load_elf(boomcpp::trace_context().dir + "/bench.elf");
     ar_ready_r = aw_ready_r = w_ready_r = r_valid_r = r_last_r = b_valid_r = 0;
     r_id_r = r_data_r = b_id_r = 0;
     store_inflight = false; store_addr = store_id = store_size = store_count = 0;

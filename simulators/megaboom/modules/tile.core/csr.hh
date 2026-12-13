@@ -370,6 +370,24 @@ struct CSRFileModel : CSRRegs {
     return in.io_rw_cmd < 4 && !in.io_exception && !in.reset && !in.io_fcsr_flags_valid && !in.io_set_fs_dirty &&
            !reg_wfi && !reg_singleStepped && !(dcsr.step && !reg_debug);
   }
+  // ---- Checkpoint loading (modules/harness/spike_ckpt.hh).  The restore program writes every CSR with csrw; these set,
+  // between two cycles, what it cannot: the M-mode trap state its own mret and trap handler overwrite, and the counters,
+  // which kept counting while it ran.  The masks are those of the csrw path in latch_full().  The change detection in
+  // latch_full() only sees changes made inside it, so the refresh it does on a dirty cycle is done here.
+  void restore_m_trap_state(uint64_t mepc, uint64_t mcause, uint64_t mtval, uint64_t mstatus) {
+    reg_mepc = (mepc & ~1ULL) & M40; reg_mcause = mcause & 0x800000000000000FULL; reg_mtval = mtval & M40;
+    ms.mpp = legalize((mstatus >> 11) & 3); ms.mpie = (mstatus >> 7) & 1; ms.mprv = (mstatus >> 17) & 1;
+    registers_written();
+  }
+  void restore_counters(uint64_t mcycle, uint64_t minstret, const uint64_t* mhpmcounter /* [NHPM], 3.. */) {
+    reg_cycle = mcycle; reg_instret = minstret;
+    for (int i = 0; i < NHPM; i++) hpmcounter[i] = mhpmcounter[i] & ((1ULL << 40) - 1);
+    registers_written();
+  }
+  void registers_written() {
+    write_state_outputs();
+    if (++rd_gen == 0) { std::fill(rd_cache_gen.begin(), rd_cache_gen.end(), 0u); rd_gen = 1; }
+  }
   bool last_dirty = false;   // the full latch's dirty verdict (check build: verifies counters_only())
   void latch() {
     if (counters_only()) {
