@@ -27,7 +27,8 @@ This writes <outdir>/ckpt0, <outdir>/ckpt1, … containing state.txt and mem0.bi
   whether to use them.
 - Everything else must match what the surrogate implements, and the loader checks most of it:
   - one hart (-p1);
-  - the default 2 GiB of memory at 0x80000000 (no -m);
+  - at most 16 GiB of memory at 0x80000000 (-m16384 and a spike.dtb whose memory node says the same; the restore
+    program sits at 0x480000000, just above);
   - no hypervisor, vector or Sstc extensions;
   - spike.dtb, whose devices are the surrogate's: CLINT, PLIC and the SiFive UART.
 - No checkpoints in M-mode. The loader refuses one taken while the hart was in M-mode (e.g. inside OpenSBI). If that happens, move the position slightly.

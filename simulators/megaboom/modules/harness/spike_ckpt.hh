@@ -7,7 +7,7 @@
 //
 // The memory image goes straight into the harness's backing DRAM.  The architectural state cannot be written into
 // the core model directly: BOOM keeps the integer and FP registers in renamed physical register files.  So the hart
-// restores itself.  A generated M-mode restore program, at RESTORE_BASE (above the 2 GiB the checkpointed system
+// restores itself.  A generated M-mode restore program, at RESTORE_BASE (above the 16 GiB the checkpointed system
 // knows), does the following:
 //   0. Clears mie and mstatus.MIE (the bootrom leaves MIE set, and the CLINT's mtimecmp is 0 after reset).
 //   1. Puts back the 16 bytes at DRAM_BASE.  The bootrom jumps to DRAM_BASE, where a 3-instruction stage 1 replaced
@@ -47,7 +47,9 @@
 namespace spike_ckpt {
 
 constexpr uint64_t DRAM_BASE = 0x80000000ull;
-constexpr uint64_t RESTORE_BASE = 0x100000000ull;   // restore program (code); data follows at +DATA_OFF
+constexpr uint64_t RESTORE_BASE = 0x480000000ull;   // restore program (code); data follows at +DATA_OFF.
+                                                    // DRAM_BASE + 16 GiB: checkpoints of systems with up to 16 GiB
+                                                    // (the PMAs map DRAM up to 0x10_7fff_ffff)
 constexpr uint64_t DATA_OFF = 0x4000, HANDLER_OFF = 0x3000;
 constexpr uint64_t CLINT = 0x2000000, PLIC = 0xc000000, UART = 0x10020000;
 
@@ -118,7 +120,7 @@ inline Checkpoint parse(const std::string& dir) {
       else if (k == "mems") { in >> n; if (n != 1) fail("has " + std::to_string(n) + " memory regions; one (at DRAM_BASE) is supported"); }
       else if (k == "mem") { uint64_t i, base, size; in >> i >> base >> size;
         if (base != DRAM_BASE) fail("memory region at " + std::to_string(base) + ", not at DRAM_BASE");
-        if (base + size > RESTORE_BASE) fail("memory region reaches the restore program at 0x100000000"); }
+        if (base + size > RESTORE_BASE) fail("memory region reaches the restore program at 0x480000000 (at most 16 GiB)"); }
       else if (k == "time_csr") in >> c.time_csr;
       else if (k == "asid") in >> c.asid;
       else if (k == "tohost") in >> c.tohost;
@@ -236,7 +238,11 @@ inline Image build(const Checkpoint& c, const uint8_t orig16[16], const std::fun
     li(T1, addr); K.push_back(ld(T0, T6, data(v))); K.push_back(dword ? sd(T0, T1, 0) : sw(T0, T1, 0));
   };
   // stage 1 (at DRAM_BASE): t0 = RESTORE_BASE; jr t0
-  im.stage1[0] = addi(T0, ZERO, 1); im.stage1[1] = slli(T0, T0, 32); im.stage1[2] = jalr(ZERO, T0, 0); im.stage1[3] = addi(ZERO, ZERO, 0);
+  // (RESTORE_BASE = k << shift with k < 2048, so two instructions build it)
+  static_assert((RESTORE_BASE >> __builtin_ctzll(RESTORE_BASE)) < 2048, "stage 1 cannot build RESTORE_BASE");
+  im.stage1[0] = addi(T0, ZERO, (int32_t)(RESTORE_BASE >> __builtin_ctzll(RESTORE_BASE)));
+  im.stage1[1] = slli(T0, T0, __builtin_ctzll(RESTORE_BASE));
+  im.stage1[2] = jalr(ZERO, T0, 0); im.stage1[3] = addi(ZERO, ZERO, 0);
   // t6 = data base + 2048
   li(T6, RESTORE_BASE + DATA_OFF + 2048);
   // 0. no interrupts in M-mode from here on (the bootrom leaves mstatus.MIE set); mstatus.FS on for step 2
