@@ -8,6 +8,9 @@
 #ifdef BOOMCPP_SWBPD
 #include "../tile.frontend.swbpd/swbpd.hh"
 #endif
+#ifdef BOOMCPP_RTLBPD
+#include "../tile.frontend.rtlbpd/rtlbpd.hh"
+#endif
 #include "fe_parts.hh"
 #include "fe_tlb.hh"
 #include "kernel/sect_prof.hh"
@@ -39,6 +42,8 @@ struct BoomFrontendModel : boomcpp::Module<BoomFrontendPorts> {
     } s;
 #ifdef BOOMCPP_SWBPD
     fe::ICache ic; fe::SwBPD bpd; fe::FetchBuffer fb; fe::FTQ ftq; fe::ITLB tlb;   // SwBPDMegaBoomV3Config predictor
+#elif defined(BOOMCPP_RTLBPD)
+    fe::ICache ic; fe::RtlBPD bpd; fe::FetchBuffer fb; fe::FTQ ftq; fe::ITLB tlb;   // Verilator-built bank RTL (tile.frontend.rtlbpd)
 #else
     fe::ICache ic; fe::BPD bpd; fe::FetchBuffer fb; fe::FTQ ftq; fe::ITLB tlb;
 #endif

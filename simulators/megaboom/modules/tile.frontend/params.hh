@@ -9,7 +9,9 @@ constexpr int coreWidth             = 4;    // decodeWidth: fetch-buffer dequeue
 constexpr int numFetchBufferEntries = 32;
 constexpr int ftqEntries            = 40;   // ftqSz
 constexpr int nRasEntries           = 32;
-#ifdef BOOMCPP_SWBPD
+#if defined(BOOMCPP_GLOBAL_HISTORY_LENGTH)
+constexpr int globalHistoryLength   = BOOMCPP_GLOBAL_HISTORY_LENGTH;   // set by the build (run_soc_rtlbpd: the bank RTL's io_f1_ghist width)
+#elif defined(BOOMCPP_SWBPD)
 constexpr int globalHistoryLength   = 32;   // SwBPDMegaBoomV3Config (WithSWBPD); predictor: modules/tile.frontend.swbpd
 #else
 constexpr int globalHistoryLength   = 64;

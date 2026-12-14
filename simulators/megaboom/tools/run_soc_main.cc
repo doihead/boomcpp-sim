@@ -15,6 +15,9 @@
 #ifdef BOOMCPP_CBP
 #include "modules/tile.frontend.swbpd/cbp_host.hh"   // at global scope (the frontend model refers to ::cbpsim)
 #endif
+#ifdef BOOMCPP_RTLBPD
+#include "modules/tile.frontend.rtlbpd/rtlbpd_vl.hh"   // Verilator headers at global scope (the frontend model's RtlBPD uses them)
+#endif
 #ifndef MERGED_TREE_HDR
 #define MERGED_TREE_HDR "merged_tree.hh"
 #include "tools/perf/tma_counter_names.inc"   // the 110 BoomPerfCounterDevice counter names (RTL slot order)
@@ -89,9 +92,10 @@ template <class T> int exit_of(const T&, long) { return 0; }
 
 int main(int argc, char** argv) {
     std::string elf, tdir, ckdir, clog; uint64_t clog_n = 100000; bool ck_unsafe = false, ck_nofix = false; std::string ckexport; uint64_t max_cycles = 400000000ull; bool dump_counters = getenv("BOOMCPP_DUMP_COUNTERS") != nullptr;
-    std::string cbp_lib, cbp_name; bool cbp_check = false;
+    std::string cbp_lib, cbp_name; bool cbp_check = false; bool rtlbpd_check = false;
     for (int i = 1; i < argc; ++i) { std::string a = argv[i]; if (a == "--elf") elf = argv[++i]; else if (a == "--dump-counters" || a == "+dump-tma-counters") dump_counters = true; else if (a == "--max-cycles") max_cycles = strtoull(argv[++i], nullptr, 10); else if (a == "--trace-dir") tdir = argv[++i];
         else if (a == "--cbp-lib") cbp_lib = argv[++i]; else if (a == "--cbp-name") cbp_name = argv[++i]; else if (a == "--cbp-check") cbp_check = true;
+        else if (a == "--rtlbpd-check") rtlbpd_check = true;
         else if (a == "--checkpoint") ckdir = argv[++i]; else if (a == "--checkpoint-unsafe") ck_unsafe = true;
         else if (a == "--checkpoint-no-fixup") ck_nofix = true; else if (a == "--checkpoint-export") ckexport = argv[++i];
         else if (a == "--commit-log") { clog = argv[++i]; if (i + 1 < argc && isdigit((unsigned char)argv[i + 1][0])) clog_n = strtoull(argv[++i], nullptr, 10); } }
@@ -102,6 +106,12 @@ int main(int argc, char** argv) {
     cbpsim::CoreFacts cbp_core{};
 #else
     if (!cbp_lib.empty()) { fprintf(stderr, "run_soc: --cbp-lib needs run_soc_cbp\n"); return 2; }
+#endif
+#ifdef BOOMCPP_RTLBPD
+    if (rtlbpd_check && !m_tile_frontend::fe::RtlBPD::can_check) { fprintf(stderr, "run_soc_rtlbpd: --rtlbpd-check compares with fe::BPD, which this bank RTL (%s) is not\n", RTLBPD_IMPL); return 2; }
+    m_tile_frontend::fe::rtlbpd::options().check = rtlbpd_check;   // read by the frontend's RtlBPD::init (soc.init below)
+#else
+    if (rtlbpd_check) { fprintf(stderr, "run_soc: --rtlbpd-check needs run_soc_rtlbpd\n"); return 2; }
 #endif
     if ((elf.empty() && tdir.empty() && ckdir.empty()) || (!ckdir.empty() && (!elf.empty() || !tdir.empty()))) {
       fprintf(stderr, "usage: run_soc --elf prog.riscv [--max-cycles N] [--trace-dir DIR]\n"
@@ -252,6 +262,9 @@ int main(int argc, char** argv) {
     if (ck_on && !ck_fixed) fprintf(stderr, "checkpoint: the restore program did not finish\n");
     if (ck_on && ck_fixed) fprintf(stderr, "checkpoint: %llu cycles after the restore\n", (unsigned long long)(c - ck_cycle));
     if (clog_f) fclose(clog_f);
+#ifdef BOOMCPP_RTLBPD
+    soc.element_reset_domain_boom_tile.frontend.model.bpd.print(stderr);
+#endif
 #ifdef BOOMCPP_CBP
     cbpsim::host.print(stderr);
     cbpsim::host.bp->cbp_terminate();
